@@ -157,7 +157,17 @@ export type Column<T> = {
   csv?: (row: T) => string | number | null | undefined;
   align?: "left" | "right";
   title?: string;
+  /** Value to sort on: the header becomes a button (missing values go last). */
+  sort?: (row: T) => number | string | null | undefined;
 };
+
+function compare(a: number | string | null | undefined, b: number | string | null | undefined): number {
+  const missA = a === null || a === undefined || (typeof a === "number" && Number.isNaN(a));
+  const missB = b === null || b === undefined || (typeof b === "number" && Number.isNaN(b));
+  if (missA || missB) return missA && missB ? 0 : missA ? 1 : -1;
+  if (typeof a === "number" && typeof b === "number") return a - b;
+  return String(a).localeCompare(String(b), "fr", { numeric: true, sensitivity: "base" });
+}
 
 /** A plain table with an optional CSV download. */
 export function DataTable<T>({
@@ -166,13 +176,24 @@ export function DataTable<T>({
   csvName,
   rowClass,
   maxHeight,
+  onRowClick,
 }: {
   columns: Column<T>[];
   rows: T[];
   csvName?: string;
   rowClass?: (row: T) => string;
   maxHeight?: number;
+  onRowClick?: (row: T) => void;
 }) {
+  const [sortBy, setSortBy] = useState<{ header: string; dir: 1 | -1 } | null>(null);
+  const sortCol = sortBy ? columns.find((c) => c.header === sortBy.header && c.sort) : undefined;
+  const shown = sortCol
+    ? [...rows].sort((a, b) => {
+        const va = sortCol.sort!(a), vb = sortCol.sort!(b);
+        const missing = va === null || va === undefined || vb === null || vb === undefined;
+        return missing ? compare(va, vb) : sortBy!.dir * compare(va, vb);
+      })
+    : rows;
   const csvColumns: CsvColumn<T>[] = columns
     .filter((c) => c.csv)
     .map((c) => ({ header: c.header, value: c.csv! }));
@@ -193,16 +214,36 @@ export function DataTable<T>({
                 <th
                   key={c.header}
                   title={c.title}
-                  className={`py-2 px-2 font-medium text-muted ${c.align === "right" ? "text-right" : "text-left"}`}
+                  className={`py-2 px-2 font-medium text-muted whitespace-nowrap ${c.align === "right" ? "text-right" : "text-left"}`}
+                  aria-sort={sortBy?.header === c.header ? (sortBy.dir === 1 ? "ascending" : "descending") : undefined}
                 >
-                  {c.header}
+                  {c.sort ? (
+                    <button
+                      type="button"
+                      className="inline-flex items-center gap-1 hover:text-ink"
+                      onClick={() =>
+                        setSortBy((s) =>
+                          s?.header === c.header
+                            ? s.dir === 1 ? { header: c.header, dir: -1 } : null
+                            : { header: c.header, dir: typeof c.sort!(rows[0]) === "number" ? -1 : 1 })
+                      }
+                      title="Trier"
+                    >
+                      {c.header}
+                      <span aria-hidden className="text-[10px] w-2">{sortBy?.header === c.header ? (sortBy.dir === 1 ? "▲" : "▼") : "↕"}</span>
+                    </button>
+                  ) : c.header}
                 </th>
               ))}
             </tr>
           </thead>
           <tbody>
-            {rows.map((row, i) => (
-              <tr key={i} className={`border-b border-line/70 hover:bg-raised ${rowClass ? rowClass(row) : ""}`}>
+            {shown.map((row, i) => (
+              <tr
+                key={i}
+                className={`border-b border-line/70 hover:bg-raised ${onRowClick ? "cursor-pointer" : ""} ${rowClass ? rowClass(row) : ""}`}
+                onClick={onRowClick ? () => onRowClick(row) : undefined}
+              >
                 {columns.map((c) => (
                   <td key={c.header} className={`py-1.5 px-2 ${c.align === "right" ? "text-right num whitespace-nowrap" : ""}`}>
                     {c.cell(row)}

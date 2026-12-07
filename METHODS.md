@@ -35,6 +35,42 @@ pour le quiz. |z| ≥ 2 est marqué « atypique » et |z| ≥ 3 « très atypiqu
 *Limite* : avec 30 élèves, on s'attend à environ 1 ou 2 |z| ≥ 2 par pur hasard.
 C'est un signal à regarder, pas un diagnostic.
 
+
+### Distributions (page *Distributions*)
+
+- **Histogramme** : une barre par point ([0 ; 1[, …, [19 ; 20]).
+- **Densité lissée** : estimateur à noyau gaussien (largeur de Silverman),
+  « réfléchi » en 0 et en 20 pour ne pas faire sortir de masse de [0 ; 20] ;
+  exprimée en élèves par point, comme les barres. Avec moins de 5 notes, pas
+  de courbe.
+- **Loi normale de référence** : même moyenne et même écart-type que les
+  notes, pour comparer la forme (en tirets).
+- **Asymétrie** (coefficient g1 corrigé du biais) : < 0 quand une queue de
+  notes basses tire la moyenne vers le bas (cas fréquent d'un quiz facile) ;
+  au-delà de ±0,5 on la signale. **Aplatissement** (excès de kurtosis g2) : 0
+  pour une loi normale, > 0 pic marqué et valeurs extrêmes, < 0 notes étalées.
+- **Shapiro–Wilk** : voir section 3 ; avec des notes entières bornées à 20 la
+  normalité est souvent rejetée, ce qui justifie les tests non paramétriques.
+- **Mentions** : < 8, 8–10, 10–12, 12–14, 14–16, ≥ 16 (parts en %).
+- **Au fil du trimestre** : une boîte par quiz (Q1–Q3, médiane, moyenne en
+  pointillés, moustaches du minimum au maximum).
+- **Moyennes des élèves** : moyenne de chaque élève sur les quiz originaux
+  qu'il a passés (absences ignorées, rattrapages exclus).
+
+### Carnet de notes (page *Élèves et notes*)
+
+- **Rang** : dans la classe, par la moyenne des quiz originaux (1 = la
+  meilleure). **Percentile** : part de la classe sous l'élève, plus la moitié
+  des ex æquo (50 = milieu de la classe).
+- **Tendance** : pente de la droite des moindres carrés des notes de l'élève
+  en fonction du numéro du quiz (points par quiz), à partir de 3 quiz ; flèche
+  au-delà de ±0,25 point par quiz. Avec 8 quiz bruités, c'est une indication,
+  pas un test.
+- **Fiche élève** : pour chaque quiz, la note face à la moyenne, la médiane,
+  Q1–Q3 et min–max de sa classe, le percentile et le score z ; par thème, le
+  pourcentage de points obtenus face à la moyenne de la classe.
+- Les noms ne servent qu'à l'affichage ; aucune route IA ne les reçoit.
+
 ---
 
 ## 2. Analyse des questions (page *Questions*)

@@ -31,7 +31,7 @@ from api.importer import prepare_import  # noqa: E402
 from api.importer.mapping import mapping_to_remember  # noqa: E402
 from api.importer.parse import ImportError_  # noqa: E402
 from api.importer.validate import validate  # noqa: E402
-from api.stats import descriptive, frames, items, rasch, tests, trends  # noqa: E402
+from api.stats import descriptive, distributions, frames, items, rasch, tests, trends  # noqa: E402
 from api.stats.frames import jsonable  # noqa: E402
 
 app = FastAPI(title="Quiz analytics API", docs_url="/api/docs", openapi_url="/api/openapi.json")
@@ -337,6 +337,57 @@ def stats_trends(class_id: int | None = None, threshold: float = trends.AT_RISK_
         "prediction": trends.predict_term_average(totals),
         "threshold": threshold,
     })
+
+
+@app.get("/api/stats/distributions", dependencies=[Depends(require_auth)])
+def stats_distributions(class_id: int | None = None, quiz_title: str | None = None):
+    """Shape of the marks: the chosen quiz (all classes and class by class),
+    every quiz of the term, and the students' averages."""
+    responses, _ = load()
+    if responses.empty:
+        return {"empty": True}
+    title = quiz_title or latest_title(responses)
+    totals = frames.quiz_totals(select(responses, class_id))
+    quiz = distributions.quiz_distributions(totals, title)
+    names = _names(class_id)
+    for p in quiz["points"]:
+        p["name"] = names.get(p["code"])
+    return jsonable({
+        "quiz": quiz,
+        "quizzes": distributions.all_quizzes(totals),
+        "averages": distributions.averages(totals),
+        "grid": distributions.GRID.tolist(),
+    })
+
+
+def _names(class_id: int | None = None) -> dict[str, str | None]:
+    """Display names by code, for the teacher's screens only (never sent to the AI)."""
+    with db.connect() as conn:
+        return {s["code"]: s["display_name"] for s in db.load_students(conn, class_id)}
+
+
+@app.get("/api/stats/students", dependencies=[Depends(require_auth)])
+def stats_students(class_id: int | None = None):
+    """Gradebook: every student's marks with names, average, rank and trend."""
+    responses, _ = load()
+    if responses.empty:
+        return {"empty": True}
+    book = distributions.gradebook(frames.quiz_totals(select(responses, class_id)))
+    names = _names(class_id)
+    for s in book["students"]:
+        s["name"] = names.get(s["code"])
+    return jsonable(book)
+
+
+@app.get("/api/stats/student", dependencies=[Depends(require_auth)])
+def stats_student(code: str):
+    """One student against their class, quiz by quiz and topic by topic."""
+    responses, _ = load()
+    detail = distributions.student_detail(frames.quiz_totals(responses), responses, code)
+    if detail is None:
+        raise HTTPException(404, "Élève introuvable.")
+    detail["name"] = _names().get(code)
+    return jsonable(detail)
 
 
 @app.get("/api/stats/rasch", dependencies=[Depends(require_auth)])

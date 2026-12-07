@@ -43,7 +43,7 @@ export function SelectionProvider({ children }: { children: React.ReactNode }) {
   const [classId, setClassIdState] = useState<number | null>(null);
   const [quizTitle, setQuizTitleState] = useState<string | null>(null);
   const [names, setNames] = useState<Record<string, string>>({});
-  const [showNames, setShowNamesState] = useState(false);
+  const [showNames, setShowNamesState] = useState(true);
 
   const reloadMeta = useCallback(async () => {
     try {
@@ -63,7 +63,8 @@ export function SelectionProvider({ children }: { children: React.ReactNode }) {
     const q = localStorage.getItem("quizTitle");
     if (c) setClassIdState(Number(c));
     if (q) setQuizTitleState(q);
-    setShowNamesState(localStorage.getItem("showNames") === "1");
+    // Names are shown by default (the site is for the teacher only); "0" hides them.
+    setShowNamesState(localStorage.getItem("showNamesV2") !== "0");
     reloadMeta();
   }, [reloadMeta]);
 
@@ -79,7 +80,7 @@ export function SelectionProvider({ children }: { children: React.ReactNode }) {
   };
   const setShowNames = (v: boolean) => {
     setShowNamesState(v);
-    localStorage.setItem("showNames", v ? "1" : "0");
+    localStorage.setItem("showNamesV2", v ? "1" : "0");
   };
 
   // Quiz titles available for the chosen class, in date order.

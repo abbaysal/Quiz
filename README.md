@@ -8,7 +8,7 @@ similaires") creates new versions of a quiz with the same kinds of questions
 and difficulty.
 
 The menu is grouped by task: *Données* (import), *Analyse* (overview,
-questions, comparisons, evolution, Rasch) and *Rattrapage* (themes to work on
+students and marks, distributions, questions, comparisons, evolution, Rasch) and *Rattrapage* (themes to work on
 again, then new versions of a quiz). The class / quiz filters appear only on
 the pages they affect. A light / dark / automatic theme switch sits at the
 bottom of the menu; all colours are tokens in `app/globals.css`, charts swap
@@ -22,7 +22,19 @@ uses the light theme.
   (`api/generator/`). Claude only writes a parametric *template* of each
   question; it never gives an answer.
 * **Students are sent to the AI by anonymous code only** (`12B-07`). Names
-  stay in the database and in the teacher's browser.
+  stay in the database and on the teacher's screens: the site is behind the
+  teacher's password, so names are shown by default (the *Afficher les noms*
+  box hides them, e.g. on a projector).
+* **Élèves et notes** (`/students`, `GET /api/stats/students`,
+  `/api/stats/student?code=`): the gradebook with names, every mark (/20 or
+  raw points), average of the original quizzes, rank and percentile in the
+  class, trend, marks below 10; click a student to compare them with their
+  class quiz by quiz and topic by topic.
+* **Distributions** (`/distributions`, `GET /api/stats/distributions`):
+  histogram, smoothed density and normal reference curve, skewness / kurtosis /
+  Shapiro–Wilk, one dot per student, mention bands, a box per quiz over the
+  term, and the distribution of the students' averages
+  (`api/stats/distributions.py`).
 * The app works fully **without an API key**: AI buttons are disabled, and
   column mapping falls back to simple rules that the teacher can correct.
 

@@ -109,3 +109,18 @@ export function darken<T>(value: T, key = ""): T {
   }
   return value;
 }
+
+// Mention bands of a mark /20 (< 8, 8–10, 10–12, 12–14, 14–16, ≥ 16):
+// diverging around the pass mark 10, red below and blue above, each band a
+// step further from the midpoint. One set per theme (in the dark theme the
+// steps near 10 recede into the background). Adjacent bands checked with the
+// CVD validator; segments also carry their percentage as text.
+export const BAND_COLORS = {
+  light: ["#b03a2e", "#e0a090", "#c9d8ea", "#8aabcf", "#4675a6", "#1d4570"],
+  dark: ["#e8806e", "#8c4238", "#2a3f5a", "#3f73ad", "#77a9e0", "#bcd9f7"],
+};
+/** Text colour readable on each band (dark text on the light steps). */
+export const BAND_TEXT = {
+  light: ["#ffffff", "#24292f", "#24292f", "#24292f", "#ffffff", "#ffffff"],
+  dark: ["#171a20", "#e6e8eb", "#e6e8eb", "#e6e8eb", "#171a20", "#171a20"],
+};

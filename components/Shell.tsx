@@ -23,6 +23,8 @@ const ICONS: Record<string, React.ReactNode> = {
   auto: <path d="M4 5h16v11H4zM8 20h8M12 16v4" />,
   logout: <path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 16l-4-4 4-4M6 12h10" />,
   menu: <path d="M4 7h16M4 12h16M4 17h16" />,
+  students: <path d="M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 21v-1a6 6 0 0 1 6-6h2a6 6 0 0 1 6 6v1M16 3.5a4 4 0 0 1 0 7.5M22 21v-1a6 6 0 0 0-4-5.6" />,
+  distribution: <path d="M3 20h18M5 20v-4M8 20v-8M11 20V7M14 20V5M17 20v-7M20 20v-3" />,
   list: <path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01" />,
 };
 
@@ -47,6 +49,8 @@ const NAV: { group: string; items: NavItem[] }[] = [
     group: "Analyse",
     items: [
       { href: "/overview", label: "Vue d'ensemble", icon: "overview", hint: "Résultats d'un quiz, élèves à risque" },
+      { href: "/students", label: "Élèves et notes", icon: "students", hint: "Les notes de chaque élève, son rang et sa progression" },
+      { href: "/distributions", label: "Distributions", icon: "distribution", hint: "Répartition des notes : histogrammes, densité, mentions" },
       { href: "/questions", label: "Questions", icon: "questions", hint: "Difficulté et qualité de chaque question" },
       { href: "/comparisons", label: "Comparaisons", icon: "compare", hint: "Classes et thèmes comparés" },
       { href: "/evolution", label: "Évolution", icon: "trend", hint: "Progression au fil des quiz" },
@@ -63,7 +67,7 @@ const NAV: { group: string; items: NavItem[] }[] = [
 ];
 
 /** Pages where the class / quiz filters change what is shown. */
-const FILTERED = ["/overview", "/questions", "/comparisons", "/evolution", "/rasch", "/rattrapage"];
+const FILTERED = ["/overview", "/students", "/distributions", "/questions", "/comparisons", "/evolution", "/rasch", "/rattrapage"];
 
 function ThemeToggle() {
   const [mode, setMode] = useThemeMode();
