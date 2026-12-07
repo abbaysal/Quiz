@@ -21,8 +21,11 @@ def client():
     from fastapi.testclient import TestClient
 
     from api.index import app
+    from api import db
     c = TestClient(app)
     assert c.post("/api/demo").status_code == 200
+    with db.connect() as conn, conn.cursor() as cur:   # forget mappings saved by earlier runs
+        cur.execute("TRUNCATE import_mappings, ai_calls")
     return c
 
 
