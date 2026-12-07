@@ -243,7 +243,7 @@ def test_unknown_names_refused():
 def test_latex_markup_sanitised():
     out = markup_to_latex(r"Coût 50 % & plus_1 {x} $\input{/etc/passwd}$ et $x^2$")
     assert r"\input" not in out
-    assert r"50 \% \& plus\_1 \{x\}" in out
+    assert r"50 \% \& plus\_1 x" in out  # braces in text are LaTeX grouping: dropped
     assert "$x^2$" in out
     assert markup_to_latex("- a\n- b").startswith(r"\begin{itemize}")
 

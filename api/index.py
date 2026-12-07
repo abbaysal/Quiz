@@ -461,7 +461,7 @@ def ai_explain(req: ExplainRequest):
 # Questions similaires (generator)
 # --------------------------------------------------------------------------
 
-from api.generator import manual, pipeline  # noqa: E402
+from api.generator import manual, markup, pipeline  # noqa: E402
 from api.generator.templates import TemplateError  # noqa: E402
 from api.importer.parse import DOCUMENT_TYPES  # noqa: E402
 
@@ -511,8 +511,8 @@ async def generator_extract(file: UploadFile | None = File(None), text: str = Fo
     if not text.strip() and content is None:
         raise HTTPException(400, "Collez l'énoncé ou choisissez un fichier.")
     known = list(dict.fromkeys([c.topic for c in manual.CHAPTERS] + topics))
-    quiz = pipeline.split_lettered_items(
-        ai.extract_quiz(text=text or None, content=content, media_type=media_type, known_topics=known))
+    quiz = pipeline.split_lettered_items(markup.normalize_quiz(
+        ai.extract_quiz(text=text or None, content=content, media_type=media_type, known_topics=known)))
     notes = [quiz.get("notes") or ""]
     if len(stored) == 1 and len(quiz["questions"]) > 1:
         # A quiz imported with one overall mark (gradebook): its topic applies to every question.

@@ -14,6 +14,8 @@ import re
 
 import sympy as sp
 
+from .markup import normalize
+
 # --------------------------------------------------------------------------
 # Formatting SymPy objects the French way
 # --------------------------------------------------------------------------
@@ -108,8 +110,9 @@ def clean_math(math: str) -> str:
 
 
 def markup_to_latex(text: str) -> str:
-    """Convert the markup to LaTeX (text escaped, math kept)."""
-    blocks = re.split(r"\n\s*\n", (text or "").strip())
+    """Convert the markup to LaTeX (text escaped, math kept). Text that still
+    holds LaTeX habits (\\textbf, \\( \\), \\item...) is normalised first."""
+    blocks = re.split(r"\n\s*\n", normalize(text or "").strip())
     out = []
     for block in blocks:
         lines = block.split("\n")

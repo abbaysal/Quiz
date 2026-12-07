@@ -6,6 +6,13 @@
 // is inserted as HTML, with trust disabled (no \href, \url, \html...).
 import katex from "katex";
 import "katex/dist/katex.min.css";
+import { normalizeMarkup } from "@/lib/markup";
+
+// Macros of French maths preambles, in case a formula still uses them.
+const MACROS: Record<string, string> = {
+  "\\R": "\\mathbb{R}", "\\N": "\\mathbb{N}", "\\Z": "\\mathbb{Z}", "\\Q": "\\mathbb{Q}", "\\C": "\\mathbb{C}",
+  "\\e": "\\mathrm{e}", "\\ds": "\\displaystyle", "\\vect": "\\overrightarrow",
+};
 
 const MATH = /(\$\$[\s\S]+?\$\$|\$[^$]+?\$)/g;
 
@@ -16,6 +23,7 @@ function Math({ tex, display }: { tex: string; display: boolean }) {
     trust: false,
     strict: "ignore",
     output: "html",
+    macros: { ...MACROS },
   });
   return <span className={display ? "block my-1" : ""} dangerouslySetInnerHTML={{ __html: html }} />;
 }
@@ -34,7 +42,7 @@ function Inline({ text }: { text: string }) {
 }
 
 export default function Markup({ text, className = "" }: { text: string; className?: string }) {
-  const blocks = (text || "").trim().split(/\n\s*\n/).filter((b) => b.trim());
+  const blocks = normalizeMarkup(text || "").trim().split(/\n\s*\n/).filter((b) => b.trim());
   return (
     <div className={`space-y-2 ${className}`}>
       {blocks.map((block, i) => {

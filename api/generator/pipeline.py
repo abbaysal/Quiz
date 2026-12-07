@@ -18,6 +18,7 @@ import re
 import time
 
 from .latex import build_documents
+from .markup import normalize
 from .sample import TIME_BUDGET, analyse_original, sample_variants, similarity
 from .templates import TemplateError, parse_template
 
@@ -97,7 +98,7 @@ def normalize_template(ai_q: dict, quiz_q: dict) -> dict:
         task.setdefault("type", "none")
         qp = quiz_parts[i] if i < len(quiz_parts) else {}
         parts.append({"label": qp.get("label", part.get("label") or ""), "points": qp.get("points"),
-                      "text": part.get("text") or "", "task": task})
+                      "text": normalize(part.get("text") or ""), "task": task})
     return {
         "number": quiz_q.get("number") or ai_q.get("number") or "",
         "title": quiz_q.get("title") or "",
@@ -105,7 +106,7 @@ def normalize_template(ai_q: dict, quiz_q: dict) -> dict:
         "topic": quiz_q.get("topic"),
         "templatable": bool(ai_q.get("templatable", True)),
         "reason": ai_q.get("reason") or "",
-        "intro": ai_q.get("intro") or "",
+        "intro": normalize(ai_q.get("intro") or ""),
         "parameters": params,
         "definitions": [d for d in ai_q.get("definitions") or [] if not _blank(d.get("name"))],
         "variables": ai_q.get("variables") or ["x"],

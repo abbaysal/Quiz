@@ -83,3 +83,33 @@ def test_template_request_carries_the_manual(monkeypatch):
     assert sent["content"][0]["type"] == "document" and "Limite et continuité" in sent["content"][0]["title"]
     assert "class manual" in sent["system"]
     assert json.dumps(LIMITS["questions"][0]["intro"], ensure_ascii=False)[1:20] in sent["content"][-1]["text"]
+
+
+# --------------------------------------------------------------------------
+# LaTeX habits in statements become the app's markup (no raw code on screen)
+# --------------------------------------------------------------------------
+
+def test_latex_statement_becomes_markup():
+    from api.generator.markup import normalize
+    cases = {
+        r"Calculer \(\lim_{x\to 1}\frac{\sqrt{x+3}-2}{x-1}\).": r"Calculer $\lim_{x\to 1}\frac{\sqrt{x+3}-2}{x-1}$.",
+        r"\textbf{Exercice 1} Soit $f$ définie sur \R par \[f(x)=\e^{2x}\]":
+            r"Exercice 1 Soit $f$ définie sur $\mathbb{R}$ par $$f(x)=\mathrm{e}^{2x}$$",
+        "\\begin{enumerate}\n\\item Calculer $f'(x)$.\n\\item En déduire~les variations.\n\\end{enumerate}\nFin.":
+            "- Calculer $f'(x)$.\n- En déduire les variations.\n\nFin.",
+        r"\question{a}{Résoudre $x^2=4$} \\ \vspace{2cm}": "a Résoudre $x^2=4$",
+        r"30 \% des élèves \og réussissent \fg{} sur \R_+": "30 % des élèves « réussissent » sur $\\mathbb{R}_+$",
+        r"$u_{{{n}}} = {{a}}$ et {{f}}": r"$u_{{{n}}} = {{a}}$ et {{f}}",  # template placeholders untouched
+        "Déjà propre : $x^2$, 30 % des élèves.\n\n- un\n- deux": "Déjà propre : $x^2$, 30 % des élèves.\n\n- un\n- deux",
+    }
+    for raw, expected in cases.items():
+        assert normalize(raw) == expected, raw
+        assert normalize(expected) == expected  # idempotent
+
+
+def test_extracted_quiz_is_normalised(monkeypatch):
+    from api.generator.markup import normalize_quiz
+    quiz = normalize_quiz({"title": r"\textbf{Quiz 2}", "subtitle": "", "instructions": r"\large Justifier\\",
+                           "questions": [{"title": "", "intro": r"Soit \(f\)", "parts": [{"text": r"\emph{Calculer} \(f'\)"}]}]})
+    assert quiz["title"] == "Quiz 2" and quiz["instructions"] == "Justifier"
+    assert quiz["questions"][0]["intro"] == "Soit $f$" and quiz["questions"][0]["parts"][0]["text"] == "Calculer $f'$"
