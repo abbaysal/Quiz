@@ -443,7 +443,7 @@ def test_api_full_workflow(client, fake_ai):
     saved = client.post("/api/generator/save", json={
         "title": "Rattrapages dérivation", "quiz": quiz, "versions": versions,
         "version_titles": ["Rattrapage A – test", "Rattrapage B – test"],
-        "stored_title": "Quiz 3 – Dérivation", "classes": ["12A", "12B"], "date": "2026-12-10"}).json()
+        "stored_title": "Quiz 3", "classes": ["12A", "12B"], "date": "2026-12-10"}).json()
     assert len(saved["quizzes"]) == 4
     meta = client.get("/api/meta").json()
     planned = [q for q in meta["planned"] if q["title"] == "Rattrapage A – test"]

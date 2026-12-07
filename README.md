@@ -133,8 +133,12 @@ mark is grouped into 5 levels (see METHODS.md, section 5).
 1. The teacher uploads the statement (PDF or photo, read by Claude with
    vision; `.tex` / `.txt`, or pasted text) and may link it to a stored quiz.
    Only the statement is sent to the AI.
-2. She reviews the questions Claude read (text, points, topics).
-3. Claude writes one **template** per question: parameters with their
+2. She reviews the questions Claude read (text, points, topics). On the
+   class quiz sheet, an instruction followed by boxes a, b, c, d is read as
+   four questions (the instruction goes with the quiz instructions); the
+   "Séparer en questions" button does the same by hand.
+3. Claude writes one **template** per question, with the pages of the class
+   manual's chapter in front of it (see *The class manual* below): parameters with their
    ranges, constraints (`Mod(b, 2*a) == 0`, `is_square(b^2 - 4*a*c)`...),
    what a "clean" answer is, the original values, and for each sub-question
    what to compute (derivative, extremum, equation, inequality, limit,
@@ -164,6 +168,22 @@ mark is grouped into 5 levels (see METHODS.md, section 5).
    the original. Importing the results later under the same title fills it,
    and each question is then compared with the original one using the Rasch
    model.
+
+## The class manual and the quiz topics
+
+The class manual (`Maths 12 OPE 2025-2026`) is kept in the app, split into
+one PDF per chapter in `api/generator/manual/` (4 MB in all; made with
+`scripts/split_manual.py`, the chapter list is in `api/generator/manual.py`).
+
+* **Quiz et thèmes** page: the quizzes in date order ("Quiz 1", "Quiz 2"…,
+  no topic in the title) with a topic picker per quiz (all its questions, in
+  every class) or per question. The choices are the manual's chapters, the
+  topics already used, or a free text.
+* **Créer un rattrapage**: the chapter is taken from the questions' topics
+  (or chosen by the teacher) and its pages are sent with the template
+  request, so the new versions keep the manual's notation and kinds of
+  exercises. The answers are still computed and checked by SymPy.
+* The demo data follows the manual: Quiz 1 to Quiz 8, one chapter each.
 
 ## Deploying on Vercel
 

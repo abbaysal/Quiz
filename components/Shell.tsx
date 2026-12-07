@@ -23,6 +23,7 @@ const ICONS: Record<string, React.ReactNode> = {
   auto: <path d="M4 5h16v11H4zM8 20h8M12 16v4" />,
   logout: <path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 16l-4-4 4-4M6 12h10" />,
   menu: <path d="M4 7h16M4 12h16M4 17h16" />,
+  list: <path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01" />,
 };
 
 export function Icon({ name, className = "w-[18px] h-[18px]" }: { name: string; className?: string }) {
@@ -37,7 +38,10 @@ type NavItem = { href: string; label: string; icon: string; hint: string };
 const NAV: { group: string; items: NavItem[] }[] = [
   {
     group: "Données",
-    items: [{ href: "/import", label: "Importer des notes", icon: "upload", hint: "Fichier Excel, CSV ou PDF des notes" }],
+    items: [
+      { href: "/import", label: "Importer des notes", icon: "upload", hint: "Fichier Excel, CSV ou PDF des notes" },
+      { href: "/quizzes", label: "Quiz et thèmes", icon: "list", hint: "Les quiz dans l'ordre et le thème (chapitre du manuel) de chacun" },
+    ],
   },
   {
     group: "Analyse",
@@ -206,7 +210,11 @@ function TopBar({ onMenu }: { onMenu: () => void }) {
         <Filters />
       ) : (
         <span className="text-[13px] text-muted hidden md:inline">
-          {path.startsWith("/import") ? "Ajoutez les notes d'un quiz : elles alimentent toutes les pages d'analyse." : "Préparez de nouvelles versions d'un quiz, avec réponses vérifiées."}
+          {path.startsWith("/import")
+            ? "Ajoutez les notes d'un quiz : elles alimentent toutes les pages d'analyse."
+            : path.startsWith("/quizzes")
+              ? "Le thème de chaque quiz sert aux statistiques par thème et à la création des rattrapages."
+              : "Préparez de nouvelles versions d'un quiz, avec réponses vérifiées, à partir du manuel."}
         </span>
       )}
     </div>

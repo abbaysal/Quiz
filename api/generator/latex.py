@@ -220,10 +220,23 @@ SHEET_PREAMBLE = r"""\documentclass[11pt,a4paper]{article}
 LETTERS = "abcdefghijklmnopqrstuvwxyz"
 
 
-def sheet_title(title: str) -> str:
-    """'Quiz 4 – Dérivation' -> 'Quiz 4 : Dérivation' (the class writes "Quiz n : thème")."""
+def main_topic(questions: list[dict]) -> str:
+    """The most frequent topic of the questions ('' when none)."""
+    counts: dict[str, int] = {}
+    for q in questions:
+        if q.get("topic"):
+            counts[q["topic"]] = counts.get(q["topic"], 0) + 1
+    return max(counts, key=lambda t: counts[t]) if counts else ""
+
+
+def sheet_title(title: str, topic: str = "") -> str:
+    """'Quiz 4 – Dérivation' -> 'Quiz 4 : Dérivation' (the class writes "Quiz n : thème");
+    'Quiz 4' with the topic 'dérivation' -> 'Quiz 4 : Dérivation'."""
     mt = re.match(r"^\s*(.*?\d+)\s*[–—:-]\s*(.+?)\s*$", title or "")
-    return f"{mt.group(1)} : {mt.group(2)}" if mt else (title or "Quiz").strip()
+    if mt:
+        return f"{mt.group(1)} : {mt.group(2)}"
+    title = (title or "Quiz").strip()
+    return f"{title} : {topic[:1].upper() + topic[1:]}" if topic and re.search(r"\d\s*$", title) else title
 
 
 def sheet_boxes(quiz: dict, questions: list[dict], kind: str) -> tuple[str, list[tuple[str, str]]]:
@@ -262,7 +275,7 @@ def build_sheet(quiz: dict, questions: list[dict], kind: str) -> str:
                  r"Nom : \rule{2.8cm}{0.4pt}", r"\hfill", r"Prénom : \rule{2.8cm}{0.4pt}", r"\hfill",
                  r"Numéro : \rule{1.4cm}{0.4pt}", r"\hfill", r"Classe : \rule{1.4cm}{0.4pt}", "",
                  r"\vspace{0.8cm}", ""]
-    title = escape_text(sheet_title(quiz.get("title") or ""))
+    title = escape_text(sheet_title(quiz.get("title") or "", main_topic(questions)))
     suffix = r" \hfill \textit{Corrigé}" if kind == "corrige" else ""
     body += ["% Titre", r"{\large\textbf{\underline{" + title + "}}}" + suffix, "", r"\vspace{0.7cm}", "",
              "% Consigne"]

@@ -14,10 +14,22 @@ function points(p: number | null | undefined): string {
 
 const LETTERS = "abcdefghijklmnopqrstuvwxyz";
 
-/** 'Quiz 4 – Dérivation' -> 'Quiz 4 : Dérivation' (as api/generator/latex.py: sheet_title). */
-export function sheetTitle(title: string): string {
+/** 'Quiz 4 – Dérivation' -> 'Quiz 4 : Dérivation'; 'Quiz 4' + topic 'dérivation' -> 'Quiz 4 : Dérivation'
+ *  (as api/generator/latex.py: sheet_title). */
+export function sheetTitle(title: string, topic = ""): string {
   const m = (title || "").match(/^\s*(.*?\d+)\s*[–—:-]\s*(.+?)\s*$/);
-  return m ? `${m[1]} : ${m[2]}` : (title || "Quiz").trim();
+  if (m) return `${m[1]} : ${m[2]}`;
+  const t = (title || "Quiz").trim();
+  return topic && /\d\s*$/.test(t) ? `${t} : ${topic[0].toUpperCase()}${topic.slice(1)}` : t;
+}
+
+/** The most frequent topic of the questions (as api/generator/latex.py: main_topic). */
+function mainTopic(questions: VersionQuestion[]): string {
+  const counts = new Map<string, number>();
+  for (const q of questions) if (q.topic) counts.set(q.topic, (counts.get(q.topic) ?? 0) + 1);
+  let best = "";
+  for (const [t, n] of counts) if (!best || n > (counts.get(best) ?? 0)) best = t;
+  return best;
 }
 
 type Box = { letter: string; blocks: { label: string; text: string; answer: string }[]; intro: string };
@@ -58,7 +70,7 @@ function ClassSheet({ quiz, title, questions, kind }: { quiz: Quiz; title: strin
         </div>
       )}
       <div className="flex justify-between mb-6">
-        <span className="text-[17px] font-bold underline">{sheetTitle(title || quiz.title)}</span>
+        <span className="text-[17px] font-bold underline">{sheetTitle(title || quiz.title, mainTopic(questions))}</span>
         {kind === "corrige" && <em>Corrigé</em>}
       </div>
       {quiz.instructions && <Markup text={quiz.instructions} className="mb-1" />}

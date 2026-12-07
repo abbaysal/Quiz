@@ -202,7 +202,7 @@ TASK_TYPES = {"evaluate", "transform", "derivative", "tangent", "extremum", "sol
               "primitive_condition", "area", "circle", "isometry", "intersection", "none"}
 PREDICATES = ("is_integer", "is_square", "is_positive")
 PREDICATE_RE = re.compile(r"^\s*(is_integer|is_square|is_positive)\((.*)\)\s*$")
-MAX_PARAMETERS = 8
+MAX_PARAMETERS = 12
 MAX_RANGE = 60
 
 
@@ -289,7 +289,7 @@ def parse_template(raw: dict) -> Template:
         raise TemplateError(raw.get("reason") or "Question non paramétrable.")
     params_raw = raw.get("parameters") or []
     if len(params_raw) > MAX_PARAMETERS:
-        raise TemplateError("Trop de paramètres.")
+        raise TemplateError(f"Trop de paramètres ({len(params_raw)} ; {MAX_PARAMETERS} au plus).")
     ns = Namespace([p["name"] for p in params_raw], raw.get("variables") or ["x"])
     parameters = [Parameter(p["name"], _domain(p),
                             any(re.search(r"\d[.,]\d", str(v)) for v in (p.get("values") or [])))

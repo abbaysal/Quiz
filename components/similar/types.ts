@@ -16,6 +16,7 @@ export type Quiz = {
   questions: QuizQuestion[];
   notes?: string;
   stored_title?: string | null;
+  manual_chapters?: number[]; // chapters of the class manual used as the source; [0] = none, absent = from the topics
 };
 
 export type RenderedPart = {
@@ -55,7 +56,8 @@ export type TemplateRow = {
   size?: number;
 };
 
-export type Sources = { stored: string[]; weak_topics: string[]; ai_enabled: boolean; classes: string[] };
+export type ManualChapter = { number: number; title: string; topic: string; sections: string[]; available: boolean };
+export type Sources = { stored: string[]; weak_topics: string[]; ai_enabled: boolean; classes: string[]; manual: ManualChapter[] };
 
 export type ItemPair = {
   position: number;

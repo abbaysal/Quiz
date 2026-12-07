@@ -10,7 +10,7 @@ import QuestionCard from "@/components/similar/QuestionCard";
 import QuizEditor from "@/components/similar/QuizEditor";
 import SavedList from "@/components/similar/SavedList";
 import TemplatesPanel, { usable } from "@/components/similar/TemplatesPanel";
-import type { Quiz, Saved, Sources, TemplateRow, Version, VersionQuestion } from "@/components/similar/types";
+import type { ManualChapter, Quiz, Saved, Sources, TemplateRow, Version, VersionQuestion } from "@/components/similar/types";
 
 const STORE = "similar-state-v1";
 const input = "border border-line rounded px-2 py-1 bg-surface text-[14px]";
@@ -37,6 +37,32 @@ function download(name: string, text: string) {
 
 function slug(s: string) {
   return s.normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^A-Za-z0-9]+/g, "-").replace(/^-|-$/g, "").toLowerCase() || "quiz";
+}
+
+/** Which chapter of the class manual Claude reads to write the templates. */
+function ManualSource({ quiz, chapters, onChange }: { quiz: Quiz; chapters: ManualChapter[]; onChange: (q: Quiz) => void }) {
+  const value = quiz.manual_chapters?.[0] ?? -1;
+  return (
+    <div className="flex flex-wrap items-center gap-3 mb-4 rounded-lg border border-line bg-raised px-4 py-3 text-[14px]">
+      <span className="font-medium">Source : manuel de la classe</span>
+      <select className={input} value={value}
+        onChange={(e) => {
+          const n = Number(e.target.value);
+          onChange({ ...quiz, manual_chapters: n < 0 ? undefined : [n] });
+        }}>
+        <option value={-1}>Chapitre selon le thème des questions</option>
+        {chapters.map((c) => (
+          <option key={c.number} value={c.number} disabled={!c.available}>
+            Chapitre {c.number} — {c.title}
+          </option>
+        ))}
+        <option value={0}>Ne pas utiliser le manuel</option>
+      </select>
+      <span className="text-[12px] text-muted">
+        Les pages du chapitre sont jointes à la demande : les nouvelles versions reprennent les notations et les types d&apos;exercices du manuel.
+      </span>
+    </div>
+  );
 }
 
 export default function SimilarPage() {
@@ -120,9 +146,13 @@ export default function SimilarPage() {
   const makeTemplates = () =>
     run("templates", async () => {
       if (!quiz) return;
-      const r = await postJSON<{ questions: TemplateRow[]; notes: string }>("generator/templates", { quiz });
+      const r = await postJSON<{ questions: TemplateRow[]; notes: string; manual_chapters: { number: number; title: string }[] }>(
+        "generator/templates", { quiz });
       update({ rows: r.questions, vary: defaultVary(quiz, r.questions, weakFirst), versions: [] });
-      if (r.notes) setMessage(r.notes);
+      const used = r.manual_chapters?.length
+        ? `Source : manuel, ${r.manual_chapters.map((c) => `chapitre ${c.number} (${c.title})`).join(" et ")}.`
+        : "Aucun chapitre du manuel utilisé (thème non reconnu : choisissez le chapitre).";
+      setMessage([used, r.notes].filter(Boolean).join(" "));
     });
 
   const lockedExclude = (vs: Version[]) => {
@@ -321,7 +351,9 @@ export default function SimilarPage() {
             </Button>
           }
         >
-          <QuizEditor quiz={quiz} onChange={(q) => update({ quiz: q })} />
+          <ManualSource quiz={quiz} chapters={sources.data?.manual ?? []} onChange={(q) => update({ quiz: q })} />
+          <QuizEditor quiz={quiz} onChange={(q) => update({ quiz: q })}
+            topics={[...new Set([...(sources.data?.manual ?? []).map((c) => c.topic), ...(sources.data?.weak_topics ?? [])])]} />
         </Section>
       )}
 

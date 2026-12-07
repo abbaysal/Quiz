@@ -141,6 +141,33 @@ def clear_data():
     return {"ok": True}
 
 
+@app.get("/api/quizzes/topics", dependencies=[Depends(require_auth)])
+def get_quiz_topics():
+    """Quizzes in order with their topics, and the manual's chapters to choose from."""
+    db.ensure_schema()
+    with db.connect() as conn:
+        return {"quizzes": db.quiz_topics(conn), "chapters": manual.catalogue(),
+                "topics": db.load_meta(conn)["topics"]}
+
+
+class TopicBody(BaseModel):
+    title: str
+    topic: str | None = None
+    position: int | None = None  # one question only; None = the whole quiz
+
+
+@app.put("/api/quizzes/topic", dependencies=[Depends(require_auth)])
+def put_quiz_topic(body: TopicBody):
+    if body.topic and len(body.topic) > 80:
+        raise HTTPException(400, "Thème trop long (80 caractères au plus).")
+    db.ensure_schema()
+    with db.connect() as conn:
+        n = db.set_quiz_topic(conn, body.title, body.topic, body.position)
+    if n == 0:
+        raise HTTPException(404, "Quiz introuvable.")
+    return {"ok": True, "updated": n}
+
+
 @app.delete("/api/quizzes/{quiz_id}", dependencies=[Depends(require_auth)])
 def delete_quiz(quiz_id: int):
     db.ensure_schema()
@@ -434,7 +461,7 @@ def ai_explain(req: ExplainRequest):
 # Questions similaires (generator)
 # --------------------------------------------------------------------------
 
-from api.generator import pipeline  # noqa: E402
+from api.generator import manual, pipeline  # noqa: E402
 from api.generator.templates import TemplateError  # noqa: E402
 from api.importer.parse import DOCUMENT_TYPES  # noqa: E402
 
@@ -483,9 +510,15 @@ async def generator_extract(file: UploadFile | None = File(None), text: str = Fo
             raise HTTPException(400, "Format non pris en charge : PDF, image, .tex ou .txt.")
     if not text.strip() and content is None:
         raise HTTPException(400, "Collez l'énoncé ou choisissez un fichier.")
-    quiz = ai.extract_quiz(text=text or None, content=content, media_type=media_type, known_topics=topics)
+    known = list(dict.fromkeys([c.topic for c in manual.CHAPTERS] + topics))
+    quiz = pipeline.split_lettered_items(
+        ai.extract_quiz(text=text or None, content=content, media_type=media_type, known_topics=known))
     notes = [quiz.get("notes") or ""]
-    if stored:
+    if len(stored) == 1 and len(quiz["questions"]) > 1:
+        # A quiz imported with one overall mark (gradebook): its topic applies to every question.
+        for q in quiz["questions"]:
+            q["topic"] = q.get("topic") or stored[0]["topic"]
+    elif stored:
         # Fill missing points and topics from the stored quiz, by position
         # (only when the statement has one question per stored question).
         if len(stored) == len(quiz["questions"]):
@@ -508,7 +541,7 @@ def generator_sources():
     weak = [] if responses.empty else [t["topic"] for t in
                                        items.weakest_topics(responses[responses["quiz_kind"] == "original"])["topics"]]
     return {"stored": originals, "weak_topics": weak, "ai_enabled": ai.ai_enabled(),
-            "classes": [c["name"] for c in m["classes"]]}
+            "classes": [c["name"] for c in m["classes"]], "manual": manual.catalogue()}
 
 
 class QuizBody(BaseModel):
@@ -520,10 +553,15 @@ def generator_templates(body: QuizBody):
     quiz = body.quiz
     if not quiz.get("questions"):
         raise HTTPException(400, "Le quiz ne contient aucune question.")
-    slim = {"title": quiz.get("title"), "questions": [
+    slim = {"title": quiz.get("title"), "instructions": quiz.get("instructions") or "", "questions": [
         {k: q.get(k) for k in ("number", "title", "points", "topic", "intro", "parts")}
         for q in quiz["questions"]]}
-    return pipeline.prepare_templates(quiz, ai.make_templates(slim))
+    # The manual's chapter(s): chosen by the teacher, else from the questions' topics.
+    chosen = quiz.get("manual_chapters")
+    chapters = [] if chosen == [0] else manual.chapters_for_quiz(quiz, chosen if isinstance(chosen, list) else None)
+    result = pipeline.prepare_templates(quiz, ai.make_templates(slim, manual.chapter_blocks(chapters)))
+    result["manual_chapters"] = [{"number": c.number, "title": c.title} for c in chapters]
+    return result
 
 
 class CheckBody(BaseModel):

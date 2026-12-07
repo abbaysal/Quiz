@@ -100,7 +100,7 @@ def test_corrected_item_total_matches_pearson():
 
 def test_bad_simulated_question_is_flagged(responses):
     """Quiz 5 Q3 is pure noise in the simulator: low D, flagged."""
-    quiz = filter_responses(responses, quiz_title="Quiz 5 – Logarithme")
+    quiz = filter_responses(responses, quiz_title="Quiz 5")
     matrix, maxp, topics = item_matrix(quiz)
     result = items.item_analysis(matrix, maxp, topics)
     by_label = {i["label"]: i for i in result["items"]}
@@ -111,11 +111,11 @@ def test_bad_simulated_question_is_flagged(responses):
 
 
 def test_weakest_topics_are_the_hardest_simulated_topics(responses):
-    """'intégrales' is the hardest topic in the simulator."""
+    """'trigonométrie' is the hardest topic in the simulator."""
     r = filter_responses(responses, kind="original")
     out = items.weakest_topics(r)
     assert len(out["topics"]) == 3
-    assert out["topics"][0]["topic"] == "intégrales"
+    assert out["topics"][0]["topic"] == "trigonométrie"
     rates = [t["rate"] for t in out["all_topics"]]
     assert rates == sorted(rates)
     for t in out["topics"]:

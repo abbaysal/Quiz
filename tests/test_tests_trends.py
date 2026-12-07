@@ -124,9 +124,9 @@ def test_paired_needs_three_students():
 def test_harder_simulated_rattrapage_lowers_scores(responses):
     """Rattrapage 2 is harder by design: the paired test should see a drop."""
     totals = quiz_totals(responses)
-    ids = totals.loc[totals["quiz_title"] == "Rattrapage 2 – Intégrales", "quiz_id"].unique().tolist()
+    ids = totals.loc[totals["quiz_title"] == "Rattrapage 2 – Quiz 6", "quiz_id"].unique().tolist()
     r = T.original_vs_rattrapage(totals, ids)
-    assert r["original_title"] == "Quiz 6 – Intégrales"
+    assert r["original_title"] == "Quiz 6"
     assert r["ci"]["estimate"] < 0 and r["p_value"] < 0.05
 
 

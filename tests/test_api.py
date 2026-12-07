@@ -56,7 +56,7 @@ def test_health_and_meta(client):
 @pytest.mark.parametrize("path", [
     "/api/stats/overview", "/api/stats/items", "/api/stats/compare", "/api/stats/topics",
     "/api/stats/paired", "/api/stats/trends", "/api/stats/rasch", "/api/stats/rattrapage",
-    "/api/stats/overview?class_id=1", "/api/stats/items?quiz_title=Quiz 5 – Logarithme",
+    "/api/stats/overview?class_id=1", "/api/stats/items?quiz_title=Quiz 5",
 ])
 def test_every_stats_endpoint_answers(client, path):
     r = client.get(path)
@@ -130,3 +130,27 @@ def test_password_protection(client, monkeypatch):
     monkeypatch.delenv("APP_PASSWORD")
     monkeypatch.setenv("VERCEL", "1")                              # deployed without a password
     assert client.get("/api/meta").status_code == 503
+
+
+def test_quiz_topics_in_order_and_editable(client):
+    data = client.get("/api/quizzes/topics").json()
+    titles = [q["title"] for q in data["quizzes"] if q["kind"] == "original"]
+    assert titles[:8] == [f"Quiz {i}" for i in range(1, 9)]  # in date order, no topic in the titles
+    assert [c["topic"] for c in data["chapters"]][:2] == ["exponentielles et logarithmes", "limites et continuité"]
+    q3 = next(q for q in data["quizzes"] if q["title"] == "Quiz 3")
+    assert q3["topic"] == "dérivation" and q3["mixed"] and q3["classes"] == ["12A", "12B", "12C"]
+
+    # The whole quiz, in every class.
+    assert client.put("/api/quizzes/topic", json={"title": "Quiz 3", "topic": "dérivation"}).json()["updated"] == 18
+    q3 = next(q for q in client.get("/api/quizzes/topics").json()["quizzes"] if q["title"] == "Quiz 3")
+    assert not q3["mixed"]
+    # One question only, then no topic at all.
+    client.put("/api/quizzes/topic", json={"title": "Quiz 3", "topic": "limites et continuité", "position": 4})
+    q3 = next(q for q in client.get("/api/quizzes/topics").json()["quizzes"] if q["title"] == "Quiz 3")
+    assert q3["mixed"] and q3["questions"][3]["topic"] == "limites et continuité"
+    client.put("/api/quizzes/topic", json={"title": "Quiz 3", "topic": ""})
+    q3 = next(q for q in client.get("/api/quizzes/topics").json()["quizzes"] if q["title"] == "Quiz 3")
+    assert q3["topic"] is None
+    assert client.put("/api/quizzes/topic", json={"title": "Quiz 99", "topic": "x"}).status_code == 404
+    # Restore the demo topics for the other tests.
+    assert client.post("/api/demo").status_code == 200

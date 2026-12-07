@@ -14,6 +14,7 @@ browser are parsed and checked again like the AI's.
 
 from __future__ import annotations
 
+import re
 import time
 
 from .latex import build_documents
@@ -22,6 +23,38 @@ from .templates import TemplateError, parse_template
 
 TOTAL_BUDGET = 40.0     # seconds of sampling per request, all questions together
 SIMILARITY_WARNING = 0.9
+
+
+# --------------------------------------------------------------------------
+# The class quiz sheet: one instruction, then boxes a, b, c, d
+# --------------------------------------------------------------------------
+
+# An intro that defines something the parts use ("Soit f ...", "f(x) = ...").
+_DEFINES = re.compile(r"=|\bsoit\b|\bon (consid|d[ée]finit|note|pose)|\ben d[ée]duire\b", re.I)
+
+
+def split_lettered_items(quiz: dict) -> dict:
+    """A quiz read as ONE question whose parts are independent items (an
+    instruction such as "Calculer les limites suivantes" then a) b) c) d)) is
+    the class quiz sheet: each item becomes its own question, lettered, and the
+    instruction goes with the quiz instructions. Parts that depend on a common
+    statement (a function defined in the intro, "en déduire") stay together."""
+    questions = quiz.get("questions") or []
+    if len(questions) != 1:
+        return quiz
+    q = questions[0]
+    parts = q.get("parts") or []
+    if len(parts) < 2 or _DEFINES.search(q.get("intro") or "") or any(
+            re.search(r"d[ée]duire|pr[ée]c[ée]dent", p.get("text") or "", re.I) for p in parts):
+        return quiz
+    letters = "abcdefghijklmnopqrstuvwxyz"
+    new_questions = []
+    for i, p in enumerate(parts):
+        number = (p.get("label") or "").strip(" .)") or letters[i % 26]
+        new_questions.append({"number": number, "title": "", "points": p.get("points"), "topic": q.get("topic"),
+                              "intro": "", "parts": [{"label": "", "text": p.get("text") or "", "points": p.get("points")}]})
+    instructions = " ".join(t for t in ((quiz.get("instructions") or "").strip(), (q.get("intro") or "").strip()) if t)
+    return {**quiz, "instructions": instructions, "questions": new_questions}
 
 
 # --------------------------------------------------------------------------

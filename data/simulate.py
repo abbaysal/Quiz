@@ -11,7 +11,7 @@ What is simulated
   each with 5 or 6 questions whose points add up to 20.
 * 2 "rattrapage" (retake) quizzes per class, taken by the students who scored
   below 12/20 on the original quiz (plus a few volunteers).
-* Topic-dependent difficulty (intégrales are harder than suites...).
+* Topic-dependent difficulty (trigonométrie is the hardest, exponentielles et logarithmes the easiest).
 * A small weekly learning trend that differs between classes.
 * 3 struggling students per class (low ability that slowly declines).
 * One deliberately bad question: its score is pure noise, unrelated to
@@ -36,26 +36,33 @@ import pandas as pd
 
 # Average difficulty of each topic on the logit scale (higher = harder).
 TOPIC_DIFFICULTY = {
-    "suites": -0.6,
-    "limites": 0.0,
+    "exponentielles et logarithmes": -0.6,
+    "limites et continuité": 0.0,
     "dérivation": -0.3,
-    "convexité": 0.1,
-    "logarithme": 0.2,
-    "intégrales": 0.5,
-    "probabilités": 0.0,
-    "géométrie dans l'espace": 0.2,
+    "suites": 0.1,
+    "intégration": 0.2,
+    "trigonométrie": 0.5,
+    "isométries du plan": 0.0,
+    "cercles": 0.2,
 }
 
-# The 8 weekly quizzes: (title, list of (topic, max_points)). Points add up to 20.
+# The 8 weekly quizzes, in the order of the class manual's chapters (one
+# chapter per quiz, with a question or two on the previous one). Titles carry
+# no topic: the teacher marks it on the "Quiz et thèmes" page. Points add up to 20.
 QUIZ_PLAN = [
-    ("Quiz 1 – Suites", [("suites", 4), ("suites", 4), ("limites", 4), ("suites", 4), ("limites", 4)]),
-    ("Quiz 2 – Limites", [("limites", 3), ("limites", 4), ("limites", 3), ("suites", 4), ("limites", 6)]),
-    ("Quiz 3 – Dérivation", [("dérivation", 3), ("dérivation", 3), ("dérivation", 4), ("limites", 3), ("dérivation", 3), ("dérivation", 4)]),
-    ("Quiz 4 – Convexité", [("convexité", 4), ("dérivation", 4), ("convexité", 4), ("convexité", 4), ("dérivation", 4)]),
-    ("Quiz 5 – Logarithme", [("logarithme", 4), ("logarithme", 3), ("logarithme", 4), ("dérivation", 3), ("logarithme", 3), ("logarithme", 3)]),
-    ("Quiz 6 – Intégrales", [("intégrales", 4), ("intégrales", 4), ("intégrales", 4), ("logarithme", 4), ("intégrales", 4)]),
-    ("Quiz 7 – Probabilités", [("probabilités", 4), ("probabilités", 3), ("probabilités", 4), ("probabilités", 3), ("probabilités", 3), ("intégrales", 3)]),
-    ("Quiz 8 – Géométrie", [("géométrie dans l'espace", 4), ("géométrie dans l'espace", 4), ("géométrie dans l'espace", 4), ("probabilités", 4), ("géométrie dans l'espace", 4)]),
+    ("Quiz 1", [("exponentielles et logarithmes", 4)] * 5),
+    ("Quiz 2", [("limites et continuité", 3), ("limites et continuité", 4), ("limites et continuité", 3),
+                ("exponentielles et logarithmes", 4), ("limites et continuité", 6)]),
+    ("Quiz 3", [("dérivation", 3), ("dérivation", 3), ("dérivation", 4), ("limites et continuité", 3),
+                ("dérivation", 3), ("dérivation", 4)]),
+    ("Quiz 4", [("suites", 4), ("dérivation", 4), ("suites", 4), ("suites", 4), ("dérivation", 4)]),
+    ("Quiz 5", [("intégration", 4), ("intégration", 3), ("intégration", 4), ("suites", 3), ("intégration", 3),
+                ("intégration", 3)]),
+    ("Quiz 6", [("trigonométrie", 4), ("trigonométrie", 4), ("trigonométrie", 4), ("intégration", 4),
+                ("trigonométrie", 4)]),
+    ("Quiz 7", [("isométries du plan", 4), ("isométries du plan", 3), ("isométries du plan", 4),
+                ("isométries du plan", 3), ("isométries du plan", 3), ("trigonométrie", 3)]),
+    ("Quiz 8", [("cercles", 4), ("cercles", 4), ("cercles", 4), ("isométries du plan", 4), ("cercles", 4)]),
 ]
 
 # Which original quizzes get a rattrapage, and how much harder it is (logits).
@@ -246,7 +253,7 @@ def generate_demo_data(seed: int = 2026) -> DemoData:
             quiz_key += 1
             quiz_rows.append({
                 "key": quiz_key, "class_key": class_row["key"],
-                "title": f"Rattrapage {number} – {title.split(' – ')[1]}",
+                "title": f"Rattrapage {number} – {title}",
                 "quiz_date": FIRST_QUIZ_DATE + timedelta(weeks=qi, days=5),
                 "kind": "rattrapage", "original_key": original_keys[qi],
             })

@@ -392,7 +392,11 @@ def extract_quiz(*, text: str | None = None, content: bytes | None = None, media
         "You transcribe a French high-school mathematics test (lycée) into a structure, for its teacher. "
         "Copy the statement faithfully, in French, without solving anything and without adding or "
         "removing questions. One entry per numbered exercise or question ('Exercice 2', 'Question 3', "
-        "'3.'); 'number' is its number as written ('1', '2', 'A'...), 'title' its heading as written "
+        "'3.'). The class quiz sheet is a common instruction (e.g. 'Calculer les limites suivantes') "
+        "followed by boxes or items a, b, c, d: there EACH lettered item is a separate question "
+        "('number' = its letter, empty 'intro', one part with an empty label) and the common instruction "
+        "goes in 'instructions'. Keep sub-questions inside one question only when they depend on a common "
+        "statement (a function or a sequence defined in the intro, 'en déduire'...). 'number' is its number as written ('1', '2', 'A'...), 'title' its heading as written "
         "(e.g. 'Exercice 1') or an empty string. 'intro' is the common text before the sub-questions; "
         "'parts' are its sub-questions in order, 'label' as written ('a', '1.', 'b)') without the "
         "punctuation, or an empty string. A question without sub-questions has one part with an empty "
@@ -540,7 +544,8 @@ For each question:
 - templatable: false when the question cannot be varied with numbers (proof, open question,
   graph or figure reading, geometry construction, vocabulary...). Then give a short French
   'reason' and leave the other lists empty (copy intro and parts texts with task type "none").
-- parameters: the numbers that vary. Integer range: "min" and "max" as integer strings (at most
+- parameters: the numbers that vary (at most 12 per question, about 3 per part: a number that does
+  not need to vary for the question to be new can stay fixed). Integer range: "min" and "max" as integer strings (at most
   60 apart, e.g. "-9" and "9") with "values" empty. Or an explicit list "values" (strings: "3",
   "-1/2", "0.25" — write decimals with a point when the original writes a decimal) with min and
   max "". "exclude": values to skip (e.g. "0").
@@ -630,9 +635,22 @@ Write 'notes' in French: anything the teacher should check.
 """ + MARKUP_RULES
 
 
-def make_templates(quiz: dict) -> dict:
+MANUAL_GUIDE = """
+The attached PDF pages are the chapter(s) of the class manual this quiz comes from. Use them as the
+source: the new versions must look like the exercises of the quiz AND of the manual (same notation,
+same wording style, same kinds of functions and numbers). When you choose the parameter ranges and
+constraints, keep the values of the kind the manual uses for this type of exercise. Never copy a
+manual exercise in place of a quiz question: each template stays the quiz question with numbers
+that vary.
+"""
+
+
+def make_templates(quiz: dict, manual_blocks: list[dict] | None = None) -> dict:
     """Ask Claude for one parametric template per question of the quiz (the
-    structure the teacher reviewed). Answers are computed later by SymPy."""
-    return _call("templates", TEMPLATE_GUIDE,
-                 [{"type": "text", "text": "Quiz (JSON) :\n" + json.dumps(quiz, ensure_ascii=False)[:60000]}],
+    structure the teacher reviewed), with the manual's chapter pages as the
+    source. Answers are computed later by SymPy."""
+    blocks = list(manual_blocks or [])
+    system = TEMPLATE_GUIDE + (MANUAL_GUIDE if blocks else "")
+    return _call("templates", system,
+                 blocks + [{"type": "text", "text": "Quiz (JSON) :\n" + json.dumps(quiz, ensure_ascii=False)[:60000]}],
                  MAX_TOKENS_TEMPLATES, schema=TEMPLATE_SCHEMA, effort="medium", timeout=TEMPLATE_TIMEOUT)

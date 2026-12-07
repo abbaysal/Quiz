@@ -12,10 +12,28 @@ function toNumber(v: string): number | null {
   return v.trim() === "" || Number.isNaN(n) ? null : n;
 }
 
-export default function QuizEditor({ quiz, onChange }: { quiz: Quiz; onChange: (q: Quiz) => void }) {
+const LETTERS = "abcdefghijklmnopqrstuvwxyz";
+
+/** One question per sub-question (the class sheet: boxes a, b, c, d); the
+ *  common text goes with the quiz instructions. */
+function split(quiz: Quiz, i: number): Quiz {
+  const q = quiz.questions[i];
+  const items: QuizQuestion[] = q.parts.map((p, j) => ({
+    number: p.label.replace(/[.)\s]/g, "") || LETTERS[j % 26], title: "", points: p.points, topic: q.topic,
+    intro: "", parts: [{ label: "", text: p.text, points: p.points }],
+  }));
+  const intro = q.intro.trim();
+  const instructions = intro && !quiz.instructions.includes(intro) ? [quiz.instructions.trim(), intro].filter(Boolean).join(" ") : quiz.instructions;
+  return { ...quiz, instructions, questions: [...quiz.questions.slice(0, i), ...items, ...quiz.questions.slice(i + 1)] };
+}
+
+export default function QuizEditor({ quiz, onChange, topics = [] }: { quiz: Quiz; onChange: (q: Quiz) => void; topics?: string[] }) {
   const setQ = (i: number, q: QuizQuestion) => onChange({ ...quiz, questions: quiz.questions.map((x, k) => (k === i ? q : x)) });
   return (
     <div className="space-y-4">
+      <datalist id="quiz-topics">
+        {topics.map((t) => <option key={t} value={t} />)}
+      </datalist>
       <div className="grid md:grid-cols-3 gap-3">
         <label className="text-[13px] text-muted flex flex-col gap-1">
           Titre
@@ -41,9 +59,15 @@ export default function QuizEditor({ quiz, onChange }: { quiz: Quiz; onChange: (
             </label>
             <label className="text-[13px] text-muted flex items-center gap-1">
               Thème
-              <input className={`${input} w-40`} value={q.topic ?? ""} onChange={(e) => setQ(i, { ...q, topic: e.target.value || null })} />
+              <input className={`${input} w-52`} list="quiz-topics" value={q.topic ?? ""} onChange={(e) => setQ(i, { ...q, topic: e.target.value || null })} />
             </label>
-            <Button variant="quiet" className="ml-auto" onClick={() => onChange({ ...quiz, questions: quiz.questions.filter((_, k) => k !== i) })}>
+            {q.parts.length > 1 && (
+              <Button variant="secondary" className="ml-auto" title="Chaque sous-question devient une question (cases a, b, c, d de la feuille de quiz) ; le texte commun passe dans les consignes."
+                onClick={() => onChange(split(quiz, i))}>
+                Séparer en {q.parts.length} questions
+              </Button>
+            )}
+            <Button variant="quiet" className={q.parts.length > 1 ? "" : "ml-auto"} onClick={() => onChange({ ...quiz, questions: quiz.questions.filter((_, k) => k !== i) })}>
               Supprimer la question
             </Button>
           </div>

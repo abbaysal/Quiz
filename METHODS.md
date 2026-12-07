@@ -341,7 +341,7 @@ Les données sont simulées avec le modèle à crédit partiel lui-même :
   (12B progresse le plus vite) ;
 - une variation « forme du jour » à chaque quiz ;
 - 3 élèves en difficulté par classe ;
-- des thèmes de difficulté différente (les intégrales sont les plus difficiles) ;
+- des thèmes de difficulté différente, dans l'ordre des chapitres du manuel (la trigonométrie est la plus difficile) ;
 - 3 % d'absences ;
 - une question volontairement mauvaise (Quiz 5, Q3, notée au hasard) ;
 - 2 rattrapages : le premier de même difficulté que l'original, le second plus

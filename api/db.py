@@ -145,6 +145,46 @@ def load_meta(conn) -> dict:
     return {"classes": classes, "quizzes": quizzes, "planned": planned, "topics": topics}
 
 
+def quiz_topics(conn) -> list[dict]:
+    """Every quiz title in date order, with its classes and the topic of each
+    question (from the first class: the same quiz has the same questions)."""
+    with conn.cursor() as cur:
+        cur.execute("""
+            SELECT q.title, q.kind, min(q.quiz_date) AS quiz_date, array_agg(DISTINCT c.name) AS classes,
+                   min(q.id) AS first_id, bool_or(EXISTS (SELECT 1 FROM scores sc JOIN questions q2
+                       ON q2.id = sc.question_id WHERE q2.quiz_id = q.id)) AS has_scores
+            FROM quizzes q JOIN classes c ON c.id = q.class_id
+            GROUP BY q.title, q.kind ORDER BY min(q.quiz_date), q.title""")
+        quizzes = cur.fetchall()
+        cur.execute("SELECT quiz_id, position, label, max_points::float AS max_points, topic FROM questions "
+                    "WHERE quiz_id = ANY(%s) ORDER BY quiz_id, position", ([q["first_id"] for q in quizzes],))
+        questions: dict[int, list] = {}
+        for r in cur.fetchall():
+            questions.setdefault(r.pop("quiz_id"), []).append(r)
+    out = []
+    for q in quizzes:
+        qs = questions.get(q["first_id"], [])
+        counts: dict[str | None, int] = {}
+        for x in qs:
+            counts[x["topic"]] = counts.get(x["topic"], 0) + 1
+        main = max(counts, key=lambda t: (t is not None, counts[t])) if counts else None
+        out.append({"title": q["title"], "kind": q["kind"], "date": q["quiz_date"].isoformat(),
+                    "classes": sorted(q["classes"]), "has_scores": q["has_scores"], "questions": qs,
+                    "topic": main,  # the most frequent topic
+                    "mixed": len(counts) > 1})
+    return out
+
+
+def set_quiz_topic(conn, title: str, topic: str | None, position: int | None = None) -> int:
+    """Set the topic of a quiz (all its questions, or one) in every class. Returns the rows changed."""
+    topic = (topic or "").strip() or None
+    with conn.cursor() as cur:
+        cur.execute("UPDATE questions SET topic = %s WHERE quiz_id IN (SELECT id FROM quizzes WHERE title = %s)"
+                    + (" AND position = %s" if position is not None else ""),
+                    (topic, title) + ((position,) if position is not None else ()))
+        return cur.rowcount
+
+
 def load_students(conn, class_id: int | None = None) -> list[dict]:
     """Students with their display names: for the teacher's own screens only."""
     with conn.cursor() as cur:
