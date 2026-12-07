@@ -7,6 +7,7 @@ import { useEffect, useState } from "react";
 import { SelectionProvider, useSelection } from "./Selection";
 import { dateFr } from "@/lib/format";
 import { useThemeMode, type ThemeMode } from "@/lib/theme";
+import QuickSearch from "./QuickSearch";
 
 // Simple 24x24 stroke icons (drawn here, no icon library).
 const ICONS: Record<string, React.ReactNode> = {
@@ -66,8 +67,18 @@ const NAV: { group: string; items: NavItem[] }[] = [
   },
 ];
 
-/** Pages where the class / quiz filters change what is shown. */
-const FILTERED = ["/overview", "/students", "/distributions", "/questions", "/comparisons", "/evolution", "/rasch", "/rattrapage"];
+/** Which filters change what each page shows (the others are hidden there). */
+const PAGE_FILTERS: Record<string, { cls: boolean; quiz: boolean; note?: string }> = {
+  "/overview": { cls: true, quiz: true },
+  "/students": { cls: true, quiz: false },
+  "/distributions": { cls: true, quiz: true },
+  "/questions": { cls: true, quiz: true },
+  "/comparisons": { cls: true, quiz: true },
+  "/evolution": { cls: true, quiz: false, note: "Tous les quiz originaux du trimestre" },
+  "/rasch": { cls: false, quiz: false, note: "Toutes les classes et tous les quiz ensemble (le modèle a besoin de beaucoup de réponses)." },
+  "/rattrapage": { cls: true, quiz: false },
+};
+const FILTERED = Object.keys(PAGE_FILTERS);
 
 function ThemeToggle() {
   const [mode, setMode] = useThemeMode();
@@ -152,48 +163,64 @@ function Sidebar({ open, onNavigate }: { open: boolean; onNavigate: () => void }
   );
 }
 
-function Filters() {
+function Filters({ cls, quiz, note }: { cls: boolean; quiz: boolean; note?: string }) {
   const { meta, classId, setClassId, quizTitle, setQuizTitle, quizTitles, showNames, setShowNames } = useSelection();
   const originals = quizTitles.filter((q) => q.kind === "original");
   const retakes = quizTitles.filter((q) => q.kind === "rattrapage");
   const select = "border rounded-lg px-2.5 py-1.5 text-[13.5px]";
+  // Step through the quizzes in date order ("le plus récent" = the last original quiz).
+  const ordered = quizTitles.map((q) => q.title);
+  const current = quizTitle ?? originals[originals.length - 1]?.title ?? null;
+  const i = current ? ordered.indexOf(current) : -1;
+  const step = (d: number) => {
+    const t = ordered[i + d];
+    if (t) setQuizTitle(t);
+  };
+  const stepBtn = "w-8 h-8 rounded-lg border border-line text-muted hover:text-ink hover:bg-paper disabled:opacity-35 disabled:hover:bg-transparent";
   return (
     <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm">
-      <label className="flex items-center gap-2">
-        <span className="text-muted">Classe</span>
-        <select className={select} value={classId ?? ""} onChange={(e) => setClassId(e.target.value ? Number(e.target.value) : null)}>
-          <option value="">Toutes les classes</option>
-          {meta?.classes.map((c) => (
-            <option key={c.id} value={c.id}>
-              {c.name}
-            </option>
-          ))}
-        </select>
-      </label>
-      <label className="flex items-center gap-2">
-        <span className="text-muted">Quiz</span>
-        <select className={`${select} max-w-[22rem]`} value={quizTitle ?? ""} onChange={(e) => setQuizTitle(e.target.value || null)}>
-          <option value="">Le plus récent</option>
-          {originals.length > 0 && (
-            <optgroup label="Quiz">
-              {originals.map((q) => (
-                <option key={q.title} value={q.title}>
-                  {q.title} ({dateFr(q.date)})
-                </option>
-              ))}
-            </optgroup>
-          )}
-          {retakes.length > 0 && (
-            <optgroup label="Rattrapages">
-              {retakes.map((q) => (
-                <option key={q.title} value={q.title}>
-                  {q.title} ({dateFr(q.date)})
-                </option>
-              ))}
-            </optgroup>
-          )}
-        </select>
-      </label>
+      {cls && (
+        <label className="flex items-center gap-2">
+          <span className="text-muted">Classe</span>
+          <select className={select} value={classId ?? ""} onChange={(e) => setClassId(e.target.value ? Number(e.target.value) : null)}>
+            <option value="">Toutes les classes</option>
+            {meta?.classes.map((c) => (
+              <option key={c.id} value={c.id}>
+                {c.name}
+              </option>
+            ))}
+          </select>
+        </label>
+      )}
+      {quiz && (
+        <div className="flex items-center gap-1.5">
+          <label htmlFor="quiz-filter" className="text-muted mr-0.5">Quiz</label>
+          <button className={stepBtn} onClick={() => step(-1)} disabled={i <= 0} title="Quiz précédent" aria-label="Quiz précédent">‹</button>
+          <select id="quiz-filter" className={`${select} max-w-[22rem]`} value={quizTitle ?? ""} onChange={(e) => setQuizTitle(e.target.value || null)}>
+            <option value="">Le plus récent{originals.length ? ` (${originals[originals.length - 1].title})` : ""}</option>
+            {originals.length > 0 && (
+              <optgroup label="Quiz">
+                {originals.map((q) => (
+                  <option key={q.title} value={q.title}>
+                    {q.title} ({dateFr(q.date)})
+                  </option>
+                ))}
+              </optgroup>
+            )}
+            {retakes.length > 0 && (
+              <optgroup label="Rattrapages">
+                {retakes.map((q) => (
+                  <option key={q.title} value={q.title}>
+                    {q.title} ({dateFr(q.date)})
+                  </option>
+                ))}
+              </optgroup>
+            )}
+          </select>
+          <button className={stepBtn} onClick={() => step(1)} disabled={i < 0 || i >= ordered.length - 1} title="Quiz suivant" aria-label="Quiz suivant">›</button>
+        </div>
+      )}
+      {note && <span className="text-[13px] text-muted">{note}</span>}
       <label className="flex items-center gap-2 text-muted cursor-pointer select-none">
         <input type="checkbox" checked={showNames} onChange={(e) => setShowNames(e.target.checked)} />
         Afficher les noms
@@ -204,14 +231,14 @@ function Filters() {
 
 function TopBar({ onMenu }: { onMenu: () => void }) {
   const path = usePathname();
-  const filtered = FILTERED.some((p) => path === p || path.startsWith(p + "/"));
+  const key = FILTERED.find((p) => path === p || path.startsWith(p + "/"));
   return (
     <div className="no-print sticky top-0 z-20 border-b border-line bg-surface/85 backdrop-blur px-4 md:px-8 py-2.5 flex items-center gap-4 min-h-[52px]">
       <button className="md:hidden text-muted hover:text-ink" onClick={onMenu} aria-label="Menu">
         <Icon name="menu" className="w-[22px] h-[22px]" />
       </button>
-      {filtered ? (
-        <Filters />
+      {key ? (
+        <Filters {...PAGE_FILTERS[key]} />
       ) : (
         <span className="text-[13px] text-muted hidden md:inline">
           {path.startsWith("/import")
@@ -221,6 +248,9 @@ function TopBar({ onMenu }: { onMenu: () => void }) {
               : "Préparez de nouvelles versions d'un quiz, avec réponses vérifiées, à partir du manuel."}
         </span>
       )}
+      <div className="ml-auto shrink-0">
+        <QuickSearch nav={NAV.flatMap((g) => g.items)} />
+      </div>
     </div>
   );
 }

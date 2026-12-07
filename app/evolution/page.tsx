@@ -1,4 +1,5 @@
 "use client";
+import StudentLink from "@/components/StudentLink";
 import Plot from "@/components/charts/Plot";
 import { ACCENT, DIVERGING, GRAY, LIGHT_GRAY, baseLayout, chartTitle, classColor } from "@/components/charts/theme";
 import { useSelection } from "@/components/Selection";
@@ -118,7 +119,7 @@ export default function EvolutionPage() {
           csvName="eleves-en-difficulte"
           rows={data.at_risk}
           columns={[
-            { header: "Élève", cell: (r) => label(r.student_code), csv: (r) => r.student_code },
+            { header: "Élève", cell: (r) => <StudentLink code={r.student_code} />, csv: (r) => r.student_code },
             { header: "Classe", cell: (r) => r.class_name, csv: (r) => r.class_name },
             { header: "Statut", cell: (r) => <Tag tone={r.current ? "bad" : "neutral"}>{r.status}</Tag>, csv: (r) => r.status },
             { header: "Quiz sous le seuil", cell: (r) => r.n_below, csv: (r) => r.n_below, align: "right" },

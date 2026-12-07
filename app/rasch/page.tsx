@@ -1,7 +1,7 @@
 "use client";
+import StudentLink from "@/components/StudentLink";
 import Plot from "@/components/charts/Plot";
 import { ACCENT, GRAY, MUTED, baseLayout, chartTitle } from "@/components/charts/theme";
-import { useSelection } from "@/components/Selection";
 import { DataTable, EmptyState, ErrorBox, Loading, Notice, PageHeader, Section, Tag, useApi } from "@/components/ui";
 import { getJSON } from "@/lib/api";
 import { interval, num } from "@/lib/format";
@@ -75,7 +75,6 @@ function WrightMap({ data }: { data: Rasch }) {
 }
 
 export default function RaschPage() {
-  const { label } = useSelection();
   const { data, error, loading } = useApi(() => getJSON<Rasch>("stats/rasch"), []);
   if (error) return <ErrorBox message={error} />;
   if (loading && !data) return <Loading />;
@@ -163,7 +162,7 @@ export default function RaschPage() {
           maxHeight={420}
           rows={[...data.persons].sort((a, b) => a.theta - b.theta)}
           columns={[
-            { header: "Élève", cell: (r) => label(r.student_code), csv: (r) => r.student_code },
+            { header: "Élève", cell: (r) => <StudentLink code={r.student_code} />, csv: (r) => r.student_code },
             { header: "Classe", cell: (r) => r.class_name, csv: (r) => r.class_name },
             { header: "θ", cell: (r) => num(r.theta, 2), csv: (r) => r.theta, align: "right" },
             { header: "Erreur-type", cell: (r) => num(r.se, 2), csv: (r) => r.se, align: "right" },

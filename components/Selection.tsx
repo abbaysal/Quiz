@@ -17,6 +17,7 @@ export type QuizInfo = {
   n_questions: number;
   max_total: number;
 };
+export type StudentInfo = { code: string; display_name: string | null; class_name: string };
 export type Meta = { classes: ClassInfo[]; quizzes: QuizInfo[]; topics: string[]; ai_enabled: boolean };
 
 type SelectionState = {
@@ -30,6 +31,7 @@ type SelectionState = {
   quizTitles: { title: string; date: string; kind: string }[];
   classNames: string[]; // all class names, sorted: fixes each class's colour
   names: Record<string, string>; // student code -> display name
+  students: StudentInfo[]; // every student (code, name, class), for the quick search
   showNames: boolean;
   setShowNames: (v: boolean) => void;
   label: (code: string) => string; // code, or "code · name" when names are shown
@@ -43,6 +45,7 @@ export function SelectionProvider({ children }: { children: React.ReactNode }) {
   const [classId, setClassIdState] = useState<number | null>(null);
   const [quizTitle, setQuizTitleState] = useState<string | null>(null);
   const [names, setNames] = useState<Record<string, string>>({});
+  const [students, setStudents] = useState<StudentInfo[]>([]);
   const [showNames, setShowNamesState] = useState(true);
 
   const reloadMeta = useCallback(async () => {
@@ -50,7 +53,8 @@ export function SelectionProvider({ children }: { children: React.ReactNode }) {
       const m = await getJSON<Meta>("meta");
       setMeta(m);
       setMetaError(null);
-      const students = await getJSON<{ code: string; display_name: string | null }[]>("students");
+      const students = await getJSON<StudentInfo[]>("students");
+      setStudents(students);
       setNames(Object.fromEntries(students.filter((s) => s.display_name).map((s) => [s.code, s.display_name!])));
     } catch (e) {
       setMetaError((e as Error).message);
@@ -111,7 +115,7 @@ export function SelectionProvider({ children }: { children: React.ReactNode }) {
     <Ctx.Provider
       value={{
         meta, metaError, reloadMeta, classId, setClassId, quizTitle, setQuizTitle, quizTitles,
-        classNames, names, showNames, setShowNames, label,
+        classNames, names, students, showNames, setShowNames, label,
       }}
     >
       {children}

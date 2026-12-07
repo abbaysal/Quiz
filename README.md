@@ -9,8 +9,11 @@ and difficulty.
 
 The menu is grouped by task: *Données* (import), *Analyse* (overview,
 students and marks, distributions, questions, comparisons, evolution, Rasch) and *Rattrapage* (themes to work on
-again, then new versions of a quiz). The class / quiz filters appear only on
-the pages they affect. A light / dark / automatic theme switch sits at the
+again, then new versions of a quiz). Each page shows only the filters that
+change it (class, quiz; ‹ › step to the previous / next quiz). **Quick
+search**: `Ctrl K` / `⌘ K` (or `/`) jumps to a page, a quiz or a student's
+sheet. Student names in every table open their sheet (`/students?code=…`),
+where ‹ › (or the ← → keys) go to the previous / next student. A light / dark / automatic theme switch sits at the
 bottom of the menu; all colours are tokens in `app/globals.css`, charts swap
 their colours in `components/charts/theme.ts` (`darken`), and printing always
 uses the light theme.

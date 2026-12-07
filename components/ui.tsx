@@ -57,12 +57,12 @@ export function Section({
 }) {
   return (
     <section className="bg-surface border border-line rounded-xl shadow-[var(--shadow-card)] mb-6 overflow-hidden">
-      <div className="flex items-start justify-between gap-4 px-5 pt-4 pb-3 border-b border-line">
+      <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-x-4 gap-y-2 px-5 pt-4 pb-3 border-b border-line">
         <div>
           <h2 className="text-[15px] font-semibold">{title}</h2>
           {note && <div className="text-[13px] text-muted mt-0.5">{note}</div>}
         </div>
-        {actions && <div className="no-print flex gap-2">{actions}</div>}
+        {actions && <div className="no-print flex flex-wrap sm:justify-end gap-2 sm:shrink-0">{actions}</div>}
       </div>
       <div className="p-5">{children}</div>
     </section>
@@ -81,7 +81,7 @@ export function Button({
   }[variant];
   return (
     <button
-      className={`text-[13px] px-3 py-1.5 rounded-lg transition-[background-color,border-color,filter] disabled:cursor-not-allowed ${styles} ${className}`}
+      className={`text-[13px] px-3 py-1.5 rounded-lg whitespace-nowrap transition-[background-color,border-color,filter] disabled:cursor-not-allowed ${styles} ${className}`}
       {...props}
     />
   );

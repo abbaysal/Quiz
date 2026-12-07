@@ -1,7 +1,8 @@
 "use client";
 // The teacher's gradebook: every student with their name and marks, average,
 // rank in the class and trend; click a student to see them against the class.
-import { useEffect, useMemo, useRef, useState } from "react";
+import { Suspense, useEffect, useMemo, useRef, useState } from "react";
+import { useSearchParams } from "next/navigation";
 import Plot from "@/components/charts/Plot";
 import { ACCENT, GRAY, MUTED, baseLayout, chartTitle } from "@/components/charts/theme";
 import { useSelection } from "@/components/Selection";
@@ -49,7 +50,9 @@ function TrendCell({ t }: { t: number | null }) {
   return <span className={tone} title={`${num(t, 2)} point par quiz (droite des moindres carrés)`}>{arrow} {t > 0 ? "+" : ""}{num(t, 2)}</span>;
 }
 
-function StudentDetail({ code, onClose }: { code: string; onClose: () => void }) {
+function StudentDetail({ code, onClose, onPrev, onNext, position }: {
+  code: string; onClose: () => void; onPrev?: () => void; onNext?: () => void; position?: string;
+}) {
   const { label } = useSelection();
   const { data, error, loading } = useApi(() => getJSON<Detail>("stats/student", { code }), [code]);
   const ref = useRef<HTMLDivElement>(null);
@@ -62,7 +65,14 @@ function StudentDetail({ code, onClose }: { code: string; onClose: () => void })
       <Section
         title={`${who} — ${data?.class_name ?? ""}`}
         note="Ses notes comparées à sa classe : bande foncée = la moitié centrale de la classe (Q1 à Q3), bande claire = de la plus basse à la plus haute note."
-        actions={<Button variant="quiet" onClick={onClose}>Fermer</Button>}
+        actions={
+          <>
+            {position && <span className="self-center text-[12px] text-faint num mr-1 whitespace-nowrap">{position}</span>}
+            <Button variant="secondary" onClick={onPrev} disabled={!onPrev} title="Élève précédent (←)">‹ Précédent</Button>
+            <Button variant="secondary" onClick={onNext} disabled={!onNext} title="Élève suivant (→)">Suivant ›</Button>
+            <Button variant="quiet" onClick={onClose} title="Fermer (Échap)">Fermer</Button>
+          </>
+        }
       >
         {error && <ErrorBox message={error} />}
         {loading && !data && <Loading />}
@@ -170,6 +180,15 @@ function DetailBody({ d }: { d: Detail }) {
 }
 
 export default function StudentsPage() {
+  return (
+    <Suspense fallback={<Loading />}>
+      <Gradebook />
+    </Suspense>
+  );
+}
+
+function Gradebook() {
+  const params = useSearchParams();
   const { classId } = useSelection();
   const [query, setQuery] = useState("");
   const [mode, setMode] = useState<"20" | "pts">("20");
@@ -183,6 +202,35 @@ export default function StudentsPage() {
     const list = q ? data.students.filter((s) => `${s.name ?? ""} ${s.code} ${s.class_name}`.toLowerCase().includes(q)) : data.students;
     return [...list].sort((a, b) => a.class_name.localeCompare(b.class_name) || (a.rank ?? 1e9) - (b.rank ?? 1e9));
   }, [data, query]);
+
+  // Open the sheet named in the address (/students?code=12B-07), keep the address in step.
+  const wanted = params.get("code");
+  useEffect(() => {
+    if (wanted) setSelected(wanted);
+  }, [wanted]);
+  useEffect(() => {
+    const url = new URL(window.location.href);
+    if (selected) url.searchParams.set("code", selected);
+    else url.searchParams.delete("code");
+    window.history.replaceState(null, "", url);
+  }, [selected]);
+
+  // Previous / next student in the list as shown; ← → and Échap on the keyboard.
+  const at = selected ? rows.findIndex((r) => r.code === selected) : -1;
+  const prev = at > 0 ? rows[at - 1].code : null;
+  const next = at >= 0 && at < rows.length - 1 ? rows[at + 1].code : null;
+  useEffect(() => {
+    if (!selected) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.target instanceof HTMLElement && e.target.closest("input, textarea, select")) return;
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      if (e.key === "ArrowLeft" && prev) setSelected(prev);
+      else if (e.key === "ArrowRight" && next) setSelected(next);
+      else if (e.key === "Escape") setSelected(null);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [selected, prev, next]);
 
   if (error) return <ErrorBox message={error} />;
   if (loading && !data) return <Loading />;
@@ -227,7 +275,15 @@ export default function StudentsPage() {
         <Kpi label="En baisse" value={String(data.students.filter((s) => (s.trend ?? 0) < -0.25).length)} hint="perdent plus de 0,25 pt par quiz" />
       </div>
 
-      {selected && <StudentDetail code={selected} onClose={() => setSelected(null)} />}
+      {selected && (
+        <StudentDetail
+          code={selected}
+          onClose={() => setSelected(null)}
+          onPrev={prev ? () => setSelected(prev) : undefined}
+          onNext={next ? () => setSelected(next) : undefined}
+          position={at >= 0 ? `${at + 1} / ${rows.length}` : undefined}
+        />
+      )}
 
       <Section
         title="Carnet de notes"

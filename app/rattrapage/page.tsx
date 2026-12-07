@@ -1,4 +1,5 @@
 "use client";
+import StudentLink from "@/components/StudentLink";
 import Plot from "@/components/charts/Plot";
 import { ACCENT, GRAY, baseLayout, chartTitle } from "@/components/charts/theme";
 import { useSelection } from "@/components/Selection";
@@ -15,7 +16,7 @@ type WeakTopic = TopicRate & {
 type Data = { empty?: boolean; topics: WeakTopic[]; all_topics: TopicRate[] };
 
 export default function RattrapagePage() {
-  const { classId, label } = useSelection();
+  const { classId } = useSelection();
   const { data, error, loading } = useApi(() => getJSON<Data>("stats/rattrapage", { class_id: classId }), [classId]);
   if (error) return <ErrorBox message={error} />;
   if (loading && !data) return <Loading />;
@@ -89,7 +90,7 @@ export default function RattrapagePage() {
                 maxHeight={260}
                 rows={t.students_below_50}
                 columns={[
-                  { header: "Élève", cell: (r) => label(r.student_code), csv: (r) => r.student_code },
+                  { header: "Élève", cell: (r) => <StudentLink code={r.student_code} />, csv: (r) => r.student_code },
                   { header: "Réussite", cell: (r) => pct(r.rate, 0, true), csv: (r) => r.rate, align: "right" },
                 ]}
               />

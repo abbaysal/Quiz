@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import StudentLink from "@/components/StudentLink";
 import Plot from "@/components/charts/Plot";
 import { ACCENT, baseLayout, chartTitle, classColor } from "@/components/charts/theme";
 import { useSelection } from "@/components/Selection";
@@ -88,7 +89,7 @@ function AskData({ classId }: { classId: number | null }) {
 }
 
 export default function OverviewPage() {
-  const { classId, quizTitle, classNames, label } = useSelection();
+  const { classId, quizTitle, classNames } = useSelection();
   const { data, error, loading } = useApi(
     () => getJSON<Overview>("stats/overview", { class_id: classId, quiz_title: quizTitle }),
     [classId, quizTitle],
@@ -178,7 +179,7 @@ export default function OverviewPage() {
             csvName={`atypiques-${data.quiz_title}`}
             rows={data.outliers}
             columns={[
-              { header: "Élève", cell: (r) => label(r.student_code), csv: (r) => r.student_code },
+              { header: "Élève", cell: (r) => <StudentLink code={r.student_code} />, csv: (r) => r.student_code },
               { header: "Classe", cell: (r) => r.class_name, csv: (r) => r.class_name },
               { header: "Note", cell: (r) => num(r.score20), csv: (r) => r.score20, align: "right" },
               { header: "z", cell: (r) => num(r.z, 2), csv: (r) => r.z, align: "right" },
@@ -191,7 +192,7 @@ export default function OverviewPage() {
             csvName="eleves-a-risque"
             rows={data.at_risk.filter((r) => r.current)}
             columns={[
-              { header: "Élève", cell: (r) => label(r.student_code), csv: (r) => r.student_code },
+              { header: "Élève", cell: (r) => <StudentLink code={r.student_code} />, csv: (r) => r.student_code },
               { header: "Classe", cell: (r) => r.class_name, csv: (r) => r.class_name },
               { header: "Dernières notes", cell: (r) => r.last_scores.map((s) => num(s)).join(" · "), csv: (r) => r.last_scores.join(" ") },
               { header: "Moyenne", cell: (r) => num(r.mean), csv: (r) => r.mean, align: "right" },
