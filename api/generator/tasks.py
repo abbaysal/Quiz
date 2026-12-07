@@ -24,7 +24,7 @@ from dataclasses import dataclass, field
 
 import sympy as sp
 
-from .latex import fr, fr_decimal, fr_number, m
+from .latex import SEP, fr, fr_decimal, fr_number, m
 from .templates import Template, TemplateError
 
 
@@ -417,9 +417,16 @@ def t_integral(c: Context, task) -> Result:
     value = sp.simplify(Fb - Fa)
     body = f"\\left({fr(f)}\\right)" if isinstance(f, sp.Add) else fr(f)
     integral = f"\\int_{{{fr(a)}}}^{{{fr(b)}}} {body} \\, \\mathrm{{d}}x"
-    steps.append(f"${integral} = F({fr(b)}) - F({fr(a)}) = {fr(Fb)} - ({fr(Fa)})$")
+    steps.append(f"${integral} = F({fr(b)}) - F({fr(a)}) = {fr(Fb)} - {_minus(Fa)}$")
     steps.append(f"$= {fr(value)}$")
     return Result(value, f"${integral} = {fr(value)}$", steps, ("integral", "définie", kind_of(value)), [value])
+
+
+def _shift(p, bare: bool = False) -> str:
+    """n - p for the general term: "n" when p = 0."""
+    if p == 0:
+        return "n"
+    return f"n - {fr(p)}" if bare else f"(n - {fr(p)})"
 
 
 def t_sequence(c: Context, task) -> Result:
@@ -433,7 +440,7 @@ def t_sequence(c: Context, task) -> Result:
         raise TaskError("Indices invalides.")
     if kind == "arithmetic":
         term = u_p + (n - p) * r
-        steps = [f"$(u_n)$ est arithmétique de raison $r = {fr(r)}$ : $u_n = u_{{{fr(p)}}} + (n - {fr(p)})r$"]
+        steps = [f"$(u_n)$ est arithmétique de raison $r = {fr(r)}$ : $u_n = u_{{{fr(p)}}} + {_shift(p)}r$"]
         if op == "term":
             steps.append(f"$u_{{{fr(n)}}} = {fr(u_p)} + {fr(n - p)} \\times {fr(r)} = {fr(term)}$")
             return Result(term, f"$u_{{{fr(n)}}} = {fr(term)}$", steps, ("sequence", kind, op), [term])
@@ -446,7 +453,7 @@ def t_sequence(c: Context, task) -> Result:
         if r == 0 or r == 1:
             raise TaskError("Raison dégénérée.")
         term = u_p * r ** (n - p)
-        steps = [f"$(u_n)$ est géométrique de raison $q = {fr(r)}$ : $u_n = u_{{{fr(p)}}} \\times q^{{n - {fr(p)}}}$"]
+        steps = [f"$(u_n)$ est géométrique de raison $q = {fr(r)}$ : $u_n = u_{{{fr(p)}}} \\times q^{{{_shift(p, bare=True)}}}$"]
         if op == "term":
             steps.append(f"$u_{{{fr(n)}}} = {fr(u_p)} \\times ({fr(r)})^{{{fr(n - p)}}} = {fr(term)}$")
             return Result(term, f"$u_{{{fr(n)}}} = {fr(term)}$", steps, ("sequence", kind, op), [term])
@@ -461,12 +468,22 @@ def t_sequence(c: Context, task) -> Result:
 BINOMIAL_EVENTS = {"eq": "=", "le": r"\leqslant", "lt": "<", "ge": r"\geqslant", "gt": ">"}
 
 
+def _power(base, exp) -> str:
+    """(0,2)^{3} with parentheses, so that 1/5^2 cannot be misread."""
+    return f"\\left({fr_decimal(base)}\\right)^{{{fr(exp)}}}"
+
+
+def _minus(v) -> str:
+    """" - 3", or " - (-3)" when the value is negative or a sum."""
+    return f"({fr(v)})" if (v.is_negative or isinstance(v, sp.Add)) else fr(v)
+
+
 def t_binomial(c: Context, task) -> Result:
     n, p = c.expr(task.get("n")), c.expr(task.get("p"))
     if not (n.is_Integer and n > 0 and p.is_Rational and 0 < p < 1):
         raise TaskError("Paramètres de loi binomiale invalides.")
     event = task.get("event") or "eq"
-    steps = [f"$X$ suit la loi binomiale $\\mathcal{{B}}({fr(n)} ; {fr_decimal(p)})$."]
+    steps = [f"$X$ suit la loi binomiale $\\mathcal{{B}}({fr(n)}{SEP}{fr_decimal(p)})$."]
     digits = c.t.clean.get("rounding")
     if event == "mean":
         value = n * p
@@ -485,8 +502,8 @@ def t_binomial(c: Context, task) -> Result:
         raise TemplateError(f"Événement inconnu « {event} ».")
     value = sp.nsimplify(sum(pmf(sp.Integer(i)) for i in ranges[event]))
     if event == "eq":
-        steps.append(f"$P(X = {fr(k)}) = \\binom{{{fr(n)}}}{{{fr(k)}}} \\times {fr(p)}^{{{fr(k)}}} "
-                     f"\\times ({fr(1 - p)})^{{{fr(n - k)}}}$")
+        steps.append(f"$P(X = {fr(k)}) = \\binom{{{fr(n)}}}{{{fr(k)}}} \\times {_power(p, k)} "
+                     f"\\times {_power(1 - p, n - k)}$")
     else:
         steps.append(f"$P(X {BINOMIAL_EVENTS[event]} {fr(k)})$ : somme des probabilités "
                      f"$P(X = i)$ correspondantes (calculatrice).")
@@ -518,7 +535,7 @@ def t_system(c: Context, task) -> Result:
     if any(v.free_symbols for v in values):
         raise TaskError("Le système n'a pas une solution unique.")
     system = r"\begin{cases} " + r" \\ ".join(f"{fr(e.lhs)} = {fr(e.rhs)}" for e in eqs) + r" \end{cases}"
-    sol_text = " ; ".join(f"{fr(u)} = {fr(v)}" for u, v in zip(unknowns, values))
+    sol_text = SEP.join(f"{fr(u)} = {fr(v)}" for u, v in zip(unknowns, values))
     steps = [f"$${system}$$", "On résout par substitution ou par combinaison.", f"${sol_text}$"]
     return Result(values, f"${sol_text}$", steps, ("system", len(unknowns)), values)
 

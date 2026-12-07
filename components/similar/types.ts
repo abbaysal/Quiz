@@ -1,0 +1,88 @@
+// Shapes exchanged with /api/generator/* (see api/generator/pipeline.py).
+
+export type QuizPart = { label: string; text: string; points: number | null };
+export type QuizQuestion = {
+  number: string;
+  title: string;
+  points: number | null;
+  topic: string | null;
+  intro: string;
+  parts: QuizPart[];
+};
+export type Quiz = {
+  title: string;
+  subtitle: string;
+  instructions: string;
+  questions: QuizQuestion[];
+  notes?: string;
+  stored_title?: string | null;
+};
+
+export type RenderedPart = {
+  label: string;
+  points: number | null;
+  text: string;
+  answer: string;
+  steps: string[];
+  verified: boolean;
+};
+export type Difficulty = { steps: number; original_steps: number; size: number; original_size: number; flag: string };
+export type VersionQuestion = {
+  number: string;
+  title: string;
+  points: number | null;
+  topic: string | null;
+  intro: string;
+  parts: RenderedPart[];
+  source: "variant" | "original";
+  note: string;
+  values: Record<string, string> | null;
+  difficulty: Difficulty | null;
+  // Set in the browser only:
+  locked?: boolean;
+  edited?: boolean;
+};
+export type Version = { questions: VersionQuestion[] };
+
+export type TemplateRow = {
+  number: string;
+  status: "ok" | "to_check" | "not_templatable" | "error";
+  message: string;
+  template: Record<string, unknown> | null;
+  original: VersionQuestion | null;
+  similarity: number | null;
+  steps?: number;
+  size?: number;
+};
+
+export type Sources = { stored: string[]; weak_topics: string[]; ai_enabled: boolean; classes: string[] };
+
+export type ItemPair = {
+  position: number;
+  original_label: string;
+  rattrapage_label: string;
+  topic: string | null;
+  b_original: number;
+  b_rattrapage: number;
+  difference: number;
+  se: number;
+  ci95: [number, number];
+  flag: string;
+};
+export type Equivalence = {
+  original_title: string;
+  rattrapage_title: string;
+  difference: number;
+  verdict: string;
+  headline: string;
+  items: ItemPair[];
+};
+export type Saved = {
+  id: number;
+  title: string;
+  original_title: string | null;
+  created_at: string;
+  document: { quiz: Quiz; versions: Version[]; version_titles: string[] };
+  quizzes: { quiz_id: number; title: string; class_name: string; n_scores: number }[];
+  rasch: Equivalence[];
+};

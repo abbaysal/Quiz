@@ -185,8 +185,8 @@ def test_latex_markup_sanitised():
 
 
 def test_french_formatting():
-    assert fr(sp.Interval.open(1, 4)) == r"\left]1 ; 4\right["
-    assert fr(sp.FiniteSet(3, -1)) == r"\left\{-1 ; 3\right\}"
+    assert fr(sp.Interval.open(1, 4)) == r"\left]1 \,;\, 4\right["
+    assert fr(sp.FiniteSet(3, -1)) == r"\left\{-1 \,;\, 3\right\}"
     assert fr(sp.Float(0.5)) == "0{,}5"
     assert fr_decimal(sp.Rational(5, 2)) == "2{,}5" and fr_decimal(sp.Rational(1, 3)) == r"\frac{1}{3}"
 
@@ -400,3 +400,39 @@ def test_live_templates_from_text():
     rows = pipeline.prepare_templates(quiz, ai.make_templates(quiz))["questions"]
     assert sum(r["status"] in ("ok", "to_check") for r in rows) >= 1, rows
     assert all(re.search(r"\d", json.dumps(r["template"])) for r in rows if r["template"])
+
+
+def test_rasch_item_pairs(responses):
+    """Each rattrapage is compared with its original question by question."""
+    from api.stats.rasch import rasch_analysis
+    eq = rasch_analysis(responses)["equivalence"]
+    assert eq
+    for e in eq:
+        assert [p["position"] for p in e["items"]] == sorted(p["position"] for p in e["items"])
+        for p in e["items"]:
+            assert abs(p["difference"] - (p["b_rattrapage"] - p["b_original"])) < 1e-9
+            assert p["ci95"][0] < p["difference"] < p["ci95"][1]
+            if p["flag"]:
+                assert abs(p["difference"]) > 0.5 and (p["ci95"][0] > 0 or p["ci95"][1] < 0)
+
+
+@pytest.mark.skipif(not __import__("shutil").which("pdflatex"), reason="pdflatex not installed")
+def test_latex_compiles(tmp_path):
+    """The three .tex documents compile with pdflatex, for every sample
+    question type (originals and variants), including a hostile text."""
+    import subprocess
+    questions = []
+    for raw in {**SAMPLES, **EXTRA}.values():
+        t = parse_template(raw)
+        analysis = analyse_original(t)
+        questions.append(analysis.question)
+        variants, _ = sample_variants(t, analysis, 2, seed=11, time_budget=20)
+        questions += [v["question"] for v in variants]
+    questions[0] = {**questions[0], "intro": questions[0]["intro"] + r" 100 % & _ # ~ ^ \ $\input{/etc/passwd}$"}
+    docs = build_documents({"title": "Test & co", "subtitle": "Terminale", "instructions": "- a\n- b"}, questions)
+    for kind, tex in docs.items():
+        (tmp_path / f"{kind}.tex").write_text(tex, encoding="utf-8")
+        r = subprocess.run(["pdflatex", "-interaction=nonstopmode", "-halt-on-error", "-no-shell-escape",
+                            f"{kind}.tex"], cwd=tmp_path, capture_output=True, text=True, timeout=120)
+        assert r.returncode == 0, r.stdout[-2000:]
+        assert (tmp_path / f"{kind}.pdf").exists()

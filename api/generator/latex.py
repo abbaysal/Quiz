@@ -19,21 +19,24 @@ import sympy as sp
 # --------------------------------------------------------------------------
 
 
+SEP = r" \,;\, "  # the French ";" separator, with its spaces kept in math mode
+
+
 def fr(obj) -> str:
     """LaTeX of a SymPy object in French conventions: decimal comma, ln,
     intervals ]a ; b[, sets {a ; b}, +∞."""
     if isinstance(obj, (list, tuple)):
-        return " ; ".join(fr(o) for o in obj)
+        return SEP.join(fr(o) for o in obj)
     if isinstance(obj, (int, float)):
         obj = sp.nsimplify(obj)
     if obj is sp.S.EmptySet:
         return r"\varnothing"
     if isinstance(obj, sp.FiniteSet):
-        return r"\left\{" + " ; ".join(fr(e) for e in sorted(obj, key=_sort_key)) + r"\right\}"
+        return r"\left\{" + SEP.join(fr(e) for e in sorted(obj, key=_sort_key)) + r"\right\}"
     if isinstance(obj, sp.Interval):
         left = "[" if not obj.left_open and obj.start.is_finite else "]"
         right = "]" if not obj.right_open and obj.end.is_finite else "["
-        return rf"\left{left}{fr(obj.start)} ; {fr(obj.end)}\right{right}"
+        return rf"\left{left}{fr(obj.start)}{SEP}{fr(obj.end)}\right{right}"
     if isinstance(obj, sp.Union):
         return r" \cup ".join(fr(a) for a in sorted(obj.args, key=lambda s: _sort_key(s.inf)))
     if obj is sp.S.Reals:
@@ -191,7 +194,16 @@ def build_documents(quiz: dict, questions: list[dict]) -> dict[str, str]:
             if q.get("intro"):
                 body.append(markup_to_latex(q["intro"]))
             parts = q.get("parts") or []
-            if parts:
+            if len(parts) == 1 and not parts[0].get("label"):
+                p = parts[0]
+                body.append(markup_to_latex(p.get("text") or ""))
+                if kind == "solutions" and p.get("steps"):
+                    body.append("\\begin{itemize}[label=--]\n" + "\n".join(
+                        r"  \item " + markup_to_latex(st) for st in p["steps"]) + "\n\\end{itemize}")
+                if kind != "sujet":
+                    body.append(r"\textit{Réponse :} " + markup_to_latex(p.get("answer") or ""))
+                body.append("")  # end the paragraph before the next exercise
+            elif parts:
                 body.append(r"\begin{enumerate}[label=\alph*)]" if any(p.get("label") for p in parts)
                             else r"\begin{enumerate}")
                 for p in parts:

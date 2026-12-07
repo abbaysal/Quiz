@@ -258,6 +258,14 @@ les élèves ne l'est pour personne.
 - **Courbes caractéristiques** : la note attendue sur 20 aux deux épreuves en
   fonction de θ, et la note attendue pour un élève de niveau moyen parmi ceux
   qui ont passé le rattrapage.
+- **Question par question** : chaque question du rattrapage est comparée à la
+  question de même rang de l'original (écart b_rattrapage − b_original,
+  erreur-type √(se₁² + se₂²), IC à 95 %). Une question est signalée « plus
+  difficile » ou « plus facile » si l'écart dépasse **0,5 logit** et que son
+  IC à 95 % exclut 0. Chaque question n'est estimée qu'avec une classe ou deux :
+  un grand écart seul est souvent du bruit, d'où la double condition. C'est
+  ainsi que la page *Questions similaires* contrôle ses variantes une fois les
+  notes importées.
 
 ### Limites
 - **JML** est connu pour exagérer légèrement l'écart entre les difficultés
@@ -306,8 +314,13 @@ L'IA (Claude) intervient uniquement pour :
    tableaux déjà calculés**, où les élèves ne sont désignés que par leur code.
    Chaque texte est affiché comme « Brouillon à relire ».
 
-L'IA ne calcule aucune statistique. Si une question ne peut pas être
-tranchée avec les tableaux fournis, elle doit le dire.
+4. **Questions similaires** : lire l'énoncé d'un quiz (vision pour un PDF ou
+   une photo, que le professeur confirme être un énoncé vierge) et écrire
+   pour chaque question un **modèle paramétré** (section 9). Elle ne donne
+   aucune réponse.
+
+L'IA ne calcule aucune statistique et aucune réponse. Si une question ne peut
+pas être tranchée avec les tableaux fournis, elle doit le dire.
 
 ---
 
@@ -327,3 +340,79 @@ Les données sont simulées avec le modèle à crédit partiel lui-même :
 
 Comme on connaît la vérité, ces données servent aussi à vérifier que les
 méthodes retrouvent ce qui a été simulé.
+
+---
+
+## 9. Questions similaires (page *Questions similaires*)
+
+### Le modèle d'une question
+Pour chaque question, l'IA écrit un modèle : des **paramètres** (entiers
+dans un intervalle, ou liste de valeurs), des **définitions**
+(`f = a*x^2 + b*x + c`), des **contraintes** qui gardent le même type de
+question et la même difficulté (`a != 0`, `Mod(b, 2*a) == 0` pour un
+extremum entier, `is_square(b^2 - 4*a*c)` pour des racines rationnelles…),
+ce qu'est une réponse « propre », les **valeurs d'origine**, le texte avec des
+emplacements `{{a}}`, `{{f}}`, et pour chaque sous-question le **calcul** à
+faire parmi un catalogue fixe : valeur, développement/factorisation,
+dérivée, tangente, extremum, équation, inéquation, limite, primitive et
+intégrale, suite arithmétique ou géométrique, loi binomiale, système
+linéaire. Une sous-question qui ne relève pas du catalogue (justifier,
+lire un graphique…) est marquée « réponse à rédiger ».
+
+### Contrôle du modèle
+- **Sécurité** : chaque expression est découpée en symboles et comparée à
+  une liste blanche (nombres, opérations, noms déclarés, fonctions usuelles)
+  avant que SymPy ne la lise ; les exposants > 50, les factorielles > 100 et
+  les paramètres > 10 000 sont refusés.
+- **Fidélité** : avec ses valeurs d'origine, le modèle doit redonner
+  l'énoncé (similarité du texte affichée ; « à vérifier » sous 0,9) et ses
+  calculs doivent passer toutes les vérifications ci-dessous. Sinon la
+  question n'est pas variée.
+
+### Tirage et vérification d'une variante
+Les valeurs sont tirées sous les contraintes (toutes les combinaisons dans
+un ordre aléatoire quand il y en a moins de 20 000). Une variante n'est
+gardée que si :
+1. **toutes les contraintes** sont vraies (calcul exact) ;
+2. **SymPy** calcule chaque réponse et la solution détaillée ;
+3. une **vérification indépendante**, par une autre méthode, confirme
+   chaque réponse : dérivée comparée à une dérivation numérique, solutions
+   réinjectées dans l'équation et nombre de racines réelles compté
+   exactement (polynômes) ou par changements de signe, inéquation testée en
+   300 points, intégrale comparée à une intégration numérique, extremum
+   contrôlé par f′ = 0 et les valeurs voisines, suites recalculées terme à
+   terme, probabilités recalculées avec scipy, système vérifié par
+   substitution ;
+4. chaque réponse est **propre** : entier ou fraction de petit dénominateur,
+   pas de racine ni de logarithme si le modèle ne les autorise pas, valeur
+   absolue bornée ; les probabilités sont arrondies au nombre de décimales
+   demandé ;
+5. la **structure** est la même que l'original : même méthode (par exemple
+   même signe de Δ, même nombre de solutions, mêmes termes présents dans le
+   trinôme), même nature d'extremum, et **même nombre d'étapes** de
+   résolution ;
+6. la **taille des nombres** (plus grand numérateur ou dénominateur des
+   données et des réponses) ne dépasse pas max(2 × original, original + 10).
+   Une variante dont les nombres sont nettement plus grands ou plus petits
+   (rapport > 1,5 et écart ≥ 5) est signalée.
+
+La réponse affichée est toujours celle de SymPy, jamais celle de l'IA.
+Quand le professeur modifie le texte d'une variante, la réponse n'est plus
+revérifiée et la question est marquée comme telle.
+
+### Après le rattrapage
+Les quiz générés enregistrés deviennent des rattrapages prévus (questions et
+barème, sans notes), reliés au quiz d'origine de chaque classe. Quand leurs
+notes sont importées sous le même titre, chaque question est comparée à la
+question d'origine par le modèle de Rasch (section 5, « question par
+question »).
+
+### Limites
+- Le « nombre d'étapes » est celui de la solution écrite par le programme ;
+  c'est une mesure grossière de la difficulté, complétée par la taille des
+  nombres puis, une fois les notes connues, par le modèle de Rasch.
+- Seuls les types de calcul du catalogue sont vérifiés automatiquement.
+- La base ne contient pas les énoncés des quiz : choisir un quiz enregistré
+  relie les versions à ce quiz, mais il faut fournir l'énoncé.
+- La version PDF passe par l'impression du navigateur (mise en page proche de
+  celle du LaTeX) ; le `.tex` téléchargé se compile avec pdflatex (testé).

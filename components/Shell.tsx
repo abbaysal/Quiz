@@ -13,6 +13,7 @@ const NAV = [
   { href: "/evolution", label: "Évolution" },
   { href: "/rasch", label: "Modèle de Rasch" },
   { href: "/rattrapage", label: "Rattrapage" },
+  { href: "/similar", label: "Questions similaires" },
 ];
 
 function Sidebar() {
@@ -41,16 +42,6 @@ function Sidebar() {
             </li>
           );
         })}
-        <li>
-          <span
-            className="block px-5 py-2 text-[14px] text-faint cursor-not-allowed border-l-2 border-transparent"
-            title="Disponible en phase 2"
-            aria-disabled="true"
-          >
-            Questions similaires
-            <span className="block text-[11px]">phase 2</span>
-          </span>
-        </li>
       </ul>
       <form action="/auth/logout" method="post" className="px-5 py-4 border-t border-line">
         <button className="text-xs text-muted hover:text-ink">Se déconnecter</button>
@@ -118,7 +109,7 @@ function TopBar() {
 
 export default function Shell({ children }: { children: React.ReactNode }) {
   const path = usePathname();
-  if (path.startsWith("/login")) return <>{children}</>;
+  if (path.startsWith("/login") || path.startsWith("/similar/print")) return <>{children}</>;
   return (
     <SelectionProvider>
       <div className="flex min-h-screen">
