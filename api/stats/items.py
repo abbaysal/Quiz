@@ -108,8 +108,15 @@ def item_analysis(matrix: pd.DataFrame, max_points: pd.Series, topics: pd.Series
     """Full item analysis of one quiz: one row per question plus alpha."""
     complete = matrix.dropna()
     n = len(complete)
-    if n < 5 or matrix.shape[1] < 2:
-        return {"n_students": n, "alpha": None, "items": [],
+    if matrix.shape[1] < 2:
+        # Gradebook import: the quiz has a single overall mark.
+        return {"n_students": n, "alpha": None, "alpha_label": "non calculable", "items": [],
+                "single_mark": True,
+                "warning": "Ce quiz n'a qu'une note globale (import « une colonne par quiz ») : l'analyse "
+                           "question par question et l'alpha de Cronbach ne sont pas possibles. Les autres "
+                           "pages (vue d'ensemble, comparaisons, évolution, Rasch) utilisent bien ces notes."}
+    if n < 5:
+        return {"n_students": n, "alpha": None, "alpha_label": "non calculable", "items": [],
                 "warning": "Pas assez de données (au moins 5 élèves et 2 questions)."}
 
     p = difficulty_index(complete, max_points)

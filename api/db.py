@@ -280,6 +280,7 @@ def save_import(conn, blocks: list[dict]) -> dict:
     students with one score per question (None = no score stored).
     """
     summary = {"quizzes": 0, "students_created": 0, "students_matched": 0, "scores": 0}
+    created_ids, matched_ids = set(), set()  # a student appears in several blocks of a gradebook
     with conn.cursor() as cur:
         for block in blocks:
             class_id = _get_or_create_class(cur, block["class_name"])
@@ -287,6 +288,13 @@ def save_import(conn, blocks: list[dict]) -> dict:
             existing = cur.fetchall()
             quiz = block["quiz"]
             original = quiz.get("original_quiz_id") if quiz["kind"] == "rattrapage" else None
+            if quiz["kind"] == "rattrapage" and original is None and quiz.get("original_title"):
+                # The original may have been saved by an earlier block of the
+                # same import (gradebook with both columns).
+                cur.execute("SELECT id FROM quizzes WHERE class_id = %s AND title = %s AND kind = 'original' "
+                            "ORDER BY quiz_date DESC, id DESC LIMIT 1", (class_id, quiz["original_title"]))
+                row = cur.fetchone()
+                original = row["id"] if row else None
             quiz_id, reused = _reuse_empty_quiz(cur, class_id, quiz, original, block["questions"])
             if quiz_id is None:
                 cur.execute("INSERT INTO quizzes (class_id, title, quiz_date, kind, original_quiz_id) "
@@ -308,10 +316,12 @@ def save_import(conn, blocks: list[dict]) -> dict:
                     continue  # absent
                 sid, created = _match_or_create_student(cur, class_id, block["class_name"],
                                                         st.get("code"), st.get("name"), existing)
-                summary["students_created" if created else "students_matched"] += 1
+                (created_ids if created else matched_ids).add(sid)
                 rows += [(sid, qid, s) for qid, s in zip(question_ids, st["scores"]) if s is not None]
             cur.executemany("INSERT INTO scores (student_id, question_id, score) VALUES (%s, %s, %s)", rows)
             summary["scores"] += len(rows)
+    summary["students_created"] = len(created_ids)
+    summary["students_matched"] = len(matched_ids - created_ids)
     return summary
 
 

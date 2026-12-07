@@ -203,6 +203,8 @@ def suggest_original(settings: dict, quizzes_meta: list[dict]) -> str | None:
 def validate(tables: list[dict], mapping: dict, settings: dict,
              known_classes: list[str], quizzes_meta: list[dict]) -> dict:
     """Run every check and build the preview and the blocks to save."""
+    if mapping.get("layout") == "per_quiz":
+        return validate_per_quiz(tables, mapping, known_classes, quizzes_meta)
     issues: list[dict] = []
     questions = mapping.get("questions") or []
     if not questions:
@@ -310,4 +312,152 @@ def validate(tables: list[dict], mapping: dict, settings: dict,
                     "questions": len(questions), "errors": errors,
                     "warnings": sum(1 for i in issues if i["level"] == "warning"), "absent": n_absent},
         "suggested_original_title": suggestion,
+    }
+
+
+# --------------------------------------------------------------------------
+# Gradebook: one column per quiz, one overall mark per quiz
+# --------------------------------------------------------------------------
+
+DEFAULT_OUT_OF = 20.0
+OVERALL_LABEL = "Note globale"
+
+
+def _quiz_out_of(q: dict, tables: list[dict], students: list[dict], issues: list,
+                 assumed: list[str]) -> float | None:
+    """What a gradebook quiz is marked out of: mapping, else barème row, else
+    20 if every mark fits (French marks are /20), else the highest mark."""
+    m = q.get("max_points")
+    if m in (None, ""):
+        bareme = {}
+        for t in tables:
+            bareme.update(t.get("bareme") or {})
+        m = to_number(bareme[q["source"]]) if bareme.get(q["source"]) else None
+    if m is None:
+        observed = [v for v, kind in (_parse_score(st["cells"].get(q["source"], "")) for st in students)
+                    if kind == "ok"]
+        if not observed:
+            return None
+        top = max(observed)
+        m = DEFAULT_OUT_OF if top <= DEFAULT_OUT_OF else float(math.ceil(top))
+        if m == DEFAULT_OUT_OF:
+            assumed.append(q["label"])  # one message for all of them (validate_per_quiz)
+        else:
+            _issue(issues, "warning", f"« {q['label']} » : note sur {m:g} supposée (note maximale observée). "
+                   "À confirmer.", column=q["label"])
+    elif m <= 0:
+        _issue(issues, "error", f"« {q['label']} » : barème invalide ({m:g}).", column=q["label"])
+        return None
+    return float(m)
+
+
+def validate_per_quiz(tables: list[dict], mapping: dict, known_classes: list[str],
+                      quizzes_meta: list[dict]) -> dict:
+    """Validate a gradebook. Each selected column is a whole quiz, stored as a
+    quiz with a single question ("Note globale"). An empty cell means the
+    student did not take that quiz (no score stored, not 0). A quiz already
+    imported for a class (same title, with marks) is skipped, so the same
+    gradebook can be imported again each time a column is added."""
+    issues: list[dict] = []
+    quizzes = mapping.get("questions") or []
+    if not quizzes:
+        _issue(issues, "error", "Aucune colonne de quiz n'est sélectionnée.")
+    if not mapping.get("student_id_column") and not mapping.get("student_name_columns"):
+        _issue(issues, "error", "Choisissez la colonne qui identifie l'élève (code ou nom).")
+    titles = [(q.get("label") or "").strip() for q in quizzes]
+    for t in sorted({t for t in titles if titles.count(t) > 1}):
+        _issue(issues, "error", f"Deux colonnes portent le même titre de quiz « {t} » : renommez-en une.")
+    if any(not t for t in titles):
+        _issue(issues, "error", "Un quiz n'a pas de titre.")
+
+    students = collect_students(tables, mapping, issues)
+    labels = {q["source"]: (q.get("label") or q["source"]).strip() for q in quizzes}
+    present: dict[str, set] = {}  # class -> student keys with at least one mark
+    blocks, maxes, assumed = [], [], []
+    n_skipped = 0
+    for q in quizzes:
+        title = labels[q["source"]]
+        out_of = _quiz_out_of({**q, "label": title}, tables, students, issues, assumed)
+        maxes.append(out_of)
+        quiz_date = parse_date(q.get("date"))
+        kind = q.get("kind") if q.get("kind") in ("original", "rattrapage") else "original"
+        original_title = (q.get("original_title") or None) if kind == "rattrapage" else None
+        by_class: dict[str, list] = {}
+        for st in students:
+            value, status = _parse_score(st["cells"].get(q["source"], ""))
+            where = dict(sheet=st["sheet"], row=st["row"], column=title, student=st["code"] or st["name"])
+            if status == "invalid":
+                _issue(issues, "error", f"« {st['cells'][q['source']]} » n'est pas une note.", **where)
+            elif status == "ok" and value < 0:
+                _issue(issues, "error", f"Note négative ({value:g}).", **where)
+            elif status == "ok" and out_of is not None and value > out_of + 1e-9:
+                _issue(issues, "error", f"Note {value:g} supérieure au barème ({out_of:g}).", **where)
+            if status != "ok":
+                continue
+            by_class.setdefault(st["class_name"], []).append((st, value))
+        if not by_class:
+            _issue(issues, "info", f"« {title} » : aucune note, colonne ignorée.", column=title)
+            continue
+        if out_of is None:
+            continue
+        for class_name, rows in by_class.items():
+            done = [m for m in quizzes_meta if m["class_name"] == class_name and m["title"] == title
+                    and m.get("has_scores", True)]
+            if done:
+                n_skipped += 1
+                _issue(issues, "info", f"« {title} » est déjà importé en {class_name} : ignoré "
+                       "(pour le remplacer, supprimez d'abord ce quiz).", column=title)
+                continue
+            if not quiz_date:
+                _issue(issues, "error", f"« {title} » : date manquante ou invalide (indiquez-la à l'étape 3).",
+                       column=title)
+            if class_name not in known_classes and class_name not in present:
+                _issue(issues, "warning", f"Nouvelle classe « {class_name} » : elle sera créée.")
+            original_id = None
+            if kind == "rattrapage" and original_title:
+                match = [m for m in quizzes_meta if m["class_name"] == class_name
+                         and m["title"] == original_title and m["kind"] == "original"]
+                if match:
+                    original_id = match[0]["id"]
+                elif original_title not in titles:
+                    _issue(issues, "warning", f"Pas de quiz « {original_title} » en {class_name} : "
+                           f"rattrapage « {title} » non relié.")
+            elif kind == "rattrapage":
+                _issue(issues, "warning", f"Rattrapage « {title} » non relié à un quiz original.", column=title)
+            present.setdefault(class_name, set()).update(
+                _student_key(st["code"], st["name"]) for st, _ in rows)
+            blocks.append({
+                "class_name": class_name,
+                "quiz": {"title": title, "date": quiz_date, "kind": kind,
+                         "original_quiz_id": original_id, "original_title": original_title},
+                "questions": [{"label": OVERALL_LABEL, "max_points": out_of, "topic": q.get("topic") or None}],
+                "students": [{"code": st["code"], "name": st["name"], "scores": [v], "total": v,
+                              "total_reported": None, "sheet": st["sheet"], "row": st["row"]}
+                             for st, v in rows],
+            })
+
+    if assumed:
+        _issue(issues, "warning", "Barème non indiqué : notes sur 20 supposées pour "
+               + ", ".join(f"« {t} »" for t in assumed) + ". À confirmer (colonne « Noté sur »).")
+    # Originals first, so that a rattrapage can be linked to an original
+    # quiz of the same file when saving (db.save_import).
+    blocks.sort(key=lambda b: b["quiz"]["kind"] == "rattrapage")
+    # Students with no mark at all in the quizzes to import.
+    keys = {(st["class_name"],) + _student_key(st["code"], st["name"]) for st in students}
+    with_marks = {(c,) + k for c, ks in present.items() for k in ks}
+    n_absent = len(keys - with_marks) if blocks else 0
+    if n_absent:
+        _issue(issues, "info", f"{n_absent} élève(s) sans aucune note dans les quiz à importer : non importé(s).")
+    _issue(issues, "info", "Une case vide = élève absent à ce quiz (aucune note enregistrée, pas 0).")
+    errors = sum(1 for i in issues if i["level"] == "error")
+    return {
+        "blocks": blocks,
+        "issues": issues,
+        "max_points": maxes,
+        "can_commit": errors == 0 and bool(blocks),
+        "summary": {"classes": len({b["class_name"] for b in blocks}), "students": len(with_marks),
+                    "questions": len(quizzes), "quizzes": len(blocks), "skipped": n_skipped,
+                    "errors": errors, "warnings": sum(1 for i in issues if i["level"] == "warning"),
+                    "absent": n_absent},
+        "suggested_original_title": None,
     }

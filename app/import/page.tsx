@@ -113,7 +113,9 @@ export default function ImportPage() {
     setBusy("Enregistrement…"); setError(null);
     try {
       const r = await postJSON<{ quizzes: number; students_created: number; students_matched: number; scores: number }>("import/commit", state());
-      setSaved(`Enregistré : ${r.quizzes} quiz, ${r.scores} notes, ${r.students_matched} élève(s) reconnu(s), ${r.students_created} nouvel(s) élève(s).`);
+      const skipped = validation?.summary.skipped ?? 0;
+      setSaved(`Enregistré : ${r.quizzes} quiz, ${r.scores} notes, ${r.students_matched} élève(s) reconnu(s), ${r.students_created} nouvel(s) élève(s).`
+        + (skipped ? ` ${skipped} quiz déjà importé(s) ignoré(s).` : ""));
       setParsed(null); setMapping(null); setSettings(null); setValidation(null); setFile(null);
       reloadMeta();
     } catch (e) {
@@ -188,6 +190,14 @@ export default function ImportPage() {
             {parsed.notes.map((n) => <span key={n} className="block mt-1">{n}</span>)}
           </Notice>
 
+          {mapping.layout === "per_quiz" ? (
+            <Section title="2. Les quiz">
+              <p className="text-[13.5px] text-muted">
+                Carnet de notes : chaque colonne de notes est un quiz. Leur titre, leur date et leur barème se règlent à
+                l&apos;étape 3.
+              </p>
+            </Section>
+          ) : (
           <Section title="2. Le quiz">
             <div className="grid md:grid-cols-4 gap-4 text-[13.5px]">
               <label className="flex flex-col gap-1 md:col-span-2">
@@ -221,11 +231,13 @@ export default function ImportPage() {
               )}
             </div>
           </Section>
+          )}
 
           <Section title="3. Lecture des colonnes" note="Chaque modification relance les vérifications.">
             <MappingEditor
               mapping={mapping} tables={parsed.tables}
               knownClasses={parsed.known_classes} knownTopics={parsed.known_topics}
+              originalTitles={parsed.original_titles}
               observedMax={validation.max_points}
               onChange={setMapping}
             />
@@ -258,9 +270,14 @@ export default function ImportPage() {
             )}
           </Section>
 
-          <Section title="5. Aperçu de ce qui sera enregistré" note="Classe → quiz → questions → élèves. Survolez une case surlignée pour voir le problème.">
+          <Section
+            title="5. Aperçu de ce qui sera enregistré"
+            note={mapping.layout === "per_quiz"
+              ? "Classe → élèves × quiz. Survolez une case surlignée pour voir le problème."
+              : "Classe → quiz → questions → élèves. Survolez une case surlignée pour voir le problème."}
+          >
             {/* Names from the teacher's own file are shown here so the reading can be checked; they never go to the AI. */}
-            <PreviewTree validation={validation} />
+            <PreviewTree validation={validation} perQuiz={mapping.layout === "per_quiz"} />
             <div className="mt-5 flex flex-wrap items-center gap-4 border-t border-line pt-4">
               <Button disabled={!validation.can_commit || !!busy} onClick={commit}>Enregistrer</Button>
               <label className="flex items-center gap-2 text-[13.5px]">

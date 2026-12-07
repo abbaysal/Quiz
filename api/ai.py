@@ -173,7 +173,7 @@ def extract_table(content: bytes, media_type: str, filename: str) -> dict:
 MAPPING_SCHEMA = {
     "type": "object",
     "properties": {
-        "layout": {"type": "string", "enum": ["wide", "long"]},
+        "layout": {"type": "string", "enum": ["wide", "long", "per_quiz"]},
         "student_id_column": _nullable({"type": "string"}),
         "student_name_columns": {"type": "array", "items": {"type": "string"}},
         "class_column": _nullable({"type": "string"}),
@@ -230,8 +230,11 @@ def suggest_mapping(description: dict) -> dict:
         "Columns are referred to by their exact header string. "
         "layout 'wide' = one row per student and one column per question; "
         "'long' = one row per (student, question) with a question column and a score column. "
-        "In wide layout, each question's 'source' is its column header; in long layout it is a value "
-        "of the question column. Never list the student, class or total columns as questions. "
+        "'per_quiz' = a gradebook: one row per student and one column per QUIZ holding a single overall "
+        "mark (e.g. columns 'Quiz 1', 'Interro 12/09', 'DS 2', each marked /20); there 'questions' lists "
+        "the quiz columns, label = the quiz title, max_points = what the quiz is marked out of. "
+        "In wide and per_quiz layouts, each entry's 'source' is its column header; in long layout it is a "
+        "value of the question column. Never list the student, class or total/average columns as questions. "
         "Use the barème or headers like '(/4)' for max_points, else null. "
         "Suggest a topic per question only from the given list of known topics or obvious header words "
         "(French, lower case, e.g. 'dérivation'), else null. "

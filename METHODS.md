@@ -267,6 +267,16 @@ les élèves ne l'est pour personne.
   ainsi que la page *Questions similaires* contrôle ses variantes une fois les
   notes importées.
 
+### Quiz avec une seule note globale (import « une colonne par quiz »)
+Un quiz importé depuis un carnet de notes n'a qu'une note, par exemple sur 20
+avec des demi-points : une quarantaine de valeurs possibles. Une étape par
+valeur donnerait des dizaines d'étapes estimées chacune sur quelques copies.
+Ces notes sont donc regroupées en **5 niveaux** (0, ¼, ½, ¾ et la totalité du
+barème, à l'arrondi le plus proche : 0, 5, 10, 15 et 20 pour une note sur 20)
+avant l'estimation. On perd un peu d'information, mais les étapes restent
+estimables. Avec une seule note par quiz, la page *Questions* (p, D, alpha)
+n'a pas de sens et le signale.
+
 ### Limites
 - **JML** est connu pour exagérer légèrement l'écart entre les difficultés
   lorsque chaque élève répond à peu de questions. Avec environ 50 questions

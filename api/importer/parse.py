@@ -144,8 +144,16 @@ def _non_empty(row: list[str]) -> int:
     return sum(1 for c in row if c != "")
 
 
+ABSENT_MARKS = {"abs", "abs.", "absent", "absente"}
+
+
+def is_absent_mark(text: str) -> bool:
+    """'abs' in a mark cell: the student was absent (a mark, not a header)."""
+    return str(text).strip().lower() in ABSENT_MARKS
+
+
 def _numeric(row: list[str]) -> int:
-    return sum(1 for c in row if c != "" and is_number(c))
+    return sum(1 for c in row if c != "" and (is_number(c) or is_absent_mark(c)))
 
 
 def detect_table(sheet: dict) -> dict | None:

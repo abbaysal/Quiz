@@ -228,6 +228,9 @@ class PCMData:
     excluded_items: list[str]
 
 
+SINGLE_MARK_LEVELS = 4  # a single overall mark is grouped into 0..4 quarters of the scale
+
+
 def build_pcm_data(responses: pd.DataFrame) -> PCMData:
     """Pool every class and every quiz into one persons x items matrix.
 
@@ -235,6 +238,8 @@ def build_pcm_data(responses: pd.DataFrame) -> PCMData:
       "Quiz 3 – Dérivation" answered the same items, which links the classes.
     * Persons who took both an original quiz and its rattrapage link the two
       quizzes on the same scale.
+    * Quizzes with a single overall mark (gradebook import) are grouped into
+      5 levels first (see SINGLE_MARK_LEVELS).
     * Scores are recoded per item into consecutive categories 0..m using the
       values actually observed (e.g. 0, 1, 2.5, 4 -> 0, 1, 2, 3): unobserved
       scores would have no information to estimate their step.
@@ -242,6 +247,13 @@ def build_pcm_data(responses: pd.DataFrame) -> PCMData:
       because their JML estimate would be infinite.
     """
     r = responses.copy()
+    # A quiz imported from a gradebook has a single overall mark (e.g. /20 with
+    # half points: ~40 possible values). One step per value would give dozens
+    # of steps estimated from a handful of answers each, so these marks are
+    # grouped into 5 levels: 0, 1/4, 1/2, 3/4 and all of the points.
+    single = r.groupby("quiz_id")["question_id"].transform("nunique") == 1
+    r.loc[single, "score"] = (r.loc[single, "score"] / r.loc[single, "max_points"] * SINGLE_MARK_LEVELS).round() \
+        / SINGLE_MARK_LEVELS * r.loc[single, "max_points"]
     r["item_key"] = r["quiz_title"] + " · " + r["label"].astype(str)
     wide = r.pivot_table(index="student_id", columns="item_key", values="score", aggfunc="mean")
 

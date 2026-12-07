@@ -11,10 +11,19 @@ export type Table = {
   dropped_footer_rows: number[];
 };
 
-export type MappingQuestion = { source: string; label: string; max_points: number | null; topic: string | null };
+export type MappingQuestion = {
+  source: string;
+  label: string;
+  max_points: number | null;
+  topic: string | null;
+  // Gradebook layout ("per_quiz") only: each entry is a whole quiz.
+  date?: string | null;
+  kind?: "original" | "rattrapage";
+  original_title?: string | null;
+};
 
 export type Mapping = {
-  layout: "wide" | "long";
+  layout: "wide" | "long" | "per_quiz";
   student_id_column: string | null;
   student_name_columns: string[];
   class_column: string | null;
@@ -59,7 +68,10 @@ export type Validation = {
   issues: Issue[];
   max_points: (number | null)[];
   can_commit: boolean;
-  summary: { classes: number; students: number; questions: number; errors: number; warnings: number; absent: number };
+  summary: {
+    classes: number; students: number; questions: number; errors: number; warnings: number; absent: number;
+    quizzes?: number; skipped?: number; // gradebook layout
+  };
   suggested_original_title: string | null;
 };
 

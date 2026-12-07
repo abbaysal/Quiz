@@ -92,10 +92,25 @@ def test_build_pcm_data_recodes_and_drops_extremes():
     rows = []
     for s, scores in enumerate([[0, 0], [2.5, 1], [1, 2], [2.5, 0], [1, 4], [4, 4]]):
         for pos, sc in enumerate(scores):
-            rows.append({"student_id": s, "quiz_title": "Q", "label": f"Q{pos + 1}", "score": float(sc)})
+            rows.append({"student_id": s, "quiz_id": 1, "question_id": pos + 1, "max_points": 4.0,
+                         "quiz_title": "Q", "label": f"Q{pos + 1}", "score": float(sc)})
     data = rasch.build_pcm_data(pd.DataFrame(rows))
     # Student 0 (all zero) and student 5 (all maximum) are extreme.
     assert set(data.excluded_persons) == {0, 5}
     # Item Q1: observed values 1 and 2.5 among the others -> categories 0, 1.
     q1 = data.item_keys.index("Q · Q1")
     assert list(data.item_values[q1]) == [1.0, 2.5]
+
+
+def test_single_overall_mark_is_grouped_into_five_levels():
+    """A gradebook quiz (one mark /20 with half points) gets 5 levels, not ~40 steps."""
+    rng = np.random.default_rng(3)
+    rows = []
+    for s in range(40):
+        for q in range(4):
+            rows.append({"student_id": s, "quiz_id": q, "question_id": q, "max_points": 20.0,
+                         "quiz_title": f"Quiz {q}", "label": "Note globale",
+                         "score": float(np.clip(np.round(rng.normal(11, 4) * 2) / 2, 0, 20))})
+    data = rasch.build_pcm_data(pd.DataFrame(rows))
+    for values in data.item_values:
+        assert set(values) <= {0.0, 5.0, 10.0, 15.0, 20.0}

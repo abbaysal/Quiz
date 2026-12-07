@@ -11,7 +11,7 @@ type Item = {
   r_it: number | null; alpha_if_deleted: number | null; weak: boolean; flags: string[];
 };
 type ItemsData = {
-  empty?: boolean; warning?: string;
+  empty?: boolean; warning?: string; single_mark?: boolean;
   quiz_title: string; n_students: number; n_excluded: number; alpha: number | null; alpha_label: string;
   items: Item[];
   heatmap: { students: string[]; topics: string[]; values: (number | null)[][] };
@@ -44,8 +44,9 @@ export default function QuestionsPage() {
         title="Questions"
         subtitle={`${data.quiz_title} — analyse de chaque question (${data.n_students} élèves${data.n_excluded ? `, ${data.n_excluded} copie(s) incomplète(s) exclue(s)` : ""})`}
       />
-      {data.warning && <Notice tone="warn">{data.warning}</Notice>}
+      {data.warning && <Notice tone={data.single_mark ? "info" : "warn"}>{data.warning}</Notice>}
 
+      {!data.single_mark && (
       <Section
         title={`Fiabilité du quiz : alpha de Cronbach = ${num(data.alpha, 2)}`}
         note={`${data.alpha_label}. Repères usuels : ≥ 0,7 acceptable, ≥ 0,8 bon (à nuancer pour un quiz de 5–6 questions).`}
@@ -95,6 +96,7 @@ export default function QuestionsPage() {
           />
         </div>
       </Section>
+      )}
 
       <Section
         title="Réussite par thème et par élève"
