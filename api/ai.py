@@ -21,6 +21,8 @@ from collections import deque
 
 import anthropic
 
+from .generator.templates import TASK_TYPES
+
 MODEL = os.environ.get("ANTHROPIC_MODEL", "claude-opus-5-5")
 CALLS_PER_HOUR = int(os.environ.get("AI_CALLS_PER_HOUR", "30"))
 
@@ -81,23 +83,41 @@ def _call(endpoint: str, system: str, content: list[dict], max_tokens: int,
       follow the schema (structured outputs).
     * The server-side fallback (beta) lets the API retry on another model if
       the main model declines the request for safety reasons.
+    * If the API finds the schema too complex to enforce, the request is sent
+      once more without strict decoding, with the schema in the instructions.
     """
     client = _get_client()
     _check_rate_limit(endpoint)
     output_config: dict = {"effort": effort}
     if schema is not None:
         output_config["format"] = {"type": "json_schema", "schema": schema}
-    try:
-        response = client.beta.messages.create(
+
+    def send(system_text: str, config: dict):
+        return client.beta.messages.create(
             model=MODEL,
             max_tokens=max_tokens,
-            system=system,
+            system=system_text,
             messages=[{"role": "user", "content": content}],
-            output_config=output_config,
+            output_config=config,
             betas=["server-side-fallback-2026-07-01"],
             fallbacks="default",
             **({"timeout": timeout} if timeout else {}),
         )
+
+    strict = schema is not None
+    try:
+        try:
+            response = send(system, output_config)
+        except anthropic.BadRequestError as e:
+            # A schema the API finds too complex to enforce ("compiled grammar is
+            # too large"): ask once more for the same JSON without strict
+            # decoding. The answer is still validated by the code that uses it.
+            # No stable error_code exists for this case, hence the message test.
+            if schema is None or "grammar" not in str(e.api_message or e.message).lower():
+                raise
+            strict = False
+            response = send(system + "\n\nAnswer with ONE JSON object, nothing else, valid against this JSON "
+                             "schema:\n" + json.dumps(schema, ensure_ascii=False), {"effort": effort})
     except anthropic.AuthenticationError:
         raise AIUnavailable("Clé API Anthropic invalide.")
     except anthropic.RateLimitError:
@@ -116,6 +136,9 @@ def _call(endpoint: str, system: str, content: list[dict], max_tokens: int,
     text = "".join(block.text for block in response.content if block.type == "text").strip()
     if schema is None:
         return text
+    if not strict:  # tolerate a code fence or a sentence around the object
+        start, end = text.find("{"), text.rfind("}")
+        text = text[start:end + 1] if start >= 0 and end > start else text
     try:
         return json.loads(text)
     except json.JSONDecodeError:
@@ -468,15 +491,26 @@ TEMPLATE_SCHEMA = {
                                 "task": {
                                     "type": "object",
                                     "properties": {
-                                        "type": {"type": "string", "enum": [
-                                            "evaluate", "transform", "derivative", "tangent", "extremum",
-                                            "solve_equation", "solve_inequality", "limit", "integral",
-                                            "sequence", "binomial", "system", "none"]},
-                                        **{f: {"type": "string"} for f in TASK_FIELDS},
+                                        "type": {"type": "string", "enum": sorted(TASK_TYPES)},
+                                        # Only the fields the task uses, as key/value pairs: a
+                                        # fixed object with every field required made the
+                                        # compiled grammar too large for the API.
+                                        "args": {
+                                            "type": "array",
+                                            "items": {
+                                                "type": "object",
+                                                "properties": {
+                                                    "key": {"type": "string", "enum": TASK_FIELDS},
+                                                    "value": {"type": "string"},
+                                                },
+                                                "required": ["key", "value"],
+                                                "additionalProperties": False,
+                                            },
+                                        },
                                         "equations": {"type": "array", "items": {"type": "string"}},
                                         "unknowns": {"type": "array", "items": {"type": "string"}},
                                     },
-                                    "required": ["type", *TASK_FIELDS, "equations", "unknowns"],
+                                    "required": ["type", "args", "equations", "unknowns"],
                                     "additionalProperties": False,
                                 },
                             },
@@ -542,7 +576,9 @@ For each question:
   identical (wording, notation, the markup). Keep the same number of parts, in the same order,
   with the same labels.
 - parts[].task: what the program must compute for this part. Use expressions in the template
-  syntax (names, not LaTeX). Fields not used are "" (lists: []). Types:
+  syntax (names, not LaTeX). Give only the fields the type uses, in 'args' as key/value pairs
+  (e.g. [{"key": "expr", "value": "f"}, {"key": "var", "value": "x"}]); equations and unknowns
+  are [] unless the type uses them. Types:
   * evaluate: expr, var (if expr has one) and at → value of expr at var = at; name = function
     name for display.
   * transform: expr, form ("expand" | "factor" | "simplify"), var.

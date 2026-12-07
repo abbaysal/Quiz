@@ -314,7 +314,8 @@ def ai_shape(raw: dict) -> dict:
     out["original_values"] = [{"name": k, "value": v} for k, v in raw["original_values"].items()]
     for part in out["parts"]:
         task = part["task"]
-        part["task"] = {"type": task["type"], **{f: str(task.get(f) or "") for f in TASK_FIELDS},
+        part["task"] = {"type": task["type"],
+                        "args": [{"key": f, "value": str(task[f])} for f in TASK_FIELDS if task.get(f) not in (None, "")],
                         "equations": task.get("equations") or [], "unknowns": task.get("unknowns") or []}
         part.pop("points", None)
     for k in ("points", "topic", "title"):
@@ -482,6 +483,62 @@ def test_api_rejects_hostile_template(client):
     raw["definitions"][0]["expr"] = "__import__('os')"
     r = client.post("/api/generator/check", json={"quiz_question": quiz["questions"][0], "template": raw})
     assert r.json()["status"] == "error"
+
+
+def test_ai_template_answers_go_through_the_pipeline():
+    """Templates written in the schema's shape (args as key/value pairs), for
+    every task type, are flattened and accepted by the generator."""
+    raws = {k: {**r, "number": str(i + 1)} for i, (k, r) in enumerate({**SAMPLES, **MANUAL}.items())}
+    quiz = quiz_of(raws)
+    answer = {"questions": [ai_shape(r) for r in raws.values()], "notes": ""}
+    rows = pipeline.prepare_templates(quiz, answer)["questions"]
+    assert [r["status"] for r in rows] == ["ok"] * len(raws), [r.get("message") for r in rows]
+
+
+def _schema_size(node) -> int:
+    """Number of object properties in a JSON schema, counted through arrays."""
+    if isinstance(node, dict):
+        return len(node.get("properties", {})) + sum(_schema_size(v) for v in node.values())
+    if isinstance(node, list):
+        return sum(_schema_size(v) for v in node)
+    return 0
+
+
+def test_template_schema_stays_small():
+    """The API refuses a strict schema whose compiled grammar is too large
+    ("The compiled grammar is too large"): keep the template schema compact
+    and in step with the generator's task types."""
+    from api import ai
+    from api.generator.templates import TASK_TYPES
+    assert _schema_size(ai.TEMPLATE_SCHEMA) <= 40
+    task = ai.TEMPLATE_SCHEMA["properties"]["questions"]["items"]["properties"]["parts"]["items"]["properties"]["task"]
+    assert set(task["properties"]["type"]["enum"]) == TASK_TYPES
+
+
+def test_schema_too_complex_falls_back_to_plain_json(monkeypatch):
+    import anthropic
+    import httpx2 as httpx  # the HTTP library of the installed SDK
+    from api import ai
+    calls = []
+
+    class Messages:
+        def create(self, **kw):
+            calls.append(kw)
+            if len(calls) == 1:
+                req = httpx.Request("POST", "https://api.anthropic.com/v1/messages")
+                raise anthropic.BadRequestError(
+                    "The compiled grammar is too large", response=httpx.Response(400, request=req),
+                    body={"error": {"message": "The compiled grammar is too large"}})
+            block = type("B", (), {"type": "text", "text": 'Voici :\n```json\n{"questions": [], "notes": "ok"}\n```'})
+            return type("R", (), {"stop_reason": "end_turn", "content": [block]})
+
+    client = type("C", (), {"beta": type("Beta", (), {"messages": Messages()})()})()
+    monkeypatch.setattr(ai, "_get_client", lambda: client)
+    monkeypatch.setattr(ai, "_check_rate_limit", lambda endpoint: None)
+    out = ai._call("templates", "guide", [{"type": "text", "text": "q"}], 100, schema=ai.TEMPLATE_SCHEMA)
+    assert out == {"questions": [], "notes": "ok"}
+    assert "format" in calls[0]["output_config"] and "format" not in calls[1]["output_config"]
+    assert "JSON schema" in calls[1]["system"]
 
 
 @pytest.mark.skipif(not os.environ.get("ANTHROPIC_API_KEY"), reason="live AI test needs ANTHROPIC_API_KEY")

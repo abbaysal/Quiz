@@ -55,7 +55,12 @@ def normalize_template(ai_q: dict, quiz_q: dict) -> dict:
     quiz_parts = quiz_q.get("parts") or []
     parts = []
     for i, part in enumerate(ai_q.get("parts") or []):
-        task = {k: v for k, v in (part.get("task") or {}).items() if not _blank(v) and v != []}
+        task = dict(part.get("task") or {})
+        # The AI gives the task's fields as key/value pairs (see TEMPLATE_SCHEMA).
+        for arg in task.pop("args", None) or []:
+            if isinstance(arg, dict) and isinstance(arg.get("key"), str):
+                task.setdefault(arg["key"], arg.get("value", ""))
+        task = {k: v for k, v in task.items() if not _blank(v) and v != []}
         task.setdefault("type", "none")
         qp = quiz_parts[i] if i < len(quiz_parts) else {}
         parts.append({"label": qp.get("label", part.get("label") or ""), "points": qp.get("points"),
