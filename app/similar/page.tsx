@@ -3,7 +3,7 @@
 // with the same types of questions, the same number of steps and the same
 // difficulty. The AI reads the statement and writes parametric templates;
 // every answer and worked solution is computed and verified by SymPy.
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { getJSON, postForm, postJSON } from "@/lib/api";
 import { Button, ErrorBox, Notice, PageHeader, Section, useApi } from "@/components/ui";
 import QuestionCard from "@/components/similar/QuestionCard";
@@ -54,6 +54,8 @@ export default function SimilarPage() {
   const [text, setText] = useState("");
   const [storedTitle, setStoredTitle] = useState("");
   const [consent, setConsent] = useState(false);
+  const [dragging, setDragging] = useState(false);
+  const fileInput = useRef<HTMLInputElement>(null);
   const [weakFirst, setWeakFirst] = useState(false);
 
   // Versions / saving
@@ -226,7 +228,13 @@ export default function SimilarPage() {
   }
 
   const aiOff = sources.data && !sources.data.ai_enabled;
-  const canExtract = mode === "file" ? !!file && (consent || /\.(tex|txt|md)$/i.test(file.name)) : text.trim().length > 0;
+  const isTextFile = !!file && /\.(tex|txt|md)$/i.test(file.name);
+  const canExtract = mode === "file" ? !!file && (consent || isTextFile) : text.trim().length > 0;
+  // Why "Lire l'énoncé" is disabled, said next to the button.
+  const extractHint = aiOff ? "Clé API absente : lecture impossible."
+    : mode === "file" && !file ? "Choisissez d'abord un fichier."
+    : mode === "file" && !canExtract ? "Cochez la case de confirmation (énoncé vierge)."
+    : mode === "text" && !canExtract ? "Collez d'abord le texte de l'énoncé." : "";
 
   return (
     <div>
@@ -245,17 +253,38 @@ export default function SimilarPage() {
 
       <Section title="1. Énoncé du quiz" note="Fichier PDF, photo, LaTeX ou texte. Seul l'énoncé est envoyé à l'IA (aucune donnée d'élève).">
         <div className="flex gap-2 mb-3">
-          <Button variant={mode === "file" ? "primary" : "secondary"} onClick={() => setMode("file")}>Fichier</Button>
+          {/* "Fichier" opens the file picker at once (it used to only switch the mode). */}
+          <Button variant={mode === "file" ? "primary" : "secondary"} onClick={() => { setMode("file"); fileInput.current?.click(); }}>Fichier</Button>
           <Button variant={mode === "text" ? "primary" : "secondary"} onClick={() => setMode("text")}>Coller le texte</Button>
         </div>
+        <input
+          ref={fileInput} type="file" className="hidden" accept=".pdf,.png,.jpg,.jpeg,.webp,.tex,.txt,.md"
+          onChange={(e) => { setFile(e.target.files?.[0] ?? null); e.target.value = ""; }}
+        />
         {mode === "file" ? (
           <div className="space-y-2">
-            <input type="file" accept=".pdf,.png,.jpg,.jpeg,.webp,.tex,.txt,.md" onChange={(e) => setFile(e.target.files?.[0] ?? null)} />
-            <p className="text-[12px] text-muted">PDF ou photo : lus par l&apos;IA (vision). Fichier .tex ou .txt : lu comme texte. 4 Mo au plus.</p>
-            <label className="flex items-start gap-2 text-[14px]">
-              <input type="checkbox" className="mt-1" checked={consent} onChange={(e) => setConsent(e.target.checked)} />
-              Je confirme que ce document est un énoncé vierge : il ne contient ni nom ni copie d&apos;élève.
-            </label>
+            <div
+              role="button" tabIndex={0}
+              onClick={() => fileInput.current?.click()}
+              onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") fileInput.current?.click(); }}
+              onDragOver={(e) => { e.preventDefault(); setDragging(true); }}
+              onDragLeave={() => setDragging(false)}
+              onDrop={(e) => { e.preventDefault(); setDragging(false); setFile(e.dataTransfer.files[0] ?? null); }}
+              className={`border border-dashed rounded px-6 py-8 text-center cursor-pointer ${dragging ? "border-accent bg-accent-soft" : "border-line bg-paper"}`}
+            >
+              {file ? (
+                <p className="text-[14px]"><b>{file.name}</b> <span className="text-muted">({Math.round(file.size / 1024)} Ko) — cliquez pour en choisir un autre</span></p>
+              ) : (
+                <p className="text-[14px] text-muted">Déposez l&apos;énoncé ici ou cliquez pour le choisir (PDF, photo, .tex, .txt — 4 Mo au plus).</p>
+              )}
+            </div>
+            <p className="text-[12px] text-muted">PDF ou photo : lus par l&apos;IA (vision). Fichier .tex ou .txt : lu comme texte.</p>
+            {(!file || !isTextFile) && (
+              <label className="flex items-start gap-2 text-[14px]">
+                <input type="checkbox" className="mt-1" checked={consent} onChange={(e) => setConsent(e.target.checked)} />
+                Je confirme que ce document est un énoncé vierge : il ne contient ni nom ni copie d&apos;élève.
+              </label>
+            )}
           </div>
         ) : (
           <textarea className="w-full border border-line rounded p-2 font-mono text-[13px]" rows={8} value={text}
@@ -273,6 +302,7 @@ export default function SimilarPage() {
           <Button disabled={!canExtract || !!busy || !!aiOff} onClick={extract}>
             {busy === "extract" ? "Lecture en cours…" : "Lire l'énoncé (IA)"}
           </Button>
+          {extractHint && <span className="text-[13px] text-muted self-center">{extractHint}</span>}
         </div>
         <p className="text-[12px] text-muted mt-2">
           La base ne contient que les notes des quiz, pas leurs énoncés : choisir un quiz enregistré relie les nouvelles

@@ -179,6 +179,117 @@ def _question_heading(q: dict) -> str:
     return r"\textbf{" + escape_text(title) + "}" + (r"\hfill(" + pts + ")" if pts else "")
 
 
+# --------------------------------------------------------------------------
+# The class quiz sheet (the teacher's own LaTeX template): name line, title
+# "Quiz n : ...", instructions, then one 11 cm box per question, two per row
+# and four per page, labelled a, b, c, d...
+# --------------------------------------------------------------------------
+
+SHEET_PREAMBLE = r"""\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage[margin=1.5cm]{geometry}
+\usepackage{array}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\tabcolsep}{0pt}
+
+% Boîte d'une question : [#1] hauteur, #2 lettre, #3 énoncé
+\newcommand{\question}[3][11cm]{%
+    \begin{minipage}[t][#1][t]
+        {\dimexpr0.5\textwidth-1pt\relax}
+        \vspace{0.4cm}
+        \hspace{0.4cm}\begin{minipage}[t]{\dimexpr\linewidth-0.8cm\relax}
+        #2. #3
+        \end{minipage}
+    \end{minipage}%
+}
+\newcommand{\boiteVide}[1][11cm]{\begin{minipage}[t][#1][t]{\dimexpr0.5\textwidth-1pt\relax}\mbox{}\end{minipage}}
+
+% La première page perd la hauteur de la consigne, répartie sur ses deux rangées
+\newsavebox{\consigne}
+\newlength{\hauteurUn}
+
+\begin{document}
+"""
+
+LETTERS = "abcdefghijklmnopqrstuvwxyz"
+
+
+def sheet_title(title: str) -> str:
+    """'Quiz 4 – Dérivation' -> 'Quiz 4 : Dérivation' (the class writes "Quiz n : thème")."""
+    mt = re.match(r"^\s*(.*?\d+)\s*[–—:-]\s*(.+?)\s*$", title or "")
+    return f"{mt.group(1)} : {mt.group(2)}" if mt else (title or "Quiz").strip()
+
+
+def sheet_boxes(quiz: dict, questions: list[dict], kind: str) -> tuple[str, list[tuple[str, str]]]:
+    """(text above the boxes, [(letter, box content)]).
+
+    A quiz with one exercise split into parts gets one box per part (its
+    introduction goes above the boxes); otherwise one box per exercise."""
+    def answer(p):
+        return ("\n\n" + r"\textit{Réponse :} " + markup_to_latex(p.get("answer") or "")) if kind == "corrige" else ""
+
+    head = [markup_to_latex(quiz["instructions"])] if quiz.get("instructions") else []
+    boxes = []
+    if len(questions) == 1 and len(questions[0].get("parts") or []) > 1:
+        q = questions[0]
+        if q.get("intro"):
+            head.append(markup_to_latex(q["intro"]))
+        for i, p in enumerate(q["parts"]):
+            boxes.append((escape_text(p.get("label") or LETTERS[i % 26]), markup_to_latex(p.get("text") or "") + answer(p)))
+        return "\n\n".join(head), boxes
+    for i, q in enumerate(questions):
+        content = [markup_to_latex(q["intro"])] if q.get("intro") else []
+        parts = q.get("parts") or []
+        for p in parts:
+            label = (escape_text(p["label"]) + ") ") if p.get("label") and len(parts) > 1 else ""
+            content.append(label + markup_to_latex(p.get("text") or "") + answer(p))
+        boxes.append((LETTERS[i % 26], "\n\n".join(content)))
+    return "\n\n".join(head), boxes
+
+
+def build_sheet(quiz: dict, questions: list[dict], kind: str) -> str:
+    """The student version ("sujet") or the answer key ("corrige") on the class template."""
+    head, boxes = sheet_boxes(quiz, questions, kind)
+    body = []
+    if kind == "sujet":
+        body += [r"% Informations de l'élève", r"\noindent",
+                 r"Nom : \rule{2.8cm}{0.4pt}", r"\hfill", r"Prénom : \rule{2.8cm}{0.4pt}", r"\hfill",
+                 r"Numéro : \rule{1.4cm}{0.4pt}", r"\hfill", r"Classe : \rule{1.4cm}{0.4pt}", "",
+                 r"\vspace{0.8cm}", ""]
+    title = escape_text(sheet_title(quiz.get("title") or ""))
+    suffix = r" \hfill \textit{Corrigé}" if kind == "corrige" else ""
+    body += ["% Titre", r"{\large\textbf{\underline{" + title + "}}}" + suffix, "", r"\vspace{0.7cm}", "",
+             "% Consigne"]
+    if head:
+        body += [r"\sbox{\consigne}{\parbox{\textwidth}{" + head + "}}",
+                 r"\usebox{\consigne}\par\vspace{0.3cm}",
+                 r"\setlength{\hauteurUn}{\dimexpr11cm-0.5\ht\consigne-0.5\dp\consigne-0.2cm\relax}"]
+    else:
+        body.append(r"\setlength{\hauteurUn}{11cm}")
+    body += [r"\rule{\textwidth}{0.4pt}", "", r"\vspace{0.5cm}", "", "% Questions"]
+    for page, start in enumerate(range(0, len(boxes), 4)):
+        if page:
+            body += [r"\newpage", ""]
+        height = r"\hauteurUn" if page == 0 else "11cm"
+        body.append(r"\begin{tabular}{|c|c|}")
+        body.append(r"\hline")
+        chunk = boxes[start:start + 4]
+        for row in range(0, len(chunk), 2):
+            cells = [rf"\question[{height}]{{{letter}}}{{{content}}}" for letter, content in chunk[row:row + 2]]
+            if len(cells) == 1:
+                cells.append(rf"\boiteVide[{height}]")
+            body.append(" &\n".join(cells) + r" \\ \hline")
+        body.append(r"\end{tabular}")
+        body.append("")
+    return SHEET_PREAMBLE + "\n".join(body) + "\n\\end{document}\n"
+
+
 def build_documents(quiz: dict, questions: list[dict]) -> dict[str, str]:
     """Three .tex documents: the student version, the answer key and the
     worked solutions. `questions` are the rendered questions of ONE version:
@@ -221,4 +332,7 @@ def build_documents(quiz: dict, questions: list[dict]) -> dict[str, str]:
                     body.append(item)
                 body.append(r"\end{enumerate}")
         docs[kind] = PREAMBLE + "\n".join(body) + "\n\\end{document}\n"
+    # The student version and the answer key use the class quiz sheet.
+    docs["sujet"] = build_sheet(quiz, questions, "sujet")
+    docs["corrige"] = build_sheet(quiz, questions, "corrige")
     return docs

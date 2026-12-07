@@ -130,7 +130,12 @@ mark is grouped into 5 levels (see METHODS.md, section 5).
    what a "clean" answer is, the original values, and for each sub-question
    what to compute (derivative, extremum, equation, inequality, limit,
    integral, sequence, binomial law, system, tangent, evaluation,
-   expansion/factorisation, or "none" when no automatic answer is possible).
+   expansion/factorisation, domain of definition, inverse function,
+   primitive through a given point, area under a curve, circle (centre and
+   radius, or equation), translation / rotation / point or axial symmetry
+   of a point or a curve, intersection of two curves, or "none" when no
+   automatic answer is possible). The extra types follow the exercises of
+   the class manual (`Maths 12 OPE 2025-2026 (2).pdf`).
 4. Python checks each template (whitelisted tokens before SymPy parses
    anything; the original values must reproduce the original question and
    pass every check), then draws parameter values. A variant is kept only if
@@ -140,6 +145,12 @@ mark is grouped into 5 levels (see METHODS.md, section 5).
 5. The teacher chooses the number of versions, locks the questions she
    likes, regenerates others, edits any text, and downloads the student
    version, answer key and worked solutions (print view to PDF, or `.tex`).
+   The student version and the answer key use the class quiz sheet: Nom /
+   Prénom / Numéro / Classe line, title `Quiz n : thème` underlined, the
+   instructions and a rule, then 11 cm boxes a, b, c, d, two per row and
+   four per page (one box per sub-question when the quiz is one exercise
+   with several parts, otherwise one per exercise). The answer key writes
+   the answer in each box; the worked solutions keep a free layout.
 6. Saving creates an empty rattrapage quiz per version and class, linked to
    the original. Importing the results later under the same title fills it,
    and each question is then compared with the original one using the Rasch

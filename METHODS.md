@@ -366,7 +366,15 @@ emplacements `{{a}}`, `{{f}}`, et pour chaque sous-question le **calcul** à
 faire parmi un catalogue fixe : valeur, développement/factorisation,
 dérivée, tangente, extremum, équation, inéquation, limite, primitive et
 intégrale, suite arithmétique ou géométrique, loi binomiale, système
-linéaire. Une sous-question qui ne relève pas du catalogue (justifier,
+linéaire, ensemble de définition, fonction réciproque, primitive passant par
+un point, aire sous une courbe, cercle (centre et rayon, ou équation),
+translation, rotation, symétrie centrale ou axiale (d'un point ou d'une
+courbe), intersection de deux courbes. Ces derniers types reprennent les
+exercices du manuel de la classe ; chacun a sa vérification indépendante
+(domaine testé en des points, réciproque composée avec la fonction, primitive
+dérivée et évaluée au point, aire par intégration numérique, centre du cercle
+par annulation du gradient, rotation recalculée avec les nombres complexes,
+points d'intersection réinjectés). Une sous-question qui ne relève pas du catalogue (justifier,
 lire un graphique…) est marquée « réponse à rédiger ».
 
 ### Contrôle du modèle
@@ -424,5 +432,10 @@ question »).
 - Seuls les types de calcul du catalogue sont vérifiés automatiquement.
 - La base ne contient pas les énoncés des quiz : choisir un quiz enregistré
   relie les versions à ce quiz, mais il faut fournir l'énoncé.
+- Sur la feuille de quiz, les cases font 11 cm : un énoncé très long peut
+  dépasser (à raccourcir à la main). La consigne réduit la hauteur de la
+  première rangée de cases pour que tout tienne sur la page.
+- Les questions de lecture graphique ou de construction géométrique restent
+  « réponse à rédiger ».
 - La version PDF passe par l'impression du navigateur (mise en page proche de
   celle du LaTeX) ; le `.tex` téléchargé se compile avec pdflatex (testé).

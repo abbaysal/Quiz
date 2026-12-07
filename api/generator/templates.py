@@ -198,7 +198,8 @@ class Namespace:
 # --------------------------------------------------------------------------
 
 TASK_TYPES = {"evaluate", "transform", "derivative", "tangent", "extremum", "solve_equation",
-              "solve_inequality", "limit", "integral", "sequence", "binomial", "system", "none"}
+              "solve_inequality", "limit", "integral", "sequence", "binomial", "system", "domain", "inverse",
+              "primitive_condition", "area", "circle", "isometry", "intersection", "none"}
 PREDICATES = ("is_integer", "is_square", "is_positive")
 PREDICATE_RE = re.compile(r"^\s*(is_integer|is_square|is_positive)\((.*)\)\s*$")
 MAX_PARAMETERS = 8

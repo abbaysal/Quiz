@@ -323,10 +323,163 @@ def _system(c, task, r):
             raise VerificationError("La solution ne vérifie pas le système.")
 
 
+def _domain(c, task, r):
+    """Every test point is in the domain exactly when f has a finite real value there."""
+    x = c.var(task)
+    f = c.expr(task["expr"])
+    fn = _fn(f, x)
+    pieces = _pieces(r.answer)
+    pts = [t / 4 for t in range(-40, 41)] + [b + d for b in r.checked for d in (-1e-4, 1e-4)]
+    tested = 0
+    for t in pts:
+        if any(abs(t - float(b)) < 1e-9 for b in r.checked):
+            continue
+        try:
+            v = fn(t)
+            defined = v is not None and mpmath.isfinite(v)
+        except (ValueError, ZeroDivisionError, TypeError):
+            defined = False
+        if defined != _member(pieces, t):
+            raise VerificationError("Ensemble de définition incorrect (point test).")
+        tested += 1
+    if tested < 40:
+        raise VerificationError("Pas assez de points testables.")
+
+
+def _inverse(c, task, r):
+    x = c.var(task)
+    f = c.expr(task["expr"])
+    fn, gn, ok = _fn(f, x), _fn(r.answer, x), 0
+    for t in TEST_POINTS:
+        try:
+            back = float(gn(float(fn(t))))
+        except (ValueError, ZeroDivisionError, TypeError):
+            continue
+        if not _close(back, t, 1e-7):
+            raise VerificationError("La réciproque ne redonne pas x.")
+        ok += 1
+    if ok < 2:
+        raise VerificationError("Pas assez de points testables.")
+
+
+def _primitive_condition(c, task, r):
+    x = c.var(task)
+    f = c.expr(task["expr"])
+    if not _deriv_matches(r.answer, f, x, TEST_POINTS):
+        raise VerificationError("La dérivée de F n'est pas f (test numérique).")
+    if not _close(_num(r.answer, x, c.expr(task["at"])), float(sp.N(c.expr(task["rhs"]), 30))):
+        raise VerificationError("La condition F(a) = b n'est pas vérifiée.")
+
+
+def _numeric_zeros(fn, lo: float, hi: float, step: float = 0.01) -> list[float]:
+    """Sign changes of fn on a grid, refined with mpmath.findroot."""
+    pts = []
+    t = lo
+    while t <= hi + 1e-12:
+        try:
+            pts.append((t, float(fn(t))))
+        except (ValueError, ZeroDivisionError, TypeError):
+            pass
+        t += step
+    zeros = []
+    for (t0, v0), (t1, v1) in zip(pts, pts[1:]):
+        if v0 == 0:
+            zeros.append(t0)
+        elif v0 * v1 < 0:
+            zeros.append(float(mpmath.findroot(fn, (t0, t1), solver="bisect")))
+    return sorted(set(round(z, 9) for z in zeros))
+
+
+def _area(c, task, r):
+    """Numerical integral of |f - g|, split where f - g changes sign."""
+    x = c.var(task)
+    fn = _fn(c.expr(task["expr"]) - c.expr(task.get("rhs") or "0"), x)
+    if task.get("lower") not in (None, "") and task.get("upper") not in (None, ""):
+        a, b = float(sp.N(c.expr(task["lower"]))), float(sp.N(c.expr(task["upper"])))
+        zeros = _numeric_zeros(fn, a, b)
+    else:  # the bounded region lies between the extreme intersection points
+        zeros = _numeric_zeros(fn, -30.0, 30.0)
+        if len(zeros) < 2:
+            raise VerificationError("Région bornée introuvable numériquement.")
+        a, b = zeros[0], zeros[-1]
+    cuts = sorted({a, b, *[z for z in zeros if a < z < b]})
+    numeric = float(mpmath.quad(lambda t: abs(fn(t)), cuts))
+    if not _close(numeric, float(sp.N(r.answer, 30)), 1e-6):
+        raise VerificationError("Aire incorrecte (calcul numérique).")
+
+
+def _circle(c, task, r):
+    x, y = c.t.ns.variables["x"], c.t.ns.variables["y"]
+    if (task.get("kind") or "center_radius") == "equation":
+        a, b, rad = r.answer
+        e = (x - c.expr(task["cx"])) ** 2 + (y - c.expr(task["cy"])) ** 2 - c.expr(task["radius"]) ** 2
+    else:
+        e = sp.expand(c.expr(task.get("expr") or task.get("lhs")) - c.expr(task.get("rhs") or "0"))
+        # Center: where the gradient is zero; squared radius: minus the value there.
+        A = sp.Poly(e, x, y).coeff_monomial(x**2)
+        crit = sp.solve([sp.diff(e, x), sp.diff(e, y)], [x, y], dict=True)
+        if len(crit) != 1:
+            raise VerificationError("Centre introuvable.")
+        r2 = -e.subs(crit[0]) / A
+        if r.answer is None:
+            if r2 > 0:
+                raise VerificationError("C'est bien un cercle.")
+            return
+        a, b, rad = r.answer
+        if sp.simplify(crit[0][x] - a) != 0 or sp.simplify(crit[0][y] - b) != 0 or sp.simplify(r2 - rad**2) != 0:
+            raise VerificationError("Centre ou rayon incorrect.")
+    for k in range(6):  # points of the announced circle satisfy the equation
+        th = 2 * math.pi * k / 6 + 0.3
+        px, py = float(sp.N(a)) + float(sp.N(rad)) * math.cos(th), float(sp.N(b)) + float(sp.N(rad)) * math.sin(th)
+        if abs(float(sp.N(e.subs({x: px, y: py})))) > 1e-8 * max(1.0, float(sp.N(rad)) ** 2):
+            raise VerificationError("Un point du cercle annoncé ne vérifie pas l'équation.")
+
+
+def _isometry(c, task, r):
+    kind = task.get("kind") or "translation"
+    ax, ay = complex(sp.N(c.expr(task["x0"]))).real, complex(sp.N(c.expr(task["y0"]))).real
+    bx, by = (float(sp.N(v)) for v in r.answer)
+    g = lambda k: float(sp.N(c.expr(task.get(k) or "0")))  # noqa: E731
+    if kind == "translation":
+        ok = _close(bx - ax, g("dx")) and _close(by - ay, g("dy"))
+    elif kind == "central_symmetry":
+        ok = _close((ax + bx) / 2, g("cx")) and _close((ay + by) / 2, g("cy"))
+    elif kind == "rotation":  # complex numbers: A' - C = (A - C) e^{i theta}
+        z = (complex(ax, ay) - complex(g("cx"), g("cy"))) * complex(mpmath.expj(g("angle")))
+        ok = _close(bx, g("cx") + z.real) and _close(by, g("cy") + z.imag)
+    else:  # axial: the midpoint is on the line and AA' is perpendicular to it
+        x, y = c.t.ns.variables["x"], c.t.ns.variables["y"]
+        line = sp.expand(c.expr(task["expr"]))
+        A, B = float(sp.N(line.coeff(x))), float(sp.N(line.coeff(y)))
+        mid = float(sp.N(line.subs({x: (ax + bx) / 2, y: (ay + by) / 2})))
+        ok = abs(mid) < 1e-8 and abs((bx - ax) * (-B) + (by - ay) * A) < 1e-8
+    if not ok:
+        raise VerificationError("Image du point incorrecte.")
+
+
+def _intersection(c, task, r):
+    unknowns = [c.t.ns.variables[u] for u in task["unknowns"]]
+    exprs = []
+    for text in task["equations"]:
+        lhs, rhs = str(text).split("=")
+        exprs.append(sp.expand(c.expr(lhs) - c.expr(rhs)))
+    for p in r.answer:
+        subs = dict(zip(unknowns, p))
+        if any(sp.simplify(e.subs(subs)) != 0 for e in exprs):
+            raise VerificationError("Un point annoncé ne vérifie pas le système.")
+    # Number of real solutions by another route (nonlinsolve).
+    other = sp.nonlinsolve(exprs, unknowns)
+    real = {tuple(sol) for sol in other if all(abs(complex(sp.N(v)).imag) < 1e-12 for v in sol)}
+    if len(real) != len(r.answer):
+        raise VerificationError("Nombre de solutions incorrect.")
+
+
 CHECKS = {"evaluate": _evaluate, "transform": _transform, "derivative": _derivative, "tangent": _tangent,
           "extremum": _extremum, "solve_equation": _solve_equation, "solve_inequality": _solve_inequality,
           "limit": _limit, "integral": _integral, "sequence": _sequence, "binomial": _binomial,
-          "system": _system}
+          "system": _system, "domain": _domain, "inverse": _inverse,
+          "primitive_condition": _primitive_condition, "area": _area, "circle": _circle,
+          "isometry": _isometry, "intersection": _intersection}
 
 
 # --------------------------------------------------------------------------

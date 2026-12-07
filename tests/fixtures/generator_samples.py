@@ -149,3 +149,132 @@ EXTRA = {
         ],
     },
 }
+
+
+def vals(name, values, exclude=()):
+    return {"name": name, "min": None, "max": None, "values": [str(v) for v in values], "exclude": list(exclude)}
+
+
+SYMB = {"max_denominator": 12, "max_abs": 1000, "allow_symbolic": True, "rounding": None}
+
+# Question types of the class manual (Maths 12 OPE 2025-2026) that needed new
+# tasks; each is modelled on an exercise of the manual (chapter.exercise).
+MANUAL = {
+    # 1.6.3  Déterminer l'ensemble de définition de h(x) = log(x^2 - 5x + 6).
+    "domaine": {
+        "number": "1", "points": 2, "topic": "logarithme", "templatable": True, "intro": "",
+        "parameters": [param("r", -6, 6), param("s", -6, 6)],
+        "definitions": [{"name": "h", "expr": "ln(x^2 - (r + s)*x + r*s)"}],
+        "variables": ["x"], "constraints": ["r < s", "r + s != 0", "r*s != 0"], "clean": INT,
+        "original_values": {"r": "2", "s": "3"},
+        "parts": [{"label": "", "points": 2,
+                   "text": "Déterminer l'ensemble de définition de la fonction $h(x) = {{h}}$.",
+                   "task": {"type": "domain", "expr": "h", "var": "x", "name": "h"}}],
+    },
+    # 1.8.6  Déterminer la réciproque de f(x) = log_2(x + 7).
+    "reciproque": {
+        "number": "2", "points": 2, "topic": "logarithme", "templatable": True, "intro": "",
+        "parameters": [vals("b", [2, 3, 5, 7]), param("a", 1, 9)],
+        "definitions": [{"name": "f", "expr": "log(x + a, b)"}],
+        "variables": ["x"], "constraints": [], "clean": SYMB,
+        "original_values": {"b": "2", "a": "7"},
+        "parts": [{"label": "", "points": 2,
+                   "text": "Déterminer la réciproque de la fonction $f(x) = \\log_{{{b}}}(x + {{a}})$.",
+                   "task": {"type": "inverse", "expr": "f", "var": "x", "name": "f"}}],
+    },
+    # 5.33  f'(x) = 4x + 5 et la courbe de f passe par (1 ; 4) : f(x) = ?
+    "primitive": {
+        "number": "3", "points": 2, "topic": "intégrales", "templatable": True, "intro": "",
+        "parameters": [param("a", 2, 9), param("b", -9, 9, [0]), param("p", -3, 3), param("q", -9, 9)],
+        "definitions": [{"name": "g", "expr": "a*x + b"}],
+        "variables": ["x"], "constraints": ["Mod(a, 2) == 0"], "clean": INT,
+        "original_values": {"a": "4", "b": "5", "p": "1", "q": "4"},
+        "parts": [{"label": "", "points": 2,
+                   "text": "Soit $f$ la fonction telle que $f'(x) = {{g}}$ et dont la courbe passe par le point "
+                           "$({{p}} ; {{q}})$. Déterminer $f(x)$.",
+                   "task": {"type": "primitive_condition", "expr": "g", "var": "x", "at": "p", "rhs": "q"}}],
+    },
+    # 5.63  Aire de la surface bornée entre y = 4 - x^2 et l'axe des abscisses.
+    "aire": {
+        "number": "4", "points": 2, "topic": "intégrales", "templatable": True, "intro": "",
+        "parameters": [param("m", 1, 6)],
+        "definitions": [{"name": "f", "expr": "m^2 - x^2"}],
+        "variables": ["x"], "constraints": [], "clean": {**INT, "max_denominator": 3},
+        "original_values": {"m": "2"},
+        "parts": [{"label": "", "points": 2,
+                   "text": "Quelle est l'aire de la surface bornée comprise entre la courbe d'équation "
+                           "$y = {{f}}$ et l'axe des abscisses ?",
+                   "task": {"type": "area", "expr": "f", "var": "x"}}],
+    },
+    # 8.4  x^2 + y^2 - 6x + 4y - 12 = 0 : centre et rayon.
+    "cercle": {
+        "number": "5", "points": 2, "topic": "cercles", "templatable": True, "intro": "",
+        "parameters": [param("a", -6, 6, [0]), param("b", -6, 6, [0]), param("r", 2, 9)],
+        "definitions": [{"name": "g", "expr": "x^2 + y^2 - 2*a*x - 2*b*y + a^2 + b^2 - r^2"}],
+        "variables": ["x", "y"], "constraints": [], "clean": INT,
+        "original_values": {"a": "3", "b": "-2", "r": "5"},
+        "parts": [{"label": "", "points": 2,
+                   "text": "L'équation ${{g}} = 0$ est-elle celle d'un cercle ? Si oui, déterminer son centre "
+                           "et son rayon.",
+                   "task": {"type": "circle", "kind": "center_radius", "expr": "g"}}],
+    },
+    # 8.3.1  C a pour centre T(5 ; 1) et pour rayon 3 : équation.
+    "cercle_equation": {
+        "number": "6", "points": 1, "topic": "cercles", "templatable": True, "intro": "",
+        "parameters": [param("a", -9, 9, [0]), param("b", -9, 9, [0]), param("r", 1, 9)],
+        "definitions": [], "variables": ["x", "y"], "constraints": [], "clean": INT,
+        "original_values": {"a": "5", "b": "1", "r": "3"},
+        "parts": [{"label": "", "points": 1,
+                   "text": "Déterminer une équation du cercle de centre $T({{a}} ; {{b}})$ et de rayon ${{r}}$.",
+                   "task": {"type": "circle", "kind": "equation", "cx": "a", "cy": "b", "radius": "r"}}],
+    },
+    # 7.4 / 7.11  Image d'un point par une rotation de centre C et d'angle pi/2.
+    "rotation": {
+        "number": "7", "points": 1, "topic": "isométries", "templatable": True, "intro": "",
+        "parameters": [param("u", -6, 6), param("v", -6, 6), param("p", -6, 6), param("q", -6, 6),
+                       vals("t", ["1/2", "1", "3/2"])],
+        "definitions": [], "variables": ["x", "y"], "constraints": ["(u - p)^2 + (v - q)^2 > 0"], "clean": INT,
+        "original_values": {"u": "2", "v": "1", "p": "1", "q": "1", "t": "1/2"},
+        "parts": [{"label": "", "points": 1,
+                   "text": "Soit $r$ la rotation de centre $C({{u}} ; {{v}})$ et d'angle ${{t*pi}}$. "
+                           "Déterminer les coordonnées de l'image de $A({{p}} ; {{q}})$ par $r$.",
+                   "task": {"type": "isometry", "kind": "rotation", "x0": "p", "y0": "q", "cx": "u", "cy": "v",
+                            "angle": "t*pi"}}],
+    },
+    # 7.8  Image d'un point par la symétrie d'axe d.
+    "symetrie": {
+        "number": "8", "points": 1, "topic": "isométries", "templatable": True, "intro": "",
+        "parameters": [param("k", -5, 5), param("p", -6, 6), param("q", -6, 6)],
+        "definitions": [{"name": "d", "expr": "x - y + k"}], "variables": ["x", "y"],
+        "constraints": ["p - q + k != 0"], "clean": INT,
+        "original_values": {"k": "1", "p": "3", "q": "-2"},
+        "parts": [{"label": "", "points": 1,
+                   "text": "Soit $s$ la symétrie d'axe $d : {{d}} = 0$. Déterminer les coordonnées de "
+                           "l'image de $A({{p}} ; {{q}})$ par $s$.",
+                   "task": {"type": "isometry", "kind": "axial_symmetry", "x0": "p", "y0": "q", "expr": "d"}}],
+    },
+    # 8.5 / 8.6  Points d'intersection d'un cercle et d'une droite.
+    "intersection": {
+        "number": "9", "points": 2, "topic": "cercles", "templatable": True, "intro": "",
+        "parameters": [param("r", 2, 13), param("k", -9, 9, [0])],
+        "definitions": [], "variables": ["x", "y"],
+        "constraints": ["2*r^2 - k^2 > 0", "is_square(2*r^2 - k^2)", "Mod(k + sqrt(2*r^2 - k^2), 2) == 0"],
+        "clean": INT, "original_values": {"r": "5", "k": "1"},
+        "parts": [{"label": "", "points": 2,
+                   "text": "Déterminer les points d'intersection du cercle d'équation $x^2 + y^2 = {{r^2}}$ et "
+                           "de la droite d'équation $y = x + {{k}}$.",
+                   "task": {"type": "intersection", "equations": ["x^2 + y^2 = r^2", "y = x + k"],
+                            "unknowns": ["x", "y"]}}],
+    },
+    # 6.7.1  sin(x) = -1/2 sur [-pi ; pi] (already supported: solve_equation on an interval).
+    "trigo": {
+        "number": "10", "points": 2, "topic": "trigonométrie", "templatable": True, "intro": "",
+        "parameters": [vals("c", ["1/2", "-1/2"])],
+        "definitions": [], "variables": ["x"], "constraints": [], "clean": SYMB,
+        "original_values": {"c": "-1/2"},
+        "parts": [{"label": "", "points": 2,
+                   "text": "Résoudre l'équation $\\sin(x) = {{c}}$ sur $[-\\pi ; \\pi]$.",
+                   "task": {"type": "solve_equation", "lhs": "sin(x)", "rhs": "c", "var": "x",
+                            "lower": "-pi", "upper": "pi"}}],
+    },
+}

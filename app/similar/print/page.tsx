@@ -28,7 +28,9 @@ export default function PrintPage() {
 
   if (!data) return <p className="p-8 text-muted">Rien à imprimer : ouvrez cette page depuis « Questions similaires ».</p>;
   return (
-    <div className="max-w-[780px] mx-auto p-10 bg-white min-h-screen print:p-0">
+    <div className="max-w-[780px] mx-auto p-10 bg-white min-h-screen print:p-0 print:max-w-none">
+      {/* The class quiz sheet is laid out for A4 with 1.5 cm margins, like the LaTeX template. */}
+      <style>{"@page { size: A4; margin: 1.5cm; }"}</style>
       <div className="no-print mb-6 flex gap-3 text-[13px]">
         <button className="px-3 py-1.5 rounded bg-accent text-white" onClick={() => window.print()}>Imprimer / PDF</button>
         <span className="text-muted self-center">Choisir « Enregistrer au format PDF » comme imprimante.</span>

@@ -540,6 +540,281 @@ def t_system(c: Context, task) -> Result:
     return Result(values, f"${sol_text}$", steps, ("system", len(unknowns)), values)
 
 
+
+# --------------------------------------------------------------------------
+# Tasks added from the class manual (Maths 12 OPE): domain, inverse function,
+# primitive with a condition, area, circles, isometries, intersections
+# --------------------------------------------------------------------------
+
+def _conditions(f: sp.Expr, x: sp.Symbol) -> list[tuple[sp.Expr, str]]:
+    """Conditions for f(x) to exist, read from its structure: arguments of ln
+    and log are > 0, a log base is > 0 and != 1, square roots are >= 0,
+    denominators are != 0. Returned as (expression, relation)."""
+    out: list[tuple[sp.Expr, str]] = []
+
+    def add(e, rel):
+        e = sp.simplify(e)
+        if e.has(x) and (e, rel) not in out:
+            out.append((e, rel))
+
+    for node in sp.preorder_traversal(f):
+        if isinstance(node, sp.log):
+            add(node.args[0], ">")
+        elif isinstance(node, sp.Pow):
+            if node.exp == sp.Rational(1, 2) or (node.exp.is_Rational and node.exp.q % 2 == 0):
+                add(node.base, ">=")
+            if node.exp.is_negative:
+                if node.exp.is_Rational and node.exp.q % 2 == 0:
+                    add(node.base, ">")
+                elif isinstance(node.base, sp.log):  # log base b = ln(x) / ln(b)
+                    add(node.base.args[0], "!=1")
+                else:
+                    add(node.base, "!=")
+    return out
+
+
+REL_COND = {">": "> 0", ">=": r"\geqslant 0", "!=": r"\neq 0", "!=1": r"\neq 1"}
+
+
+def t_domain(c: Context, task) -> Result:
+    """Ensemble de définition of f (a union of intervals)."""
+    x = c.var(task)
+    f = c.expr(task.get("expr"))
+    name = name_of(task)
+    from sympy.calculus.util import continuous_domain
+    dom = continuous_domain(f, x, sp.S.Reals)
+    if not isinstance(dom, (sp.Interval, sp.Union)) and dom is not sp.S.Reals:
+        raise TaskError("Ensemble de définition inattendu.")
+    conds = _conditions(f, x)
+    steps = []
+    if conds:
+        steps.append(f"${name}(x)$ existe si et seulement si : "
+                     + " et ".join(f"${fr(e)} {REL_COND[rel]}$" for e, rel in conds) + ".")
+    else:
+        steps.append(f"${name}$ est définie pour tout réel.")
+    steps.append(f"$\\mathcal{{D}}_{{{name}}} = {fr(dom)}$")
+    pieces = len(dom.args) if isinstance(dom, sp.Union) else 1
+    bounds = [b for b in ([dom.inf, dom.sup] if dom is not sp.S.Reals else []) if b.is_finite]
+    if isinstance(dom, sp.Union):
+        bounds = [b for a in dom.args for b in (a.inf, a.sup) if b.is_finite]
+    kinds = tuple(sorted({rel for _, rel in conds}))
+    return Result(dom, f"$\\mathcal{{D}}_{{{name}}} = {fr(dom)}$", steps, ("domain", pieces, kinds), bounds)
+
+
+def t_inverse(c: Context, task) -> Result:
+    """Réciproque of a bijection given by an expression in x."""
+    x = c.var(task)
+    f = c.expr(task.get("expr"))
+    name = name_of(task)
+    y = sp.Symbol("y", real=True)
+    sols = [s for s in sp.solve(sp.Eq(y, f), x) if not s.has(sp.I)]
+    if len(sols) != 1:
+        raise TaskError("Réciproque non unique.")
+    g = nicest(sols[0].subs(y, x), x)
+    steps = [f"On résout $y = {name}(x)$ en $x$ : $x = {fr(sols[0])}$.",
+             f"${name}^{{-1}}(x) = {fr(g)}$"]
+    return Result(g, f"${name}^{{-1}}(x) = {fr(g)}$", steps, ("inverse", _shape_of(f)), [g])
+
+
+def _shape_of(f: sp.Expr) -> str:
+    """Which kind of function (for the profile of a variant)."""
+    if f.has(sp.log):
+        return "log"
+    if f.has(sp.exp) or any(isinstance(p, sp.Pow) and p.exp.free_symbols for p in sp.preorder_traversal(f)):
+        return "exp"
+    if any(isinstance(p, sp.Pow) and not p.exp.is_Integer for p in sp.preorder_traversal(f)):
+        return "racine"
+    num, den = sp.fraction(sp.together(f))
+    return "rationnelle" if den.free_symbols else "polynôme"
+
+
+def t_primitive_condition(c: Context, task) -> Result:
+    """The primitive F of f with F(at) = rhs."""
+    x = c.var(task)
+    f = c.expr(task.get("expr"))
+    a, value = c.expr(task.get("at")), c.expr(task.get("rhs"))
+    F0 = sp.integrate(f, x)
+    if F0.has(sp.Integral):
+        raise TaskError("Primitive introuvable.")
+    F0 = nicest(F0, x)
+    k = sp.simplify(value - F0.subs(x, a))
+    F = nicest(F0 + k, x)
+    steps = [f"Les primitives de $f$ sont $F(x) = {fr(F0)} + k$, $k \\in \\mathbb{{R}}$.",
+             f"$F({fr(a)}) = {fr(value)} \\iff {fr(sp.simplify(F0.subs(x, a)))} + k = {fr(value)} "
+             f"\\iff k = {fr(k)}$",
+             f"$F(x) = {fr(F)}$"]
+    return Result(F, f"$F(x) = {fr(F)}$", steps, ("primitive", "condition", _shape_of(f)), [k, F])
+
+
+def t_area(c: Context, task) -> Result:
+    """Area between the curve of expr and the curve of rhs (default: the x
+    axis), on [lower ; upper] or on the bounded region between their
+    intersection points."""
+    x = c.var(task)
+    f = c.expr(task.get("expr"))
+    g = c.expr(task.get("rhs") or "0")
+    h = sp.simplify(f - g)
+    roots = sp.solveset(h, x, sp.S.Reals)
+    if not isinstance(roots, sp.FiniteSet) and roots is not sp.S.EmptySet:
+        raise TaskError("Points d'intersection non dénombrables.")
+    roots = sorted(roots, key=float) if roots is not sp.S.EmptySet else []
+    given = task.get("lower") not in (None, "") and task.get("upper") not in (None, "")
+    if given:
+        a, b = c.expr(task["lower"]), c.expr(task["upper"])
+        if not a < b:
+            raise TaskError("Bornes dans le mauvais ordre.")
+        cuts = [a] + [r for r in roots if a < r < b] + [b]
+    else:
+        if len(roots) < 2:
+            raise TaskError("Pas de région bornée.")
+        cuts = roots
+    H = sp.integrate(h, x)
+    if H.has(sp.Integral):
+        raise TaskError("Primitive introuvable.")
+    pieces = [sp.simplify(H.subs(x, hi) - H.subs(x, lo)) for lo, hi in zip(cuts[:-1], cuts[1:])]
+    area = sp.simplify(sum(sp.Abs(p) for p in pieces))
+    other = "l'axe des abscisses" if g == 0 else f"la courbe d'équation $y = {fr(g)}$"
+    steps = []
+    if roots:
+        steps.append(f"Intersections avec {other} : $" + SEP.join(f"x = {fr(r)}" for r in roots) + "$.")
+    steps.append("Sur chaque intervalle, on intègre la différence et on prend la valeur absolue : "
+                 + SEP.join(f"$\\int_{{{fr(lo)}}}^{{{fr(hi)}}} ({fr(h)})\\,\\mathrm{{d}}x = {fr(p)}$"
+                            for lo, hi, p in zip(cuts[:-1], cuts[1:], pieces)) + ".")
+    steps.append(f"$\\mathcal{{A}} = {fr(area)}$ u.a.")
+    return Result(area, f"$\\mathcal{{A}} = {fr(area)}$ u.a.", steps,
+                  ("area", "bornes" if given else "intersections", len(pieces), g == 0), [area] + pieces)
+
+
+def _xy(c: Context) -> tuple[sp.Symbol, sp.Symbol]:
+    v = c.t.ns.variables
+    if "x" not in v or "y" not in v:
+        raise TemplateError("Déclarez les variables x et y.")
+    return v["x"], v["y"]
+
+
+def t_circle(c: Context, task) -> Result:
+    """Circles: kind "center_radius" (from the equation expr = 0, or
+    lhs = rhs) or "equation" (from the center cx, cy and the radius)."""
+    x, y = _xy(c)
+    kind = task.get("kind") or "center_radius"
+    if kind == "equation":
+        a, b, r = c.expr(task.get("cx")), c.expr(task.get("cy")), c.expr(task.get("radius"))
+        if not r.is_positive:
+            raise TaskError("Rayon non positif.")
+        reduced = f"{fr((x - a) ** 2)} + {fr((y - b) ** 2)} = {fr(r ** 2)}"
+        developed = sp.expand((x - a) ** 2 + (y - b) ** 2 - r**2)
+        steps = [f"Un cercle de centre $(a{SEP}b)$ et de rayon $r$ a pour équation $(x - a)^2 + (y - b)^2 = r^2$.",
+                 f"${reduced}$", f"soit, développée : ${fr(developed)} = 0$"]
+        text = f"${reduced}$" if (task.get("form") or "reduced") == "reduced" else f"${fr(developed)} = 0$"
+        return Result((a, b, r), text, steps, ("circle", kind, task.get("form") or "reduced"), [a, b, r**2])
+    if kind != "center_radius":
+        raise TemplateError(f"Question de cercle inconnue « {kind} ».")
+    e = sp.expand(c.expr(task.get("expr") or task.get("lhs")) - c.expr(task.get("rhs") or "0"))
+    p = sp.Poly(e, x, y)
+    A = p.coeff_monomial(x**2)
+    if A == 0 or p.coeff_monomial(y**2) != A or p.coeff_monomial(x * y) != 0 or p.total_degree() != 2:
+        raise TaskError("Ce n'est pas une équation de cercle.")
+    e = sp.expand(e / A)
+    p = sp.Poly(e, x, y)
+    D, E, F = p.coeff_monomial(x), p.coeff_monomial(y), p.coeff_monomial(1)
+    a, b = -D / 2, -E / 2
+    r2 = sp.simplify(a**2 + b**2 - F)
+    steps = []
+    if A != 1:
+        steps.append(f"On divise par ${fr(A)}$ : ${fr(e)} = 0$.")
+    steps.append(f"On complète les carrés : ${fr((x - a) ** 2)} + {fr((y - b) ** 2)} = {fr(r2)}$.")
+    if not r2.is_positive:
+        steps.append(f"${fr(r2)} {'= 0' if r2 == 0 else '< 0'}$ : ce n'est pas un cercle.")
+        return Result(None, "Ce n'est pas l'équation d'un cercle.", steps, ("circle", kind, "non"), [r2])
+    r = sp.sqrt(r2)
+    steps.append(f"Centre $\\Omega({fr(a)}{SEP}{fr(b)})$, rayon $r = {fr(r)}$.")
+    return Result((a, b, r), f"Centre $\\Omega({fr(a)}{SEP}{fr(b)})$, rayon $r = {fr(r)}$", steps,
+                  ("circle", kind, "oui", r.is_Rational), [a, b, r])
+
+
+def _image(kind: str, c: Context, task, px, py):
+    """Coordinates of the image of (px, py) by the isometry of the task."""
+    if kind == "translation":
+        return px + c.expr(task.get("dx")), py + c.expr(task.get("dy"))
+    cx = c.expr(task.get("cx") or "0")
+    cy = c.expr(task.get("cy") or "0")
+    if kind == "central_symmetry":
+        return 2 * cx - px, 2 * cy - py
+    if kind == "rotation":
+        t = c.expr(task.get("angle"))
+        cos, sin = sp.cos(t), sp.sin(t)
+        return (sp.simplify(cx + (px - cx) * cos - (py - cy) * sin),
+                sp.simplify(cy + (px - cx) * sin + (py - cy) * cos))
+    if kind == "axial_symmetry":
+        x, y = _xy(c)
+        line = sp.expand(c.expr(task.get("expr")))
+        A, B, C = (sp.Poly(line, x, y).coeff_monomial(m) for m in (x, y, 1))
+        if A == 0 and B == 0:
+            raise TaskError("Droite invalide.")
+        k = (A * px + B * py + C) / (A**2 + B**2)
+        return sp.simplify(px - 2 * A * k), sp.simplify(py - 2 * B * k)
+    raise TemplateError(f"Isométrie inconnue « {kind} ».")
+
+
+ISO_TEXT = {
+    "translation": "Translation de vecteur $\\vec{{u}}({dx}{sep}{dy})$ : on ajoute les coordonnées du vecteur.",
+    "central_symmetry": "Symétrie de centre $C({cx}{sep}{cy})$ : $C$ est le milieu de $[AA']$, donc "
+                        "$x' = 2x_C - x_A$ et $y' = 2y_C - y_A$.",
+    "rotation": "Rotation de centre $C({cx}{sep}{cy})$ et d'angle ${angle}$ : "
+                "$x' - x_C = (x_A - x_C)\\cos\\theta - (y_A - y_C)\\sin\\theta$, "
+                "$y' - y_C = (x_A - x_C)\\sin\\theta + (y_A - y_C)\\cos\\theta$.",
+    "axial_symmetry": "Symétrie d'axe $d : {line} = 0$ : $A'$ est tel que $d$ est la médiatrice de $[AA']$.",
+}
+
+
+def t_isometry(c: Context, task) -> Result:
+    """Image A' of the point A(x0 ; y0) by a translation, rotation, central or axial symmetry."""
+    kind = task.get("kind") or "translation"
+    px, py = c.expr(task.get("x0")), c.expr(task.get("y0"))
+    ix, iy = _image(kind, c, task, px, py)
+    g = lambda k: fr(c.expr(task.get(k) or "0"))  # noqa: E731
+    explain = ISO_TEXT.get(kind, "").format(
+        dx=g("dx"), dy=g("dy"), cx=g("cx"), cy=g("cy"), sep=SEP,
+        angle=g("angle") if kind == "rotation" else "",
+        line=fr(c.expr(task.get("expr"))) if kind == "axial_symmetry" else "")
+    pt = f"A'({fr(ix)}{SEP}{fr(iy)})"
+    steps = [explain, f"$A({fr(px)}{SEP}{fr(py)}) \\mapsto {pt}$"]
+    return Result((ix, iy), f"${pt}$", steps, ("isometry", kind), [ix, iy])
+
+
+def t_intersection(c: Context, task) -> Result:
+    """All real solutions of a (non linear) system: intersection of two
+    circles, of a circle and a line, of two curves."""
+    unknowns = [c.t.ns.variables.get(u) for u in task.get("unknowns") or []]
+    if not unknowns or None in unknowns:
+        raise TemplateError("Inconnues du système invalides.")
+    exprs = []
+    for text in task.get("equations") or []:
+        if str(text).count("=") != 1:
+            raise TemplateError(f"Équation illisible « {text} ».")
+        lhs, rhs = str(text).split("=")
+        exprs.append(sp.expand(c.expr(lhs) - c.expr(rhs)))
+    sols = sp.solve(exprs, unknowns, dict=True)
+    points = []
+    for s in sols:
+        vals = tuple(sp.simplify(s.get(u, u)) for u in unknowns)
+        if any(v.free_symbols or not v.is_real for v in vals):
+            if any(v.free_symbols for v in vals):
+                raise TaskError("Infinité de solutions.")
+            continue
+        if vals not in points:
+            points.append(vals)
+    points.sort(key=lambda p: tuple(float(v) for v in p))
+    names = [fr(u) for u in unknowns]
+    shown = [f"({SEP.join(fr(v) for v in p)})" for p in points]
+    steps = ["On isole une inconnue dans l'équation la plus simple (ou on soustrait les deux équations "
+             "de cercles pour obtenir une équation de droite), puis on substitue.",
+             (f"Solutions $({SEP.join(names)})$ : $" + SEP.join(shown) + "$") if points
+             else "Aucune solution réelle : pas de point d'intersection."]
+    text = ("$\\mathcal{S} = \\left\\{" + SEP.join(shown) + "\\right\\}$") if points else "$\\mathcal{S} = \\varnothing$"
+    return Result(points, text, steps, ("intersection", len(points)), [v for p in points for v in p])
+
+
 def t_none(c: Context, task) -> Result:
     return Result(None, "Réponse à rédiger (non calculée automatiquement).", [], ("none",), [])
 
@@ -547,7 +822,9 @@ def t_none(c: Context, task) -> Result:
 TASKS = {"evaluate": t_evaluate, "transform": t_transform, "derivative": t_derivative, "tangent": t_tangent,
          "extremum": t_extremum, "solve_equation": t_solve_equation, "solve_inequality": t_solve_inequality,
          "limit": t_limit, "integral": t_integral, "sequence": t_sequence, "binomial": t_binomial,
-         "system": t_system, "none": t_none}
+         "system": t_system, "domain": t_domain, "inverse": t_inverse,
+         "primitive_condition": t_primitive_condition, "area": t_area, "circle": t_circle,
+         "isometry": t_isometry, "intersection": t_intersection, "none": t_none}
 
 
 def compute(t: Template, values: dict, task: dict) -> Result:

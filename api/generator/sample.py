@@ -77,6 +77,11 @@ def render_text(t: Template, values: dict, text: str) -> str:
         inside_math = "".join(out).count("$") % 2 == 1
         inner = mt.group(1).strip()
         value = t.ns.expr(inner).subs(subs)
+        # "x + {{k}}" with k = -2 is written "x - 2", not "x + -2".
+        sign = re.search(r"([+-])\s*$", out[-1]) if inside_math else None
+        if sign and value.is_number and value.is_negative:
+            out[-1] = out[-1][:sign.start(1)] + ("-" if sign.group(1) == "+" else "+") + out[-1][sign.end(1):]
+            value = -value
         if inner in decimal:
             latex = fr_decimal(value)
         else:

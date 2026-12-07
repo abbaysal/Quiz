@@ -394,7 +394,8 @@ def extract_quiz(*, text: str | None = None, content: bytes | None = None, media
 
 
 TASK_FIELDS = ["expr", "lhs", "rhs", "var", "at", "to", "side", "lower", "upper", "op", "form", "kind",
-               "first", "first_index", "step", "index", "n", "p", "k", "event", "name"]
+               "first", "first_index", "step", "index", "n", "p", "k", "event", "name",
+               "x0", "y0", "dx", "dy", "cx", "cy", "angle", "radius"]
 
 # No nullable (anyOf) field here: structured outputs accept at most 16
 # union-typed parameters per request. Unused values are "" / [] / -1 and
@@ -557,11 +558,38 @@ For each question:
     (index of the first term, usually "0"), step (common difference or ratio), index,
     op ("term" = u_index | "sum" = sum from first_index to index).
   * binomial: n, p, k, event ("eq" | "le" | "lt" | "ge" | "gt" | "mean" | "variance").
-  * system: equations (list of "lhs = rhs" strings), unknowns (list of variable names).
+  * system: equations (list of "lhs = rhs" strings), unknowns (list of variable names); LINEAR
+    systems with one solution.
+  * domain: expr, var, name → ensemble de définition (ln/log arguments > 0, square roots >= 0,
+    denominators != 0, log base > 0 and != 1).
+  * inverse: expr, var, name → expression of the reciproque f^-1(x).
+  * primitive_condition: expr (the function f, or f' when the text gives f'), var, at, rhs →
+    the primitive F with F(at) = rhs ("la courbe passe par le point (at ; rhs)").
+  * area: expr, var, optional rhs (second curve; "" = the x axis), optional lower/upper → area
+    between the two curves (on [lower ; upper], or of the bounded region between their
+    intersection points when lower/upper are "").
+  * circle: kind "center_radius" with expr (the equation is expr = 0, in x and y) → centre and
+    radius, or "not a circle"; kind "equation" with cx, cy, radius and form ("reduced" |
+    "developed") → an equation. Variables ["x", "y"].
+  * isometry: kind ("translation" | "rotation" | "central_symmetry" | "axial_symmetry"), x0, y0
+    (the point A) → coordinates of its image; translation: dx, dy (vector); rotation: cx, cy
+    (centre, "0" for O), angle (e.g. "pi/2"); central_symmetry: cx, cy; axial_symmetry: expr
+    (the line is expr = 0, in x and y). Variables ["x", "y"].
+  * intersection: equations, unknowns → ALL real solutions of a non-linear system (two
+    circles, a circle and a line, two curves). Variables ["x", "y"].
   * none: anything else (explain, justify, conclude, read a graph): the program generates no
     answer for this part and the teacher writes it. Use it when no type above computes exactly
     what is asked; do not force a type.
 A part that reuses a result of a previous part (e.g. "en déduire") still gets its own task.
+Notation of the class (French Terminale, manual "Maths 12 OPE"): ln = natural logarithm; log_b(x)
+is written log(x, b) in expressions and \log_{b}(x) in the text; the decimal logarithm log(x) is
+log(x, 10). A whole term that varies goes in ONE placeholder with its sign handled by the
+program: write "$y = {{x + k}}$" rather than "$y = x + {{k}}$". Points are written
+$A(x ; y)$, intervals ]a ; b[. Typical quiz questions of this class are short: simplify a
+logarithm, ensemble de définition, solve an exp/ln equation or inequation, a limit, a
+derivative, a tangent, extrema, a term or sum of a sequence, a primitive or an integral, an
+area, a trigonometric equation on an interval, the image of a point by an isometry, the centre
+and radius of a circle, the intersection of a circle and a line.
 Write 'notes' in French: anything the teacher should check.
 """ + MARKUP_RULES
 

@@ -18,12 +18,12 @@ import pytest
 import sympy as sp
 
 from api.generator import pipeline
-from api.generator.latex import build_documents, fr, fr_decimal, markup_to_latex
+from api.generator.latex import build_documents, fr, fr_decimal, markup_to_latex, sheet_title
 from api.generator.sample import analyse_original, sample_variants, solve_all
 from api.generator.tasks import Result, compute
 from api.generator.templates import TemplateError, Namespace, parse_template, satisfies, tokenize
 from api.generator.verify import VerificationError, check, clean_problem
-from tests.fixtures.generator_samples import EXTRA, SAMPLES
+from tests.fixtures.generator_samples import EXTRA, MANUAL, SAMPLES
 
 N_VARIANTS = 20
 
@@ -99,6 +99,70 @@ def test_other_task_types(name):
     assert len(variants) == 5, report.rejected
     for v in variants:
         solve_all(t, values_of(t, v))
+
+
+# --------------------------------------------------------------------------
+# Question types of the class manual (domain, inverse, primitive with a
+# condition, area, circles, isometries, intersections)
+# --------------------------------------------------------------------------
+
+@pytest.mark.parametrize("name", list(MANUAL))
+def test_manual_question_types(name):
+    t = parse_template(MANUAL[name])
+    analysis = analyse_original(t)
+    assert all(p["verified"] for p in analysis.question["parts"]), name
+    variants, report = sample_variants(t, analysis, 5, seed=3, time_budget=30)
+    assert len(variants) >= 1, report.rejected
+    for v in variants:
+        values = values_of(t, v)
+        assert satisfies(t, values)
+        for part, task_part in zip(solve_all(t, values), t.parts):
+            check(t, values, task_part.task, part)  # raises if wrong
+
+
+def _result_of(name, part=0):
+    t = parse_template(MANUAL[name])
+    return t, t.original_values, t.parts[part].task, solve_all(t, t.original_values)[part]
+
+
+@pytest.mark.parametrize("name,wrong", [
+    ("domaine", sp.Union(sp.Interval.open(-sp.oo, 2), sp.Interval.open(4, sp.oo))),
+    ("domaine", sp.Union(sp.Interval(-sp.oo, 2), sp.Interval.open(3, sp.oo))),   # 2 included
+    ("reciproque", None),
+    ("primitive", None),
+    ("aire", sp.Rational(16, 3)),
+    ("cercle", (sp.Integer(3), sp.Integer(2), sp.Integer(5))),
+    ("cercle", (sp.Integer(3), sp.Integer(-2), sp.Integer(4))),
+    ("rotation", (sp.Integer(2), sp.Integer(2))),
+    ("symetrie", (sp.Integer(-3), sp.Integer(3))),
+    ("intersection", [(sp.Integer(3), sp.Integer(4))]),                          # a point missing
+    ("intersection", [(sp.Integer(-4), sp.Integer(-3)), (sp.Integer(4), sp.Integer(3))]),
+])
+def test_manual_checks_reject_wrong_answers(name, wrong):
+    t, values, task, r = _result_of(name)
+    x = t.ns.variables["x"]
+    if wrong is None:  # a wrong expression: shifted by 1
+        wrong = r.answer + 1
+    with pytest.raises(VerificationError):
+        check(t, values, task, _tamper(r, wrong))
+    assert x is not None
+
+
+def test_not_a_circle_is_detected():
+    raw = copy.deepcopy(MANUAL["cercle"])
+    raw["definitions"] = [{"name": "g", "expr": "x^2 + y^2 - 2*a*x - 2*b*y + a^2 + b^2 + r^2"}]
+    t = parse_template(raw)
+    r = solve_all(t, t.original_values)[0]
+    assert r.answer is None and "pas l'équation d'un cercle" in r.answer_text
+
+
+def test_negative_value_after_plus_sign():
+    t = parse_template(MANUAL["intersection"])
+    values = {**t.original_values, "k": sp.Integer(-2), "r": sp.Integer(2)}
+    from api.generator.sample import render_text
+    assert render_text(t, values, "$y = x + {{k}}$") == "$y = x - 2$"
+    assert render_text(t, values, "$y = x - {{k}}$") == "$y = x + 2$"
+    assert render_text(t, values, "$y = {{k}} + x$") == "$y = -2 + x$"
 
 
 # --------------------------------------------------------------------------
@@ -199,9 +263,38 @@ def test_documents_structure():
     for d in docs.values():
         assert d.startswith(r"\documentclass") and d.rstrip().endswith(r"\end{document}")
         assert d.count("{") == d.count("}")
-    assert "Réponse" not in docs["sujet"] and "Nom :" in docs["sujet"]
+    assert "Réponse" not in docs["sujet"] and "Nom :" in docs["sujet"] and "Numéro :" in docs["sujet"]
     assert "Minimum $-1$" in docs["corrige"]
     assert r"\begin{itemize}" in docs["solutions"]
+
+
+def test_class_sheet_layout():
+    """Student version and answer key follow the class template: 11 cm boxes,
+    two per row, four per page, labelled a, b, c..."""
+    qs = []
+    for i, name in enumerate(["domaine", "primitive", "aire", "cercle", "rotation"]):
+        q = dict(analyse_original(parse_template(MANUAL[name])).question)
+        q["number"] = str(i + 1)
+        qs.append(q)
+    docs = build_documents({"title": "Quiz 7 – Révisions", "instructions": "Justifier."}, qs)
+    sujet, corrige = docs["sujet"], docs["corrige"]
+    assert r"\underline{Quiz 7 : Révisions}" in sujet
+    assert all(f"]{{{c}}}{{" in sujet for c in "abcde")
+    assert sujet.count(r"\begin{tabular}{|c|c|}") == 2 and sujet.count(r"\newpage") == 1
+    assert r"\boiteVide" in sujet.split(r"\newpage")[1]           # 5th box alone on page 2
+    assert "Nom :" not in corrige and corrige.count(r"\textit{Réponse :}") == 5
+    # One exercise split into parts: one box per part, its intro above the boxes.
+    q = dict(analyse_original(parse_template(SAMPLES["trinome"])).question)
+    one = build_documents({"title": "Quiz 2 : Dérivation"}, [q])["sujet"]
+    assert "]{a}{Calculer" in one and "]{b}{En déduire" in one
+    assert one.index(r"\sbox{\consigne}") < one.index(r"\begin{tabular}")
+
+
+def test_sheet_title():
+    assert sheet_title("Quiz 4 – Dérivation") == "Quiz 4 : Dérivation"
+    assert sheet_title("Quiz 4: Dérivation") == "Quiz 4 : Dérivation"
+    assert sheet_title("Rattrapage 2 - Limites") == "Rattrapage 2 : Limites"
+    assert sheet_title("Évaluation") == "Évaluation"
 
 
 # --------------------------------------------------------------------------
@@ -422,7 +515,7 @@ def test_latex_compiles(tmp_path):
     question type (originals and variants), including a hostile text."""
     import subprocess
     questions = []
-    for raw in {**SAMPLES, **EXTRA}.values():
+    for raw in {**SAMPLES, **EXTRA, **MANUAL}.values():
         t = parse_template(raw)
         analysis = analyse_original(t)
         questions.append(analysis.question)
