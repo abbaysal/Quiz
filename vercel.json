@@ -1,0 +1,10 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "nextjs",
+  "functions": {
+    "api/index.py": {
+      "maxDuration": 60,
+      "excludeFiles": "{.env*,tests/**,.pytest_cache/**,*.tsbuildinfo,app/**,components/**,lib/**,types/**,*.ts,*.tsx,*.md,package.json,tsconfig.json,requirements-dev.txt}"
+    }
+  }
+}

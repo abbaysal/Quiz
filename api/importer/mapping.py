@@ -206,6 +206,23 @@ def find_date(text: str) -> str | None:
         return None
 
 
+DATE_IN_TITLE = re.compile(
+    r"\d{4}-\d{1,2}-\d{1,2}|\d{1,2}[/.]\d{1,2}[/.]\d{2,4}|\d{1,2}(?:er)?\s+(?:" + "|".join(MONTHS) + r")\s+\d{4}",
+    re.IGNORECASE)
+CLASS_IN_TITLE = re.compile(r"\(?\b(?:1[0-2]\s?[A-Z]\d?|T(?:le|erm(?:inale)?)\s?[A-Z0-9]{1,2})\b\)?")
+
+
+def clean_title(title: str) -> str:
+    """Remove the date and the class from a title line, because the SAME quiz
+    title must be used by every class ("Quiz 4 – Convexité – 12B – 09/10/2026"
+    -> "Quiz 4 – Convexité")."""
+    t = DATE_IN_TITLE.sub(" ", title)
+    t = CLASS_IN_TITLE.sub(" ", t)
+    t = re.sub(r"\s*[–—-]\s*(?:[–—-]\s*)*$", "", re.sub(r"(\s*[–—-]\s*){2,}", " – ", t).strip())
+    t = re.sub(r"\s{2,}", " ", t).strip(" –—-;,")
+    return t or title.strip()
+
+
 def infer_settings(tables: list[dict], filename: str) -> dict:
     """Quiz title, date and kind guessed from the file name and preamble lines."""
     text = " ".join([filename] + [t["sheet"] for t in tables] + [line for t in tables for line in t.get("preamble", [])])
@@ -213,7 +230,7 @@ def infer_settings(tables: list[dict], filename: str) -> dict:
     title = next((line for t in tables for line in t.get("preamble", [])
                   if re.search(r"quiz|interro|devoir|contr[ôo]le|test|rattrapage", line, re.IGNORECASE)), stem)
     return {
-        "quiz_title": title[:120],
+        "quiz_title": clean_title(title)[:120],
         "quiz_date": find_date(text),
         "quiz_kind": "rattrapage" if re.search(r"rattrapage|retake|\bratt\b", text, re.IGNORECASE) else "original",
         "original_title": None,
