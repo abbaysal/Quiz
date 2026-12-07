@@ -1,0 +1,63 @@
+/* The whole visual theme is defined once here (Tailwind CSS v4 @theme). */
+@import "tailwindcss";
+@import "@fontsource/ibm-plex-sans/400.css";
+@import "@fontsource/ibm-plex-sans/500.css";
+@import "@fontsource/ibm-plex-sans/600.css";
+
+@theme {
+  --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+
+  /* Surfaces and text */
+  --color-paper: #f8f8f6;     /* page background, off-white */
+  --color-surface: #ffffff;   /* cards, tables */
+  --color-ink: #24292f;       /* main text, dark gray */
+  --color-muted: #57606a;     /* secondary text */
+  --color-faint: #8c959f;     /* captions, disabled */
+  --color-line: #e2e2de;      /* thin dividers */
+
+  /* The single accent colour */
+  --color-accent: #1f4e79;
+  --color-accent-soft: #eaf0f6;
+
+  /* Status (always with a word, never colour alone) */
+  --color-warn: #7a5200;
+  --color-warn-soft: #fbf4e4;
+  --color-bad: #9a2f2f;
+  --color-bad-soft: #fbeeee;
+  --color-good: #2d6a3e;
+}
+
+html {
+  background: var(--color-paper);
+  color: var(--color-ink);
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+/* Numbers line up in columns */
+.num {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Printing / "Exporter en PDF": hide navigation and buttons, keep content. */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  .print-full {
+    margin: 0 !important;
+    padding: 0 !important;
+    max-width: none !important;
+  }
+  html,
+  body {
+    background: #fff;
+  }
+  section {
+    break-inside: avoid;
+  }
+}

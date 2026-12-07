@@ -1,0 +1,7 @@
+# Development and test tools (NOT deployed).
+-r requirements.txt
+pytest==9.1.1
+httpx2
+uvicorn==0.54.0
+reportlab==5.0.1
+pillow
