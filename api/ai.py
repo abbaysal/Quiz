@@ -28,6 +28,9 @@ CALLS_PER_HOUR = int(os.environ.get("AI_CALLS_PER_HOUR", "30"))
 MAX_TOKENS_TEXT = 4000
 MAX_TOKENS_MAPPING = 8000
 MAX_TOKENS_EXTRACTION = 16000
+MAX_TOKENS_QUIZ = 16000
+MAX_TOKENS_TEMPLATES = 24000
+TEMPLATE_TIMEOUT = 240.0  # seconds; vercel.json allows the function 300 s
 
 _client = None
 _memory_calls: deque = deque()  # fallback rate limit when no database is configured
@@ -71,7 +74,7 @@ def _check_rate_limit(endpoint: str) -> None:
 
 
 def _call(endpoint: str, system: str, content: list[dict], max_tokens: int,
-          schema: dict | None = None, effort: str = "low"):
+          schema: dict | None = None, effort: str = "low", timeout: float | None = None):
     """One request to Claude. Returns the text, or the parsed JSON if `schema` is given.
 
     * output_config.format with a JSON schema makes the answer strictly
@@ -93,6 +96,7 @@ def _call(endpoint: str, system: str, content: list[dict], max_tokens: int,
             output_config=output_config,
             betas=["server-side-fallback-2026-07-01"],
             fallbacks="default",
+            **({"timeout": timeout} if timeout else {}),
         )
     except anthropic.AuthenticationError:
         raise AIUnavailable("Clé API Anthropic invalide.")
@@ -300,3 +304,268 @@ def explain_test(result_json: dict) -> str:
         "says, and one limitation (sample size, assumptions). Do not use jargon without explaining it.")
     return _call("explain", system, [{"type": "text", "text": json.dumps(result_json, ensure_ascii=False)}],
                  MAX_TOKENS_TEXT)
+
+
+# --------------------------------------------------------------------------
+# Questions similaires: quiz extraction and parametric templates
+# --------------------------------------------------------------------------
+
+MARKUP_RULES = (
+    "Text markup (the same everywhere): mathematics between $...$ (inline) or $$...$$ (displayed), "
+    "written in LaTeX (\\frac, \\sqrt, \\mathbb{R}, \\int_a^b, \\lim, \\ln, \\left( \\right) ...); "
+    "paragraphs separated by a blank line; list items on lines starting with '- '. No other LaTeX "
+    "command outside $...$ (no \\begin, no \\textbf, no tables): describe tables and figures in words."
+)
+
+QUIZ_SCHEMA = {
+    "type": "object",
+    "properties": {
+        "title": {"type": "string"},
+        "subtitle": {"type": "string"},
+        "instructions": {"type": "string"},
+        "questions": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "properties": {
+                    "number": {"type": "string"},
+                    "title": {"type": "string"},
+                    "points": _nullable({"type": "number"}),
+                    "topic": _nullable({"type": "string"}),
+                    "intro": {"type": "string"},
+                    "parts": {
+                        "type": "array",
+                        "items": {
+                            "type": "object",
+                            "properties": {
+                                "label": {"type": "string"},
+                                "text": {"type": "string"},
+                                "points": _nullable({"type": "number"}),
+                            },
+                            "required": ["label", "text", "points"],
+                            "additionalProperties": False,
+                        },
+                    },
+                },
+                "required": ["number", "title", "points", "topic", "intro", "parts"],
+                "additionalProperties": False,
+            },
+        },
+        "notes": {"type": "string"},
+    },
+    "required": ["title", "subtitle", "instructions", "questions", "notes"],
+    "additionalProperties": False,
+}
+
+
+def extract_quiz(*, text: str | None = None, content: bytes | None = None, media_type: str | None = None,
+                 known_topics: list[str] | None = None) -> dict:
+    """Read a quiz statement (PDF or photo with vision, or LaTeX / plain text)
+    into a structure of questions. No student data is involved."""
+    system = (
+        "You transcribe a French high-school mathematics test (lycée) into a structure, for its teacher. "
+        "Copy the statement faithfully, in French, without solving anything and without adding or "
+        "removing questions. One entry per numbered exercise or question ('Exercice 2', 'Question 3', "
+        "'3.'); 'number' is its number as written ('1', '2', 'A'...), 'title' its heading as written "
+        "(e.g. 'Exercice 1') or an empty string. 'intro' is the common text before the sub-questions; "
+        "'parts' are its sub-questions in order, 'label' as written ('a', '1.', 'b)') without the "
+        "punctuation, or an empty string. A question without sub-questions has one part with an empty "
+        "label and its whole text, and an empty intro. 'points' from the barème if written, else null. "
+        "'topic' (lower case, French) chosen from the known topics when one fits, else a short usual "
+        "name ('dérivation', 'suites', 'probabilités'...), else null. 'title' of the quiz and 'subtitle' "
+        "(class, date, duration...) from the header; 'instructions' = general instructions (calculator "
+        "allowed...). " + MARKUP_RULES + " Write 'notes' in French: anything unreadable or uncertain, "
+        "and figures or tables that could not be transcribed."
+    )
+    content_blocks: list[dict] = []
+    if content is not None:
+        data = base64.standard_b64encode(content).decode("ascii")
+        block_type = "document" if media_type == "application/pdf" else "image"
+        content_blocks.append({"type": block_type, "source": {"type": "base64", "media_type": media_type,
+                                                               "data": data}})
+    if text:
+        content_blocks.append({"type": "text", "text": "Énoncé :\n" + text[:60000]})
+    content_blocks.append({"type": "text", "text": "Thèmes connus : " + json.dumps(known_topics or [],
+                                                                                  ensure_ascii=False)})
+    return _call("quiz_extract", system, content_blocks, MAX_TOKENS_QUIZ, schema=QUIZ_SCHEMA, effort="medium")
+
+
+TASK_FIELDS = ["expr", "lhs", "rhs", "var", "at", "to", "side", "lower", "upper", "op", "form", "kind",
+               "first", "first_index", "step", "index", "n", "p", "k", "event", "name"]
+
+# No nullable (anyOf) field here: structured outputs accept at most 16
+# union-typed parameters per request. Unused values are "" / [] / -1 and
+# api/generator/pipeline.py normalises them.
+TEMPLATE_SCHEMA = {
+    "type": "object",
+    "properties": {
+        "questions": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "properties": {
+                    "number": {"type": "string"},
+                    "templatable": {"type": "boolean"},
+                    "reason": {"type": "string"},
+                    "parameters": {
+                        "type": "array",
+                        "items": {
+                            "type": "object",
+                            "properties": {
+                                "name": {"type": "string"},
+                                "min": {"type": "string"},
+                                "max": {"type": "string"},
+                                "values": {"type": "array", "items": {"type": "string"}},
+                                "exclude": {"type": "array", "items": {"type": "string"}},
+                            },
+                            "required": ["name", "min", "max", "values", "exclude"],
+                            "additionalProperties": False,
+                        },
+                    },
+                    "definitions": {
+                        "type": "array",
+                        "items": {
+                            "type": "object",
+                            "properties": {"name": {"type": "string"}, "expr": {"type": "string"}},
+                            "required": ["name", "expr"],
+                            "additionalProperties": False,
+                        },
+                    },
+                    "variables": {"type": "array", "items": {"type": "string", "enum": ["x", "t", "n", "k", "y", "z"]}},
+                    "constraints": {"type": "array", "items": {"type": "string"}},
+                    "clean": {
+                        "type": "object",
+                        "properties": {
+                            "max_denominator": {"type": "integer"},
+                            "max_abs": {"type": "number"},
+                            "allow_symbolic": {"type": "boolean"},
+                            "rounding": {"type": "integer"},
+                        },
+                        "required": ["max_denominator", "max_abs", "allow_symbolic", "rounding"],
+                        "additionalProperties": False,
+                    },
+                    "original_values": {
+                        "type": "array",
+                        "items": {
+                            "type": "object",
+                            "properties": {"name": {"type": "string"}, "value": {"type": "string"}},
+                            "required": ["name", "value"],
+                            "additionalProperties": False,
+                        },
+                    },
+                    "intro": {"type": "string"},
+                    "parts": {
+                        "type": "array",
+                        "items": {
+                            "type": "object",
+                            "properties": {
+                                "label": {"type": "string"},
+                                "text": {"type": "string"},
+                                "task": {
+                                    "type": "object",
+                                    "properties": {
+                                        "type": {"type": "string", "enum": [
+                                            "evaluate", "transform", "derivative", "tangent", "extremum",
+                                            "solve_equation", "solve_inequality", "limit", "integral",
+                                            "sequence", "binomial", "system", "none"]},
+                                        **{f: {"type": "string"} for f in TASK_FIELDS},
+                                        "equations": {"type": "array", "items": {"type": "string"}},
+                                        "unknowns": {"type": "array", "items": {"type": "string"}},
+                                    },
+                                    "required": ["type", *TASK_FIELDS, "equations", "unknowns"],
+                                    "additionalProperties": False,
+                                },
+                            },
+                            "required": ["label", "text", "task"],
+                            "additionalProperties": False,
+                        },
+                    },
+                },
+                "required": ["number", "templatable", "reason", "parameters", "definitions", "variables",
+                             "constraints", "clean", "original_values", "intro", "parts"],
+                "additionalProperties": False,
+            },
+        },
+        "notes": {"type": "string"},
+    },
+    "required": ["questions", "notes"],
+    "additionalProperties": False,
+}
+
+TEMPLATE_GUIDE = r"""
+You turn each question of a French lycée mathematics test into a PARAMETRIC TEMPLATE, so that a
+program can generate new versions of the same exercise (for a "rattrapage"). The program (SymPy)
+draws the parameter values, computes every answer and worked solution itself and verifies them.
+You NEVER compute or write answers, solutions, or results: only the template.
+
+For each question:
+- templatable: false when the question cannot be varied with numbers (proof, open question,
+  graph or figure reading, geometry construction, vocabulary...). Then give a short French
+  'reason' and leave the other lists empty (copy intro and parts texts with task type "none").
+- parameters: the numbers that vary. Integer range: "min" and "max" as integer strings (at most
+  60 apart, e.g. "-9" and "9") with "values" empty. Or an explicit list "values" (strings: "3",
+  "-1/2", "0.25" — write decimals with a point when the original writes a decimal) with min and
+  max "". "exclude": values to skip (e.g. "0").
+  Names: letters (a, b, c, m, p, q, r, s, u, alpha, n0...). Not allowed as names: e, E, pi, I, S,
+  N, O, Q, oo, inf, function names, or a declared variable. n and k may be parameters (binomial
+  law, sequences) when they are not declared as variables.
+- variables: the free variables of the exercise (usually ["x"]; ["x","y"] for a 2x2 system).
+- definitions: named expressions in terms of parameters and variables, e.g.
+  {"name": "f", "expr": "a*x^2 + b*x + c"}. Usable in texts, tasks and later definitions.
+- Expression syntax (STRICT): numbers, + - * / ^ (or **), parentheses, parameter, variable and
+  definition names, functions sqrt exp ln log sin cos tan abs Mod gcd binomial factorial floor
+  ceiling, constants pi e oo. Multiplication must be written: 2*a*x, not 2ax; exp(x) for e^x.
+- constraints: what keeps every version of the SAME TYPE, SAME NUMBER OF STEPS and SAME
+  DIFFICULTY as the original. Each is "lhs OP rhs" with exactly one of == != < <= > >=, or
+  is_integer(expr), is_square(expr), is_positive(expr). Divisibility: "Mod(b, 2*a) == 0".
+  Think about: a != 0 for a degree-2 term; a positive or perfect-square discriminant
+  is_square(b^2 - 4*a*c) when the original has rational roots; distinct roots; integer extremum
+  (Mod(b, 2*a) == 0); avoid degenerate values (0, 1, -1) when they would remove a step or make
+  the question trivial; keep the same signs when the method depends on them. Prefer
+  parametrising by the result (roots r, s with k*(x - r)*(x - s); vertex alpha, beta) when that
+  guarantees clean answers.
+- clean: what a "clean" answer is for this question: max_denominator (1 = integers only,
+  e.g. 4 allows quarters), max_abs (largest absolute value allowed in answers), allow_symbolic
+  (true if answers like sqrt(2), ln(3), e^2 are normal for this question), rounding (number of
+  decimals asked for, e.g. 3 for "arrondir à 10^-3"; -1 when nothing is rounded).
+- original_values: the parameter values that reproduce the ORIGINAL question exactly (every
+  parameter). The program checks this: the template filled with these values must give back the
+  original text.
+- intro and parts[].text: the original text, in the same words, where every number or
+  expression that varies is replaced by a placeholder {{expression}} (an expression in the same
+  syntax, e.g. {{a}}, {{f}}, {{2*m}}). A placeholder inside $...$ is written in LaTeX by the
+  program: "$f(x) = {{f}}$", "$u_{{{n}}}$", "$\int_0^{{{m}}} f(x)\,dx$". Keep everything else
+  identical (wording, notation, the markup). Keep the same number of parts, in the same order,
+  with the same labels.
+- parts[].task: what the program must compute for this part. Use expressions in the template
+  syntax (names, not LaTeX). Fields not used are "" (lists: []). Types:
+  * evaluate: expr, var (if expr has one) and at → value of expr at var = at; name = function
+    name for display.
+  * transform: expr, form ("expand" | "factor" | "simplify"), var.
+  * derivative: expr, var, name (e.g. "f"); optional at (value of the derivative at a point).
+  * tangent: expr, var, at, name → equation of the tangent line at x = at.
+  * extremum: expr, var, name; optional lower/upper (interval, e.g. lower "0" for ]0;+oo[).
+  * solve_equation: lhs, rhs, var; optional lower/upper.
+  * solve_inequality: lhs, op ("<" "<=" ">" ">="), rhs, var; optional lower/upper.
+  * limit: expr, var, to ("oo", "-oo" or an expression), side ("+" or "-" for one-sided
+    limits at a point, else ""), name.
+  * integral: expr, var; lower and upper for a definite integral, "" for a primitive.
+  * sequence: kind ("arithmetic" | "geometric"), first (first term value), first_index
+    (index of the first term, usually "0"), step (common difference or ratio), index,
+    op ("term" = u_index | "sum" = sum from first_index to index).
+  * binomial: n, p, k, event ("eq" | "le" | "lt" | "ge" | "gt" | "mean" | "variance").
+  * system: equations (list of "lhs = rhs" strings), unknowns (list of variable names).
+  * none: anything else (explain, justify, conclude, read a graph): the program generates no
+    answer for this part and the teacher writes it. Use it when no type above computes exactly
+    what is asked; do not force a type.
+A part that reuses a result of a previous part (e.g. "en déduire") still gets its own task.
+Write 'notes' in French: anything the teacher should check.
+""" + MARKUP_RULES
+
+
+def make_templates(quiz: dict) -> dict:
+    """Ask Claude for one parametric template per question of the quiz (the
+    structure the teacher reviewed). Answers are computed later by SymPy."""
+    return _call("templates", TEMPLATE_GUIDE,
+                 [{"type": "text", "text": "Quiz (JSON) :\n" + json.dumps(quiz, ensure_ascii=False)[:60000]}],
+                 MAX_TOKENS_TEMPLATES, schema=TEMPLATE_SCHEMA, effort="medium", timeout=TEMPLATE_TIMEOUT)

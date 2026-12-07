@@ -346,6 +346,7 @@ def equivalence_check(fit: PCMFit, data: PCMData, items: pd.DataFrame,
                     * 20 / max_by_item[r["item_key"]].sum())
         out.append({
             "original_title": o_title, "rattrapage_title": r_title,
+            "items": item_pairs(o, r),
             "mean_b_original": clean_number(o["b"].mean()), "mean_b_rattrapage": clean_number(r["b"].mean()),
             "difference": clean_number(diff), "se": clean_number(se),
             "ci90": [clean_number(lo90), clean_number(hi90)], "ci95": [clean_number(lo95), clean_number(hi95)],
@@ -357,6 +358,40 @@ def equivalence_check(fit: PCMFit, data: PCMData, items: pd.DataFrame,
                          f"{fmt(e_o)} → {fmt(e_r)} /20)"),
             "tcc": {"theta": grid.tolist(), "original": [clean_number(v) for v in tcc_o],
                     "rattrapage": [clean_number(v) for v in tcc_r]},
+        })
+    return out
+
+
+ITEM_MARGIN = 0.5  # logits: a question-level difference worth flagging
+
+
+def item_pairs(o: pd.DataFrame, r: pd.DataFrame) -> list[dict]:
+    """Question-by-question comparison of a rattrapage with its original,
+    paired by position (question 1 with question 1...). This is how a
+    generated variant is checked against the question it comes from.
+
+    A pair is flagged when the difference is larger than ITEM_MARGIN logit
+    AND its 95% CI excludes 0 (each item is estimated with few students, so
+    a large difference alone is often noise)."""
+    out = []
+    by_pos = r.set_index("position")
+    for row in o.sort_values("position").itertuples():
+        if row.position not in by_pos.index:
+            continue
+        rr = by_pos.loc[row.position]
+        if isinstance(rr, pd.DataFrame):
+            rr = rr.iloc[0]
+        diff = float(rr["b"] - row.b)
+        se = float(np.sqrt(row.b_se ** 2 + rr["b_se"] ** 2))
+        significant = abs(diff) > 1.96 * se
+        flag = ""
+        if abs(diff) > ITEM_MARGIN and significant:
+            flag = "plus difficile" if diff > 0 else "plus facile"
+        out.append({
+            "position": int(row.position), "original_label": row.label, "rattrapage_label": str(rr["label"]),
+            "topic": row.topic, "b_original": clean_number(row.b), "b_rattrapage": clean_number(rr["b"]),
+            "difference": clean_number(diff), "se": clean_number(se),
+            "ci95": [clean_number(diff - 1.96 * se), clean_number(diff + 1.96 * se)], "flag": flag,
         })
     return out
 
@@ -384,6 +419,7 @@ def rasch_analysis(responses: pd.DataFrame) -> dict:
         "topic": [meta.loc[k, "topic"] for k in data.item_keys],
         "kind": [meta.loc[k, "quiz_kind"] for k in data.item_keys],
         "quiz_date": [meta.loc[k, "quiz_date"] for k in data.item_keys],
+        "position": [int(meta.loc[k, "position"]) for k in data.item_keys],
         "b": fit.b, "b_se": fit.b_se, "infit": fit.item_infit, "outfit": fit.item_outfit,
         "n": observed.sum(axis=0),
     })

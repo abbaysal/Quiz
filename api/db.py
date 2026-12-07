@@ -126,17 +126,23 @@ def load_meta(conn) -> dict:
         classes = cur.fetchall()
         cur.execute("""
             SELECT q.id, q.class_id, c.name AS class_name, q.title, q.quiz_date, q.kind,
-                   q.original_quiz_id, count(qu.id) AS n_questions,
-                   coalesce(sum(qu.max_points), 0)::float AS max_total
+                   q.original_quiz_id, q.generated_quiz_id, count(qu.id) AS n_questions,
+                   coalesce(sum(qu.max_points), 0)::float AS max_total,
+                   EXISTS (SELECT 1 FROM scores sc JOIN questions q2 ON q2.id = sc.question_id
+                           WHERE q2.quiz_id = q.id) AS has_scores
             FROM quizzes q JOIN classes c ON c.id = q.class_id
             LEFT JOIN questions qu ON qu.quiz_id = q.id
             GROUP BY q.id, c.name ORDER BY q.quiz_date, c.name""")
-        quizzes = cur.fetchall()
+        rows = cur.fetchall()
         cur.execute("SELECT DISTINCT topic FROM questions WHERE topic IS NOT NULL ORDER BY topic")
         topics = [r["topic"] for r in cur.fetchall()]
-    for q in quizzes:
+    for q in rows:
         q["quiz_date"] = q["quiz_date"].isoformat()
-    return {"classes": classes, "quizzes": quizzes, "topics": topics}
+    # Quizzes planned on the "Questions similaires" page have no scores yet:
+    # they are listed apart so that the statistics pages ignore them.
+    quizzes = [q for q in rows if q["has_scores"]]
+    planned = [q for q in rows if not q["has_scores"]]
+    return {"classes": classes, "quizzes": quizzes, "planned": planned, "topics": topics}
 
 
 def load_students(conn, class_id: int | None = None) -> list[dict]:
@@ -240,6 +246,33 @@ def _match_or_create_student(cur, class_id: int, class_name: str, code: str | No
     return new_id, True
 
 
+def _reuse_empty_quiz(cur, class_id: int, quiz: dict, original: int | None,
+                      questions: list[dict]) -> tuple[int | None, bool]:
+    """A quiz planned on the "Questions similaires" page (same class and title,
+    no scores yet) is filled instead of creating a duplicate. Its questions
+    are replaced by the imported ones, keeping the planned topics when the
+    import has none; its link to the original quiz is kept."""
+    cur.execute("""SELECT q.id, q.kind, q.original_quiz_id FROM quizzes q
+                   WHERE q.class_id = %s AND q.title = %s
+                     AND NOT EXISTS (SELECT 1 FROM scores sc JOIN questions qu ON qu.id = sc.question_id
+                                     WHERE qu.quiz_id = q.id)
+                   ORDER BY q.id LIMIT 1""", (class_id, quiz["title"]))
+    row = cur.fetchone()
+    if row is None:
+        return None, False
+    cur.execute("SELECT position, topic FROM questions WHERE quiz_id = %s", (row["id"],))
+    planned_topics = {r["position"]: r["topic"] for r in cur.fetchall()}
+    for pos, q in enumerate(questions, start=1):
+        if not q.get("topic") and planned_topics.get(pos):
+            q["topic"] = planned_topics[pos]
+    kind = quiz["kind"] if quiz["kind"] == "rattrapage" or row["kind"] == "original" else row["kind"]
+    link = (original or row["original_quiz_id"]) if kind == "rattrapage" else None
+    cur.execute("DELETE FROM questions WHERE quiz_id = %s", (row["id"],))
+    cur.execute("UPDATE quizzes SET quiz_date = %s, kind = %s, original_quiz_id = %s WHERE id = %s",
+                (quiz["date"], kind, link, row["id"]))
+    return row["id"], True
+
+
 def save_import(conn, blocks: list[dict]) -> dict:
     """Save validated import blocks (see api/importer/validate.py).
 
@@ -254,11 +287,15 @@ def save_import(conn, blocks: list[dict]) -> dict:
             existing = cur.fetchall()
             quiz = block["quiz"]
             original = quiz.get("original_quiz_id") if quiz["kind"] == "rattrapage" else None
-            cur.execute("INSERT INTO quizzes (class_id, title, quiz_date, kind, original_quiz_id) "
-                        "VALUES (%s, %s, %s, %s, %s) RETURNING id",
-                        (class_id, quiz["title"], quiz["date"], quiz["kind"], original))
-            quiz_id = cur.fetchone()["id"]
+            quiz_id, reused = _reuse_empty_quiz(cur, class_id, quiz, original, block["questions"])
+            if quiz_id is None:
+                cur.execute("INSERT INTO quizzes (class_id, title, quiz_date, kind, original_quiz_id) "
+                            "VALUES (%s, %s, %s, %s, %s) RETURNING id",
+                            (class_id, quiz["title"], quiz["date"], quiz["kind"], original))
+                quiz_id = cur.fetchone()["id"]
             summary["quizzes"] += 1
+            summary.setdefault("filled_planned", 0)
+            summary["filled_planned"] += int(reused)
             question_ids = []
             for pos, q in enumerate(block["questions"], start=1):
                 cur.execute("INSERT INTO questions (quiz_id, position, label, max_points, topic) "
@@ -281,6 +318,67 @@ def save_import(conn, blocks: list[dict]) -> dict:
 def delete_quiz(conn, quiz_id: int) -> None:
     with conn.cursor() as cur:
         cur.execute("DELETE FROM quizzes WHERE id = %s", (quiz_id,))
+
+
+# --------------------------------------------------------------------------
+# Generated quizzes ("Questions similaires")
+# --------------------------------------------------------------------------
+
+def save_generated(conn, title: str, original_title: str | None, document: dict,
+                   planned: list[dict]) -> dict:
+    """Store a generated quiz and create the planned rattrapage quizzes.
+
+    `planned` = [{class_name, title, date, original_quiz_id, questions:
+    [{label, max_points, topic}]}]: one empty quiz per class and version."""
+    with conn.cursor() as cur:
+        cur.execute("INSERT INTO generated_quizzes (title, original_title, document) "
+                    "VALUES (%s, %s, %s) RETURNING id", (title, original_title, Jsonb(document)))
+        gen_id = cur.fetchone()["id"]
+        created = []
+        for p in planned:
+            class_id = _get_or_create_class(cur, p["class_name"])
+            cur.execute("SELECT id FROM quizzes WHERE class_id = %s AND title = %s", (class_id, p["title"]))
+            if cur.fetchone():
+                raise ValueError(f"La classe {p['class_name']} a déjà un quiz intitulé « {p['title']} ».")
+            cur.execute("INSERT INTO quizzes (class_id, title, quiz_date, kind, original_quiz_id, generated_quiz_id) "
+                        "VALUES (%s, %s, %s, 'rattrapage', %s, %s) RETURNING id",
+                        (class_id, p["title"], p["date"], p.get("original_quiz_id"), gen_id))
+            quiz_id = cur.fetchone()["id"]
+            for pos, q in enumerate(p["questions"], start=1):
+                cur.execute("INSERT INTO questions (quiz_id, position, label, max_points, topic) "
+                            "VALUES (%s, %s, %s, %s, %s)",
+                            (quiz_id, pos, q["label"], q["max_points"], q.get("topic") or None))
+            created.append({"class_name": p["class_name"], "title": p["title"], "quiz_id": quiz_id})
+    return {"id": gen_id, "quizzes": created}
+
+
+def list_generated(conn) -> list[dict]:
+    with conn.cursor() as cur:
+        cur.execute("""
+            SELECT g.id, g.title, g.original_title, g.created_at, g.document,
+                   coalesce(json_agg(json_build_object(
+                       'quiz_id', q.id, 'title', q.title, 'class_name', c.name,
+                       'n_scores', (SELECT count(*) FROM scores sc JOIN questions qu ON qu.id = sc.question_id
+                                    WHERE qu.quiz_id = q.id)))
+                       FILTER (WHERE q.id IS NOT NULL), '[]') AS quizzes
+            FROM generated_quizzes g
+            LEFT JOIN quizzes q ON q.generated_quiz_id = g.id
+            LEFT JOIN classes c ON c.id = q.class_id
+            GROUP BY g.id ORDER BY g.created_at DESC""")
+        rows = cur.fetchall()
+    for r in rows:
+        r["created_at"] = r["created_at"].isoformat()
+    return rows
+
+
+def delete_generated(conn, gen_id: int) -> None:
+    """Delete a generated quiz and the planned quizzes that have no scores yet
+    (quizzes with imported results are kept)."""
+    with conn.cursor() as cur:
+        cur.execute("""DELETE FROM quizzes q WHERE q.generated_quiz_id = %s
+                       AND NOT EXISTS (SELECT 1 FROM scores sc JOIN questions qu ON qu.id = sc.question_id
+                                       WHERE qu.quiz_id = q.id)""", (gen_id,))
+        cur.execute("DELETE FROM generated_quizzes WHERE id = %s", (gen_id,))
 
 
 # --------------------------------------------------------------------------

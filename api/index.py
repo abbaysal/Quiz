@@ -165,7 +165,9 @@ class ImportState(BaseModel):
 
 def _known(conn) -> tuple[list[str], list[str], list[dict]]:
     m = db.load_meta(conn)
-    return [c["name"] for c in m["classes"]], m["topics"], m["quizzes"]
+    # Planned quizzes (has_scores false) are included so that validation can
+    # say that the import will fill them.
+    return [c["name"] for c in m["classes"]], m["topics"], m["quizzes"] + m["planned"]
 
 
 @app.post("/api/import/parse", dependencies=[Depends(require_auth)])
@@ -426,3 +428,217 @@ def ai_explain(req: ExplainRequest):
     if result.get("error") or result.get("empty"):
         raise HTTPException(400, result.get("error", "Aucune donnée."))
     return {"text": ai.explain_test(_slim_test(result)), "draft": True}
+
+
+# --------------------------------------------------------------------------
+# Questions similaires (generator)
+# --------------------------------------------------------------------------
+
+from api.generator import pipeline  # noqa: E402
+from api.generator.templates import TemplateError  # noqa: E402
+from api.importer.parse import DOCUMENT_TYPES  # noqa: E402
+
+TEXT_TYPES = {".tex", ".txt", ".md"}
+MAX_STATEMENT_BYTES = 4_000_000  # Vercel refuses request bodies above 4.5 MB
+
+
+@app.exception_handler(TemplateError)
+def _bad_template(_, exc):
+    return JSONResponse({"detail": str(exc)}, status_code=422)
+
+
+def _stored_questions(conn, quiz_title: str) -> list[dict]:
+    """Questions (label, points, topic) of a stored quiz, from its first class."""
+    with conn.cursor() as cur:
+        cur.execute("""SELECT qu.label, qu.max_points::float AS max_points, qu.topic
+                       FROM questions qu JOIN quizzes q ON q.id = qu.quiz_id
+                       WHERE q.id = (SELECT min(id) FROM quizzes WHERE title = %s)
+                       ORDER BY qu.position""", (quiz_title,))
+        return cur.fetchall()
+
+
+@app.post("/api/generator/extract", dependencies=[Depends(require_auth)])
+async def generator_extract(file: UploadFile | None = File(None), text: str = Form(""),
+                            stored_title: str = Form(""), documents_ok: bool = Form(False)):
+    """Read the quiz statement into questions (Claude; vision for PDF/photo).
+    Only the statement is sent: no student data."""
+    db.ensure_schema()
+    with db.connect() as conn:
+        topics = db.load_meta(conn)["topics"]
+        stored = _stored_questions(conn, stored_title) if stored_title else []
+    content, media_type = None, None
+    if file is not None and file.filename:
+        data = await file.read()
+        if len(data) > MAX_STATEMENT_BYTES:
+            raise HTTPException(413, "Fichier trop volumineux (4 Mo au plus).")
+        ext = Path(file.filename).suffix.lower()
+        if ext in TEXT_TYPES:
+            text = (text + "\n\n" if text else "") + data.decode("utf-8", errors="replace")
+        elif ext in DOCUMENT_TYPES:
+            if not documents_ok:
+                raise HTTPException(400, "Cochez la case confirmant que le document est un énoncé vierge "
+                                         "(sans nom ni copie d'élève) avant de l'envoyer à l'IA.")
+            content, media_type = data, DOCUMENT_TYPES[ext]
+        else:
+            raise HTTPException(400, "Format non pris en charge : PDF, image, .tex ou .txt.")
+    if not text.strip() and content is None:
+        raise HTTPException(400, "Collez l'énoncé ou choisissez un fichier.")
+    quiz = ai.extract_quiz(text=text or None, content=content, media_type=media_type, known_topics=topics)
+    notes = [quiz.get("notes") or ""]
+    if stored:
+        # Fill missing points and topics from the stored quiz, by position
+        # (only when the statement has one question per stored question).
+        if len(stored) == len(quiz["questions"]):
+            for q, s in zip(quiz["questions"], stored):
+                q["points"] = q.get("points") if q.get("points") is not None else s["max_points"]
+                q["topic"] = q.get("topic") or s["topic"]
+        else:
+            notes.append(f"Le quiz enregistré « {stored_title} » a {len(stored)} question(s) notée(s) et "
+                         f"l'énoncé en a {len(quiz['questions'])} : barème et thèmes non recopiés.")
+    quiz["notes"] = " ".join(n for n in notes if n).strip()
+    quiz["stored_title"] = stored_title or None
+    return quiz
+
+
+@app.get("/api/generator/sources", dependencies=[Depends(require_auth)])
+def generator_sources():
+    """Stored quizzes to start from, and the weakest topics (Phase 1)."""
+    responses, m = load()
+    originals = sorted({q["title"] for q in m["quizzes"] if q["kind"] == "original"})
+    weak = [] if responses.empty else [t["topic"] for t in
+                                       items.weakest_topics(responses[responses["quiz_kind"] == "original"])["topics"]]
+    return {"stored": originals, "weak_topics": weak, "ai_enabled": ai.ai_enabled(),
+            "classes": [c["name"] for c in m["classes"]]}
+
+
+class QuizBody(BaseModel):
+    quiz: dict
+
+
+@app.post("/api/generator/templates", dependencies=[Depends(require_auth)])
+def generator_templates(body: QuizBody):
+    quiz = body.quiz
+    if not quiz.get("questions"):
+        raise HTTPException(400, "Le quiz ne contient aucune question.")
+    slim = {"title": quiz.get("title"), "questions": [
+        {k: q.get(k) for k in ("number", "title", "points", "topic", "intro", "parts")}
+        for q in quiz["questions"]]}
+    return pipeline.prepare_templates(quiz, ai.make_templates(slim))
+
+
+class CheckBody(BaseModel):
+    quiz_question: dict
+    template: dict
+
+
+@app.post("/api/generator/check", dependencies=[Depends(require_auth)])
+def generator_check(body: CheckBody):
+    """Re-check one template after the teacher edited it (no AI)."""
+    return pipeline.check_template(body.template, body.quiz_question)
+
+
+class VariantsBody(BaseModel):
+    quiz: dict
+    templates: list[dict]
+    n_versions: int = Field(2, ge=1, le=6)
+    seed: int = 1
+    vary: list[str] | None = None
+    exclude: dict[str, list[dict]] | None = None
+
+
+@app.post("/api/generator/variants", dependencies=[Depends(require_auth)])
+def generator_variants(body: VariantsBody):
+    return pipeline.generate_versions(body.quiz, body.templates, body.n_versions, body.seed,
+                                      body.vary, body.exclude)
+
+
+class RegenerateBody(BaseModel):
+    quiz_question: dict
+    template_row: dict
+    seed: int = 1
+    exclude: list[dict] = []
+
+
+@app.post("/api/generator/regenerate", dependencies=[Depends(require_auth)])
+def generator_regenerate(body: RegenerateBody):
+    return pipeline.regenerate(body.quiz_question, body.template_row, body.seed, body.exclude)
+
+
+class LatexBody(BaseModel):
+    quiz: dict
+    questions: list[dict]
+
+
+@app.post("/api/generator/latex", dependencies=[Depends(require_auth)])
+def generator_latex(body: LatexBody):
+    return pipeline.documents(body.quiz, body.questions)
+
+
+class SaveBody(BaseModel):
+    title: str = Field(..., min_length=1, max_length=200)
+    quiz: dict
+    versions: list[dict]
+    version_titles: list[str]
+    stored_title: str | None = None
+    classes: list[str] = []
+    date: str
+
+
+@app.post("/api/generator/save", dependencies=[Depends(require_auth)])
+def generator_save(body: SaveBody):
+    """Store the generated quiz; plan one rattrapage quiz per version and
+    class, linked to the original quiz of that class."""
+    from api.importer.validate import parse_date
+    when = parse_date(body.date)
+    if not when:
+        raise HTTPException(400, "Date invalide (AAAA-MM-JJ).")
+    if len(body.version_titles) != len(body.versions) or len(set(body.version_titles)) != len(body.versions):
+        raise HTTPException(400, "Chaque version doit avoir un titre différent.")
+    db.ensure_schema()
+    with db.connect() as conn:
+        m = db.load_meta(conn)
+        stored = _stored_questions(conn, body.stored_title) if body.stored_title else []
+        if stored:
+            item_list = [{"label": s["label"], "max_points": s["max_points"], "topic": s["topic"]} for s in stored]
+        else:
+            item_list = pipeline.scored_items(body.quiz)
+        if body.classes and not item_list:
+            raise HTTPException(400, "Barème manquant : indiquez les points de chaque question pour créer les quiz.")
+        planned = []
+        for title in body.version_titles:
+            for class_name in body.classes:
+                original = next((q["id"] for q in m["quizzes"] if q["class_name"] == class_name
+                                 and q["title"] == body.stored_title and q["kind"] == "original"), None)
+                planned.append({"class_name": class_name, "title": title, "date": when,
+                                "original_quiz_id": original, "questions": item_list})
+        document = {"quiz": body.quiz, "versions": body.versions, "version_titles": body.version_titles,
+                    "items": item_list}
+        try:
+            return db.save_generated(conn, body.title, body.stored_title, document, planned)
+        except ValueError as exc:
+            raise HTTPException(409, str(exc))
+
+
+@app.get("/api/generator/saved", dependencies=[Depends(require_auth)])
+def generator_saved():
+    """Saved generated quizzes, with the Rasch comparison of each version with
+    the original once results have been imported."""
+    responses, _ = load()
+    with db.connect() as conn:
+        saved = db.list_generated(conn)
+    equivalence = []
+    if any(q["n_scores"] for g in saved for q in g["quizzes"]):
+        r = rasch.rasch_analysis(responses)
+        equivalence = r.get("equivalence", []) if not r.get("error") else []
+    for g in saved:
+        titles = set(g["document"].get("version_titles") or [])
+        g["rasch"] = [e for e in equivalence if e["rattrapage_title"] in titles]
+    return jsonable(saved)
+
+
+@app.delete("/api/generator/saved/{gen_id}", dependencies=[Depends(require_auth)])
+def generator_delete(gen_id: int):
+    db.ensure_schema()
+    with db.connect() as conn:
+        db.delete_generated(conn, gen_id)
+    return {"ok": True}

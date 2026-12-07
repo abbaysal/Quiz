@@ -222,7 +222,9 @@ def validate(tables: list[dict], mapping: dict, settings: dict,
     kind = settings.get("quiz_kind") if settings.get("quiz_kind") in ("original", "rattrapage") else "original"
     suggestion = suggest_original(settings, quizzes_meta) if kind == "rattrapage" else None
     original_title = settings.get("original_title") or None
-    if kind == "rattrapage" and not original_title:
+    planned_linked = any(q["title"] == title and q.get("has_scores") is False and q.get("original_quiz_id")
+                         for q in quizzes_meta)
+    if kind == "rattrapage" and not original_title and not planned_linked:
         _issue(issues, "warning", "Rattrapage non relié à un quiz original"
                + (f" (suggestion : « {suggestion} »)." if suggestion else "."))
 
@@ -273,8 +275,14 @@ def validate(tables: list[dict], mapping: dict, settings: dict,
                 original_id = match[0]["id"]
             else:
                 _issue(issues, "warning", f"Pas de quiz « {original_title} » en {class_name} : rattrapage non relié.")
-        if any(q["class_name"] == class_name and q["title"] == title and q["quiz_date"] == quiz_date
-               for q in quizzes_meta):
+        planned = [q for q in quizzes_meta if q["class_name"] == class_name and q["title"] == title
+                   and q.get("has_scores") is False]
+        if planned:
+            _issue(issues, "info", f"« {title} » était prévu en {class_name} (page Questions similaires) : "
+                   "les notes seront ajoutées à ce quiz"
+                   + (", déjà relié à son quiz original." if planned[0].get("original_quiz_id") else "."))
+        elif any(q["class_name"] == class_name and q["title"] == title and q["quiz_date"] == quiz_date
+                 for q in quizzes_meta):
             _issue(issues, "warning", f"Un quiz « {title} » du {quiz_date} existe déjà en {class_name} "
                    "(import en double ?).")
         blocks.append({
