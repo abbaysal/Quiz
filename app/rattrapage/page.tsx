@@ -19,7 +19,7 @@ export default function RattrapagePage() {
   const { data, error, loading } = useApi(() => getJSON<Data>("stats/rattrapage", { class_id: classId }), [classId]);
   if (error) return <ErrorBox message={error} />;
   if (loading && !data) return <Loading />;
-  if (!data || data.empty || !data.topics?.length) return (<><PageHeader title="Rattrapage" /><EmptyState /></>);
+  if (!data || data.empty || !data.topics?.length) return (<><PageHeader title="Thèmes à retravailler" /><EmptyState /></>);
 
   const weakSet = new Set(data.topics.map((t) => t.topic));
   // Lowest success at the top of the chart.
@@ -28,11 +28,11 @@ export default function RattrapagePage() {
   return (
     <>
       <PageHeader
-        title="Rattrapage"
+        title="Thèmes à retravailler"
         subtitle="Les 3 thèmes les moins réussis (quiz originaux), les questions à retravailler et les élèves concernés. La sélection est faite par calcul ; la rédaction est un brouillon à relire."
       />
 
-      <Section title="Réussite par thème" note="Part moyenne des points obtenus par élève, avec intervalle de confiance à 95 %. Les thèmes retenus sont en bleu foncé.">
+      <Section title="Réussite par thème" note="Part moyenne des points obtenus par élève, avec intervalle de confiance à 95 %. Les thèmes retenus sont en bleu.">
         <Plot
           height={Math.max(260, 70 + all.length * 34)}
           data={[{

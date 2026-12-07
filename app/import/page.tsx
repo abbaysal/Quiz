@@ -132,7 +132,7 @@ export default function ImportPage() {
 
   return (
     <>
-      <PageHeader title="Importer" subtitle="Un seul dépôt pour tous les fichiers : Excel ou CSV (toute disposition, plusieurs feuilles), PDF ou photo d'une feuille de notes." />
+      <PageHeader printable={false} title="Importer des notes" subtitle="Un seul dépôt pour tous les fichiers : Excel ou CSV (toute disposition, plusieurs feuilles), PDF ou photo d'une feuille de notes." />
       {saved && <Notice>{saved}</Notice>}
       {error && <ErrorBox message={error} />}
 

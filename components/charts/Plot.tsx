@@ -3,7 +3,9 @@
 // the client; react-plotly's factory lets us use the smaller "dist-min" build.
 import dynamic from "next/dynamic";
 import type { PlotParams } from "react-plotly.js";
-import { PLOT_CONFIG } from "./theme";
+import { useMemo } from "react";
+import { useTheme } from "@/lib/theme";
+import { PLOT_CONFIG, darken } from "./theme";
 
 const PlotlyComponent = dynamic(
   async () => {
@@ -15,10 +17,17 @@ const PlotlyComponent = dynamic(
 );
 
 export default function Plot({ height = 340, ...props }: Omit<PlotParams, "config"> & { height?: number }) {
+  const dark = useTheme() === "dark";
+  const data = useMemo(() => (dark ? darken(props.data) : props.data), [dark, props.data]);
+  const layout = useMemo(() => {
+    const l = { ...(props.layout as object), height };
+    return dark ? darken(l) : l;
+  }, [dark, props.layout, height]);
   return (
     <PlotlyComponent
       {...props}
-      layout={{ ...(props.layout as object), height }}
+      data={data}
+      layout={layout}
       config={PLOT_CONFIG}
       useResizeHandler
       style={{ width: "100%", height }}

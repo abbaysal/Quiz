@@ -83,3 +83,29 @@ export const PLOT_CONFIG: Partial<Config> = {
   modeBarButtonsToRemove: ["lasso2d", "select2d", "autoScale2d", "toggleSpikelines"],
   toImageButtonOptions: { format: "png", scale: 2 },
 };
+
+// Dark theme: the same charts with their light colours swapped one for one
+// (backgrounds, text, gridlines, the accent). Colour scales of heatmaps are
+// left as they are: their light-to-dark meaning must not change.
+const DARK_SWAP: Record<string, string> = {
+  "#ffffff": "#171a20",
+  [INK]: "#e6e8eb",
+  [MUTED]: "#a2abb6",
+  [GRID]: "#262b33",
+  [LINE]: "#3a414b",
+  "#8c959f": "#7d8692",
+  [ACCENT]: "#7cb0e6",
+  [GRAY]: "#7d8692",
+  [LIGHT_GRAY]: "#4a525d",
+  [CLASS_COLORS[0]]: "#5b9be0",
+};
+
+export function darken<T>(value: T, key = ""): T {
+  if (key === "colorscale") return value;
+  if (typeof value === "string") return (DARK_SWAP[value.toLowerCase()] ?? value) as T;
+  if (Array.isArray(value)) return value.map((v) => darken(v)) as T;
+  if (value && typeof value === "object") {
+    return Object.fromEntries(Object.entries(value).map(([k, v]) => [k, darken(v, k)])) as T;
+  }
+  return value;
+}

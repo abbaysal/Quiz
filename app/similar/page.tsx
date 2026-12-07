@@ -239,8 +239,8 @@ export default function SimilarPage() {
   return (
     <div>
       <PageHeader
-        title="Questions similaires"
-        subtitle="Créez de nouvelles versions d'un quiz (par exemple deux rattrapages) : mêmes types de questions, même nombre d'étapes, difficulté comparable. L'IA lit l'énoncé et propose des modèles ; chaque réponse et chaque solution détaillée est calculée et vérifiée par le programme (SymPy), jamais par l'IA."
+        printable={false} title="Créer un rattrapage"
+        subtitle="De nouvelles versions d'un quiz (questions similaires) : mêmes types de questions, même nombre d'étapes, difficulté comparable. L'IA lit l'énoncé et propose des modèles ; chaque réponse est calculée et vérifiée par le programme (SymPy), jamais par l'IA."
       >
         {(quiz || versions.length > 0) && (
           <Button variant="secondary" onClick={() => { setState(EMPTY); setTab(0); }}>Recommencer</Button>

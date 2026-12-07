@@ -3,8 +3,17 @@
 A web app (French interface) for a math teacher: import grade files in any
 layout, then look at descriptive statistics, question analysis, statistical
 tests, trends over the term, a Rasch model, and help preparing a
-*rattrapage* (retake). The **Questions similaires** page (phase 2) creates new
-versions of a quiz with the same kinds of questions and difficulty.
+*rattrapage* (retake). The **Créer un rattrapage** page (phase 2, "questions
+similaires") creates new versions of a quiz with the same kinds of questions
+and difficulty.
+
+The menu is grouped by task: *Données* (import), *Analyse* (overview,
+questions, comparisons, evolution, Rasch) and *Rattrapage* (themes to work on
+again, then new versions of a quiz). The class / quiz filters appear only on
+the pages they affect. A light / dark / automatic theme switch sits at the
+bottom of the menu; all colours are tokens in `app/globals.css`, charts swap
+their colours in `components/charts/theme.ts` (`darken`), and printing always
+uses the light theme.
 
 * **All statistics are computed in Python** (`api/stats/`). The AI (Claude)
   never computes anything. It only reads file layouts, transcribes PDFs and

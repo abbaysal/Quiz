@@ -48,7 +48,7 @@ function ClassSheet({ quiz, title, questions, kind }: { quiz: Quiz; title: strin
   const pages: Box[][] = [];
   for (let i = 0; i < boxes.length; i += 4) pages.push(boxes.slice(i, i + 4));
   return (
-    <article className="quiz-doc bg-white text-[14px] leading-snug">
+    <article className="quiz-doc bg-white text-black text-[14px] leading-snug">
       {kind === "sujet" && (
         <div className="flex justify-between mb-7">
           <span>Nom : <span className="inline-block w-[2.8cm] border-b border-black" /></span>
@@ -117,7 +117,7 @@ export default function QuizDocument({
   if (kind !== "solutions") return <ClassSheet quiz={quiz} title={title} questions={questions} kind={kind} />;
   const subtitle = "Solutions détaillées";
   return (
-    <article className="quiz-doc bg-white text-[15px] leading-relaxed">
+    <article className="quiz-doc bg-white text-black text-[15px] leading-relaxed">
       <header className="text-center mb-4">
         <h1 className="text-[20px] font-semibold">{title || quiz.title || "Évaluation"}</h1>
         {subtitle && <p className="text-[16px]">{subtitle}</p>}

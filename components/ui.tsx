@@ -25,18 +25,20 @@ export function useApi<T>(loader: () => Promise<T>, deps: unknown[]) {
   return { data, error, loading, reload };
 }
 
-export function PageHeader({ title, subtitle, children }: { title: string; subtitle?: string; children?: React.ReactNode }) {
+export function PageHeader({ title, subtitle, printable = true, children }: { title: string; subtitle?: string; printable?: boolean; children?: React.ReactNode }) {
   return (
-    <header className="flex items-start justify-between gap-6 mb-8">
+    <header className="flex flex-wrap items-start justify-between gap-x-6 gap-y-3 mb-7">
       <div>
-        <h1 className="text-[22px] font-semibold text-ink">{title}</h1>
+        <h1 className="text-[26px] font-semibold tracking-tight text-ink">{title}</h1>
         {subtitle && <p className="text-muted mt-1 max-w-3xl">{subtitle}</p>}
       </div>
       <div className="no-print flex gap-2 shrink-0">
         {children}
-        <Button variant="secondary" onClick={() => window.print()} title="Ouvre l'impression : choisir « Enregistrer au format PDF »">
-          Exporter en PDF
-        </Button>
+        {printable && (
+          <Button variant="secondary" onClick={() => window.print()} title="Ouvre l'impression : choisir « Enregistrer au format PDF »">
+            Exporter en PDF
+          </Button>
+        )}
       </div>
     </header>
   );
@@ -54,7 +56,7 @@ export function Section({
   children: React.ReactNode;
 }) {
   return (
-    <section className="bg-surface border border-line rounded mb-6">
+    <section className="bg-surface border border-line rounded-xl shadow-[var(--shadow-card)] mb-6 overflow-hidden">
       <div className="flex items-start justify-between gap-4 px-5 pt-4 pb-3 border-b border-line">
         <div>
           <h2 className="text-[15px] font-semibold">{title}</h2>
@@ -73,18 +75,23 @@ export function Button({
   ...props
 }: React.ButtonHTMLAttributes<HTMLButtonElement> & { variant?: "primary" | "secondary" | "quiet" }) {
   const styles = {
-    primary: "bg-accent text-white hover:opacity-90 disabled:opacity-40",
-    secondary: "border border-line bg-surface text-ink hover:bg-paper disabled:text-faint",
+    primary: "bg-accent text-on-accent font-medium shadow-sm hover:brightness-110 disabled:opacity-40 disabled:shadow-none",
+    secondary: "border border-line bg-surface text-ink hover:bg-raised hover:border-faint/60 disabled:text-faint",
     quiet: "text-accent hover:underline disabled:text-faint",
   }[variant];
-  return <button className={`text-[13px] px-3 py-1.5 rounded ${styles} ${className}`} {...props} />;
+  return (
+    <button
+      className={`text-[13px] px-3 py-1.5 rounded-lg transition-[background-color,border-color,filter] disabled:cursor-not-allowed ${styles} ${className}`}
+      {...props}
+    />
+  );
 }
 
 export function Kpi({ label, value, hint }: { label: string; value: string; hint?: string }) {
   return (
-    <div className="bg-surface border border-line rounded px-4 py-3">
-      <div className="text-[12px] text-muted">{label}</div>
-      <div className="num text-[26px] font-semibold leading-tight mt-1">{value}</div>
+    <div className="bg-surface border border-line rounded-xl shadow-[var(--shadow-card)] px-4 py-3.5">
+      <div className="text-[12px] font-medium text-muted">{label}</div>
+      <div className="num text-[28px] font-semibold tracking-tight leading-tight mt-1">{value}</div>
       {hint && <div className="text-[12px] text-faint mt-0.5">{hint}</div>}
     </div>
   );
@@ -96,7 +103,7 @@ export function Notice({ tone = "info", children }: { tone?: "info" | "warn" | "
     warn: "bg-warn-soft border-warn/30 text-warn",
     bad: "bg-bad-soft border-bad/30 text-bad",
   }[tone];
-  return <div className={`border rounded px-4 py-3 text-[14px] mb-4 ${styles}`}>{children}</div>;
+  return <div className={`border rounded-lg px-4 py-3 text-[14px] mb-4 ${styles}`}>{children}</div>;
 }
 
 export function Loading() {
@@ -122,7 +129,7 @@ export function EmptyState() {
 /** A text written by the AI: always shown as a draft to review. */
 export function Draft({ text, onClose }: { text: string; onClose?: () => void }) {
   return (
-    <div className="border border-dashed border-line rounded bg-paper px-5 py-4 mt-4">
+    <div className="border border-dashed border-line rounded-lg bg-paper px-5 py-4 mt-4">
       <div className="flex justify-between items-center mb-2">
         <span className="text-[12px] uppercase tracking-wide text-warn font-medium">Brouillon à relire</span>
         <div className="no-print flex gap-3">
@@ -180,7 +187,7 @@ export function DataTable<T>({
       )}
       <div className="overflow-auto" style={maxHeight ? { maxHeight } : undefined}>
         <table className="w-full text-[13.5px] border-collapse">
-          <thead className="sticky top-0 bg-surface">
+          <thead className="sticky top-0 bg-surface z-[1]">
             <tr className="border-b border-line">
               {columns.map((c) => (
                 <th
@@ -195,7 +202,7 @@ export function DataTable<T>({
           </thead>
           <tbody>
             {rows.map((row, i) => (
-              <tr key={i} className={`border-b border-line/70 ${rowClass ? rowClass(row) : ""}`}>
+              <tr key={i} className={`border-b border-line/70 hover:bg-raised ${rowClass ? rowClass(row) : ""}`}>
                 {columns.map((c) => (
                   <td key={c.header} className={`py-1.5 px-2 ${c.align === "right" ? "text-right num whitespace-nowrap" : ""}`}>
                     {c.cell(row)}
@@ -218,5 +225,5 @@ export function Tag({ tone = "neutral", children }: { tone?: "neutral" | "warn" 
     bad: "bg-bad-soft text-bad border-bad/30",
     good: "bg-surface text-good border-good/30",
   }[tone];
-  return <span className={`inline-block text-[12px] px-1.5 py-0.5 rounded border mr-1 ${styles}`}>{children}</span>;
+  return <span className={`inline-block text-[12px] px-2 py-0.5 rounded-full border mr-1 ${styles}`}>{children}</span>;
 }

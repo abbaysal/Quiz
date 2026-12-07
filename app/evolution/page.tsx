@@ -91,7 +91,7 @@ export default function EvolutionPage() {
 
       <Section
         title="Trajectoires individuelles"
-        note={`En bleu foncé : élèves à risque (sous ${num(data.threshold, 0)}/20 aux deux derniers quiz). Survolez une ligne pour voir l'élève.`}
+        note={`En bleu : élèves à risque (sous ${num(data.threshold, 0)}/20 aux deux derniers quiz). Survolez une ligne pour voir l'élève.`}
       >
         <Plot
           height={400}
