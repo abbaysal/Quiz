@@ -53,6 +53,7 @@ def split_lettered_items(quiz: dict) -> dict:
     for i, p in enumerate(parts):
         number = (p.get("label") or "").strip(" .)") or letters[i % 26]
         new_questions.append({"number": number, "title": "", "points": p.get("points"), "topic": q.get("topic"),
+                              "subtopic": q.get("subtopic"),
                               "intro": "", "parts": [{"label": "", "text": p.get("text") or "", "points": p.get("points")}]})
     instructions = " ".join(t for t in ((quiz.get("instructions") or "").strip(), (q.get("intro") or "").strip()) if t)
     return {**quiz, "instructions": instructions, "questions": new_questions}

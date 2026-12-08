@@ -6,6 +6,7 @@ export type QuizQuestion = {
   title: string;
   points: number | null;
   topic: string | null;
+  subtopic?: string | null; // sub-topic of the class manual ("1.4.2"), read by the AI with the statement
   intro: string;
   parts: QuizPart[];
 };
@@ -17,6 +18,8 @@ export type Quiz = {
   notes?: string;
   stored_title?: string | null;
   manual_chapters?: number[]; // chapters of the class manual used as the source; [0] = none, absent = from the topics
+  manual_sections?: string[]; // sub-topics chosen by the teacher ("1.4", "1.4.2"): their exercises are the source
+  manual_exercises?: string[]; // exercises chosen one by one ("1-12")
 };
 
 export type RenderedPart = {
@@ -56,7 +59,11 @@ export type TemplateRow = {
   size?: number;
 };
 
-export type ManualChapter = { number: number; title: string; topic: string; sections: string[]; available: boolean };
+export type ManualHeading = { id: string; title: string; n: number };
+export type ManualChapter = {
+  number: number; title: string; topic: string; available: boolean;
+  sections: (ManualHeading & { subsections: ManualHeading[] })[];
+};
 export type Sources = { stored: string[]; weak_topics: string[]; ai_enabled: boolean; classes: string[]; manual: ManualChapter[] };
 
 export type ItemPair = {

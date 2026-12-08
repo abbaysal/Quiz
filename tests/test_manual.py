@@ -113,3 +113,84 @@ def test_extracted_quiz_is_normalised(monkeypatch):
                            "questions": [{"title": "", "intro": r"Soit \(f\)", "parts": [{"text": r"\emph{Calculer} \(f'\)"}]}]})
     assert quiz["title"] == "Quiz 2" and quiz["instructions"] == "Justifier"
     assert quiz["questions"][0]["intro"] == "Soit $f$" and quiz["questions"][0]["parts"][0]["text"] == "Calculer $f'$"
+
+
+# --------------------------------------------------------------------------
+# The manual split into sub-topics and exercises (scripts/index_manual.py)
+# --------------------------------------------------------------------------
+
+def test_manual_is_split_into_subtopics_and_exercises():
+    idx = manual.index()
+    assert [c["number"] for c in idx["chapters"]] == list(range(1, 9))
+    ids = [e["id"] for e in idx["exercises"]]
+    assert len(ids) == len(set(ids)) > 300
+    for c in idx["chapters"]:
+        nums = [e["number"] for e in idx["exercises"] if e["chapter"] == c["number"]]
+        assert sorted(nums) == list(range(1, len(nums) + 1)), c["number"]  # numbering runs on, none lost
+    for e in idx["exercises"]:
+        assert manual.image_file(e["image"]) is not None, e["id"]
+        assert e["section"] and e["section"].split(".")[0] == str(e["chapter"])
+        assert e["subsection"] is None or e["subsection"].startswith(e["section"] + ".")
+    total = sum(f.stat().st_size for f in (manual.MANUAL_DIR / "ex").glob("*.png"))
+    assert total < 6_000_000
+    assert manual.heading("1.4.2")["title"] == "Équations avec logarithmes"
+    assert [e["number"] for e in manual.exercises_of("1.4.2")] == [12, 13]
+    assert "Simplifier" in manual.exercise("1-1")["text"]
+    assert "1.4.2 Équations avec logarithmes" in manual.subtopic_choices()
+
+
+def test_image_paths_are_checked():
+    assert manual.image_file("ex/1-1.png") is not None
+    assert manual.image_file("intro/1.4.png") is not None
+    for bad in ("../index.json", "ex/../../manual.py", "ex/1-1.pdf", "chapitre-1.pdf", "ex/9-999.png", ""):
+        assert manual.image_file(bad) is None
+
+
+def test_source_by_subtopic_exercise_and_chapter():
+    q = {"questions": [{"topic": "exponentielles et logarithmes", "subtopic": "1.4.2"}]}
+    src = manual.resolve_source(q)
+    assert [e["id"] for e in src["exercises"]] == ["1-12", "1-13"] and src["chapters"] == []
+    src = manual.resolve_source({**q, "manual_exercises": ["2-3", "nope"]})
+    assert [e["id"] for e in src["exercises"]] == ["2-3"]
+    src = manual.resolve_source({**q, "manual_sections": ["3.8"]})  # 62 exercises: spread, capped
+    assert len(src["exercises"]) == manual.MAX_EXERCISES and src["truncated"] == 62 - manual.MAX_EXERCISES
+    assert src["exercises"][0]["id"] == "3-37"
+    # A sub-topic outside the chosen chapter falls back to the chapter itself.
+    src = manual.resolve_source({**q, "manual_chapters": [5]})
+    assert src["exercises"] == [] and [c.number for c in src["chapters"]] == [5]
+    assert manual.resolve_source({**q, "manual_chapters": [0]}) == {"exercises": [], "sections": [], "chapters": [], "truncated": 0}
+    assert [c.number for c in manual.resolve_source({"questions": [{"topic": "limites"}]})["chapters"]] == [2]
+
+
+def test_exercise_blocks_are_captioned_images(monkeypatch):
+    from api import ai
+    blocks = manual.exercise_blocks(manual.exercises_of("1.4"))
+    images = [b for b in blocks if b["type"] == "image"]
+    assert len(images) == 5 + 1  # 5 exercises and the theorem of 1.4
+    assert all(b["source"]["media_type"] == "image/png" for b in images)
+    assert blocks[0]["text"].endswith("rappel du cours")
+    assert any("exercice 12" in b.get("text", "") and "1.4.2" in b.get("text", "") for b in blocks)
+    sent = {}
+    monkeypatch.setattr(ai, "_call", lambda endpoint, system, content, *a, **k: sent.update(system=system) or {"questions": [], "notes": ""})
+    ai.make_templates(LIMITS, blocks, by_exercise=True)
+    assert "exercises of the class manual" in sent["system"]
+
+
+def test_manual_routes(monkeypatch):
+    from fastapi.testclient import TestClient
+    from api.index import app
+    monkeypatch.delenv("APP_PASSWORD", raising=False)
+    monkeypatch.delenv("VERCEL", raising=False)
+    c = TestClient(app)
+    r = c.get("/api/manual")
+    assert r.status_code == 200 and len(r.json()["exercises"]) > 300
+    r = c.get("/api/manual/image/ex/1-1.png")
+    assert r.status_code == 200 and r.content[:4] == b"\x89PNG"
+    assert c.get("/api/manual/image/ex/..%2Findex.json").status_code == 404
+    assert c.get("/api/manual/image/chapitre-1.pdf/x").status_code == 404
+
+
+def test_lettered_items_keep_the_subtopic():
+    quiz = json.loads(json.dumps(LIMITS))
+    quiz["questions"][0]["subtopic"] = "2.1.2"
+    assert {q["subtopic"] for q in split_lettered_items(quiz)["questions"]} == {"2.1.2"}

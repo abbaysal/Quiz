@@ -2,7 +2,7 @@
 // Step 2: the teacher checks and corrects the statement read by the AI.
 import { Button } from "@/components/ui";
 import Markup from "./Markup";
-import type { Quiz, QuizQuestion } from "./types";
+import type { ManualChapter, Quiz, QuizQuestion } from "./types";
 
 const input = "border border-line rounded px-2 py-1 bg-surface text-[14px]";
 const area = "w-full border border-line rounded px-2 py-1 text-[13px] font-mono bg-surface";
@@ -19,7 +19,7 @@ const LETTERS = "abcdefghijklmnopqrstuvwxyz";
 function split(quiz: Quiz, i: number): Quiz {
   const q = quiz.questions[i];
   const items: QuizQuestion[] = q.parts.map((p, j) => ({
-    number: p.label.replace(/[.)\s]/g, "") || LETTERS[j % 26], title: "", points: p.points, topic: q.topic,
+    number: p.label.replace(/[.)\s]/g, "") || LETTERS[j % 26], title: "", points: p.points, topic: q.topic, subtopic: q.subtopic,
     intro: "", parts: [{ label: "", text: p.text, points: p.points }],
   }));
   const intro = q.intro.trim();
@@ -27,7 +27,7 @@ function split(quiz: Quiz, i: number): Quiz {
   return { ...quiz, instructions, questions: [...quiz.questions.slice(0, i), ...items, ...quiz.questions.slice(i + 1)] };
 }
 
-export default function QuizEditor({ quiz, onChange, topics = [] }: { quiz: Quiz; onChange: (q: Quiz) => void; topics?: string[] }) {
+export default function QuizEditor({ quiz, onChange, topics = [], manual = [] }: { quiz: Quiz; onChange: (q: Quiz) => void; topics?: string[]; manual?: ManualChapter[] }) {
   const setQ = (i: number, q: QuizQuestion) => onChange({ ...quiz, questions: quiz.questions.map((x, k) => (k === i ? q : x)) });
   return (
     <div className="space-y-4">
@@ -61,6 +61,21 @@ export default function QuizEditor({ quiz, onChange, topics = [] }: { quiz: Quiz
               Thème
               <input className={`${input} w-52`} list="quiz-topics" value={q.topic ?? ""} onChange={(e) => setQ(i, { ...q, topic: e.target.value || null })} />
             </label>
+            {manual.length > 0 && (
+              <label className="text-[13px] text-muted flex items-center gap-1" title="Le sous-thème du manuel que la question travaille : ses exercices servent de modèle pour les nouvelles versions.">
+                Sous-thème
+                <select className={`${input} w-60`} value={q.subtopic ?? ""} onChange={(e) => setQ(i, { ...q, subtopic: e.target.value || null })}>
+                  <option value="">—</option>
+                  {manual.map((c) => (
+                    <optgroup key={c.number} label={`${c.number}. ${c.title}`}>
+                      {c.sections.flatMap((s) => [s, ...s.subsections]).map((h) => (
+                        <option key={h.id} value={h.id}>{h.id.split(".").length > 2 ? "\u00a0\u00a0" : ""}{h.id} {h.title}</option>
+                      ))}
+                    </optgroup>
+                  ))}
+                </select>
+              </label>
+            )}
             {q.parts.length > 1 && (
               <Button variant="secondary" className="ml-auto" title="Chaque sous-question devient une question (cases a, b, c, d de la feuille de quiz) ; le texte commun passe dans les consignes."
                 onClick={() => onChange(split(quiz, i))}>

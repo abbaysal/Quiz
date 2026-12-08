@@ -358,6 +358,7 @@ QUIZ_SCHEMA = {
                     "title": {"type": "string"},
                     "points": _nullable({"type": "number"}),
                     "topic": _nullable({"type": "string"}),
+                    "subtopic": _nullable({"type": "string"}),
                     "intro": {"type": "string"},
                     "parts": {
                         "type": "array",
@@ -373,7 +374,7 @@ QUIZ_SCHEMA = {
                         },
                     },
                 },
-                "required": ["number", "title", "points", "topic", "intro", "parts"],
+                "required": ["number", "title", "points", "topic", "subtopic", "intro", "parts"],
                 "additionalProperties": False,
             },
         },
@@ -385,7 +386,7 @@ QUIZ_SCHEMA = {
 
 
 def extract_quiz(*, text: str | None = None, content: bytes | None = None, media_type: str | None = None,
-                 known_topics: list[str] | None = None) -> dict:
+                 known_topics: list[str] | None = None, subtopics: list[str] | None = None) -> dict:
     """Read a quiz statement (PDF or photo with vision, or LaTeX / plain text)
     into a structure of questions. No student data is involved."""
     system = (
@@ -402,7 +403,10 @@ def extract_quiz(*, text: str | None = None, content: bytes | None = None, media
         "punctuation, or an empty string. A question without sub-questions has one part with an empty "
         "label and its whole text, and an empty intro. 'points' from the barème if written, else null. "
         "'topic' (lower case, French) chosen from the known topics when one fits, else a short usual "
-        "name ('dérivation', 'suites', 'probabilités'...), else null. 'title' of the quiz and 'subtitle' "
+        "name ('dérivation', 'suites', 'probabilités'...), else null. 'subtopic' = the number ('1.4.2') "
+        "of the sub-topic of the class manual that the question practises, chosen from the given list "
+        "(the most precise one that fits: a sub-section rather than its section; never a 'Pour "
+        "s'entraîner' or 'Vers l'université' heading), else null. 'title' of the quiz and 'subtitle' "
         "(class, date, duration...) from the header; 'instructions' = general instructions (calculator "
         "allowed...). " + MARKUP_RULES + " Write 'notes' in French: anything unreadable or uncertain, "
         "and figures or tables that could not be transcribed."
@@ -417,6 +421,8 @@ def extract_quiz(*, text: str | None = None, content: bytes | None = None, media
         content_blocks.append({"type": "text", "text": "Énoncé :\n" + text[:60000]})
     content_blocks.append({"type": "text", "text": "Thèmes connus : " + json.dumps(known_topics or [],
                                                                                   ensure_ascii=False)})
+    if subtopics:
+        content_blocks.append({"type": "text", "text": "Sous-thèmes du manuel :\n" + "\n".join(subtopics)})
     return _call("quiz_extract", system, content_blocks, MAX_TOKENS_QUIZ, schema=QUIZ_SCHEMA, effort="medium")
 
 
@@ -645,12 +651,23 @@ that vary.
 """
 
 
-def make_templates(quiz: dict, manual_blocks: list[dict] | None = None) -> dict:
+MANUAL_EXERCISES_GUIDE = """
+The attached images are exercises of the class manual, from the sub-topics this quiz practises
+(each after a caption naming its chapter, sub-topic and number; a "rappel du cours" image is the
+theorem or method of that sub-topic). Use them as the source: the new versions must look like the
+exercises of the quiz AND of these manual exercises (same notation, same wording style, same kinds
+of functions and numbers). When you choose the parameter ranges and constraints, keep the values of
+the kind these exercises use. Never copy a manual exercise in place of a quiz question: each template
+stays the quiz question with numbers that vary.
+"""
+
+
+def make_templates(quiz: dict, manual_blocks: list[dict] | None = None, by_exercise: bool = False) -> dict:
     """Ask Claude for one parametric template per question of the quiz (the
     structure the teacher reviewed), with the manual's chapter pages as the
     source. Answers are computed later by SymPy."""
     blocks = list(manual_blocks or [])
-    system = TEMPLATE_GUIDE + (MANUAL_GUIDE if blocks else "")
+    system = TEMPLATE_GUIDE + ((MANUAL_EXERCISES_GUIDE if by_exercise else MANUAL_GUIDE) if blocks else "")
     return _call("templates", system,
                  blocks + [{"type": "text", "text": "Quiz (JSON) :\n" + json.dumps(quiz, ensure_ascii=False)[:60000]}],
                  MAX_TOKENS_TEMPLATES, schema=TEMPLATE_SCHEMA, effort="medium", timeout=TEMPLATE_TIMEOUT)

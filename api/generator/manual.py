@@ -2,7 +2,9 @@
 source for rattrapage questions.
 
 The manual is stored split by chapter (api/generator/manual/chapitre-N.pdf,
-made from the full PDF with scripts/split_manual.py). Each chapter has a
+made from the full PDF with scripts/split_manual.py), and split again into
+sub-topics and exercises (index.json and one image per exercise, made with
+scripts/index_manual.py). Each chapter has a
 topic name: the teacher marks each quiz with one of them ("Quiz et thèmes"
 page), and the questions similar to a quiz are written with the pages of
 its chapter in front of Claude (same notation, same kinds of exercises).
@@ -11,8 +13,11 @@ its chapter in front of Claude (same notation, same kinds of exercises).
 from __future__ import annotations
 
 import base64
+import json
+import re
 import unicodedata
 from dataclasses import dataclass
+from functools import cache
 from pathlib import Path
 
 MANUAL_DIR = Path(__file__).parent / "manual"
@@ -114,6 +119,138 @@ def chapter_blocks(chapters: list[Chapter]) -> list[dict]:
 
 
 def catalogue() -> list[dict]:
-    """The chapter list for the interface."""
-    return [{"number": c.number, "title": c.title, "topic": c.topic, "sections": list(c.sections),
-             "available": c.path.exists()} for c in CHAPTERS]
+    """The chapter list for the interface, with the sub-topics of each chapter."""
+    idx = index()
+    by_chapter = {c["number"]: c for c in idx["chapters"]}
+    out = []
+    for c in CHAPTERS:
+        sections = []
+        for s in by_chapter.get(c.number, {}).get("sections", []):
+            sections.append({"id": s["id"], "title": s["title"], "n": len(exercises_of(s["id"])),
+                             "subsections": [{"id": x["id"], "title": x["title"], "n": len(exercises_of(x["id"]))}
+                                             for x in s["subsections"]]})
+        out.append({"number": c.number, "title": c.title, "topic": c.topic, "sections": sections,
+                    "available": c.path.exists()})
+    return out
+
+
+# --------------------------------------------------------------------------
+# Sub-topics and exercises (index.json, images ex/<chapter>-<number>.png)
+# --------------------------------------------------------------------------
+
+MAX_EXERCISES = 16          # images joined to one request (cost and size)
+IMAGE_PATH = re.compile(r"^(ex/\d+-\d+|intro/\d+(\.\d+){1,2})\.png$")
+
+
+@cache
+def index() -> dict:
+    path = MANUAL_DIR / "index.json"
+    if not path.exists():
+        return {"chapters": [], "exercises": []}
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def exercise(ex_id: str) -> dict | None:
+    return next((e for e in index()["exercises"] if e["id"] == ex_id), None)
+
+
+def heading(section_id: str) -> dict | None:
+    """A section ("1.4") or a sub-section ("1.4.2") of the index."""
+    for c in index()["chapters"]:
+        for s in c["sections"]:
+            if s["id"] == section_id:
+                return s
+            for x in s["subsections"]:
+                if x["id"] == section_id:
+                    return x
+    return None
+
+
+def exercises_of(section_id: str) -> list[dict]:
+    """The exercises under a section or a sub-section, in order."""
+    return [e for e in index()["exercises"] if section_id in (e["section"], e["subsection"])]
+
+
+def subtopic_choices() -> list[str]:
+    """'1.4.2 Équations avec logarithmes' lines, for the AI reading a quiz."""
+    out = []
+    for c in index()["chapters"]:
+        for s in c["sections"]:
+            out.append(f"{s['id']} {s['title']}")
+            out.extend(f"{x['id']} {x['title']}" for x in s["subsections"])
+    return out
+
+
+def image_file(path: str) -> Path | None:
+    """The file of an exercise or intro image, or None for any other path."""
+    if not IMAGE_PATH.match(path or ""):
+        return None
+    f = MANUAL_DIR / path
+    return f if f.is_file() else None
+
+
+def resolve_source(quiz: dict) -> dict:
+    """What the AI reads from the manual for a quiz, in this order:
+    exercises chosen by the teacher; sub-topics chosen by the teacher;
+    sub-topics of the questions; else whole chapters (chosen, or from the
+    topics). quiz["manual_chapters"] == [0] means: no manual.
+
+    Returns {"exercises": [...], "sections": [ids], "chapters": [Chapter], "truncated": n}."""
+    out = {"exercises": [], "sections": [], "chapters": [], "truncated": 0}
+    chosen = quiz.get("manual_chapters")
+    if chosen == [0]:
+        return out
+    ex_ids = [i for i in quiz.get("manual_exercises") or [] if exercise(i)]
+    sections = [s for s in quiz.get("manual_sections") or [] if heading(s)]
+    if not ex_ids and not sections:
+        sections = list(dict.fromkeys(q.get("subtopic") for q in quiz.get("questions") or []
+                                      if q.get("subtopic") and heading(q["subtopic"])))
+        # Sub-topics of the questions only when they belong to the chosen chapter (if any).
+        if isinstance(chosen, list) and chosen:
+            sections = [s for s in sections if int(s.split(".")[0]) in chosen]
+    if ex_ids or sections:
+        picked = [exercise(i) for i in ex_ids]
+        for s in sections:
+            picked.extend(exercises_of(s))
+        picked = list({e["id"]: e for e in picked}.values())
+        out["truncated"] = max(0, len(picked) - MAX_EXERCISES)
+        if out["truncated"]:
+            # Keep the exercises spread over the whole selection.
+            step = len(picked) / MAX_EXERCISES
+            picked = [picked[int(i * step)] for i in range(MAX_EXERCISES)]
+        out["exercises"] = picked
+        out["sections"] = sections
+        return out
+    out["chapters"] = chapters_for_quiz(quiz, chosen if isinstance(chosen, list) else None)
+    return out
+
+
+def exercise_blocks(exercises: list[dict]) -> list[dict]:
+    """The exercises as image blocks for the Messages API, each after a
+    short caption (chapter, sub-topic, number)."""
+    blocks = []
+    intros_done = set()
+    for e in exercises:
+        sub = e["subsection"] or e["section"]
+        h = heading(sub) if sub else None
+        # The theorem or method at the top of the sub-topic, once.
+        for sid in (e["section"], e["subsection"]):
+            hh = heading(sid) if sid else None
+            if hh and hh.get("intro") and sid not in intros_done:
+                intros_done.add(sid)
+                f = image_file(hh["intro"]["image"])
+                if f:
+                    blocks.append({"type": "text", "text": f"{MANUAL_NAME}, {sid} {hh['title']} : rappel du cours"})
+                    blocks.append(_image(f))
+        f = image_file(e["image"])
+        if not f:
+            continue
+        blocks.append({"type": "text", "text": f"{MANUAL_NAME}, chapitre {e['chapter']}, "
+                                               f"{sub} {h['title'] if h else ''}, exercice {e['number']} :"})
+        blocks.append(_image(f))
+    return blocks
+
+
+def _image(f: Path) -> dict:
+    return {"type": "image", "source": {"type": "base64", "media_type": "image/png",
+                                        "data": base64.standard_b64encode(f.read_bytes()).decode("ascii")}}

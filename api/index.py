@@ -23,7 +23,7 @@ if str(ROOT) not in sys.path:
 
 import pandas as pd  # noqa: E402
 from fastapi import Depends, FastAPI, File, Form, HTTPException, Request, UploadFile  # noqa: E402
-from fastapi.responses import JSONResponse  # noqa: E402
+from fastapi.responses import FileResponse, JSONResponse  # noqa: E402
 from pydantic import BaseModel, Field  # noqa: E402
 
 from api import ai, db  # noqa: E402
@@ -563,7 +563,12 @@ async def generator_extract(file: UploadFile | None = File(None), text: str = Fo
         raise HTTPException(400, "Collez l'énoncé ou choisissez un fichier.")
     known = list(dict.fromkeys([c.topic for c in manual.CHAPTERS] + topics))
     quiz = pipeline.split_lettered_items(markup.normalize_quiz(
-        ai.extract_quiz(text=text or None, content=content, media_type=media_type, known_topics=known)))
+        ai.extract_quiz(text=text or None, content=content, media_type=media_type, known_topics=known,
+                        subtopics=manual.subtopic_choices())))
+    for q in quiz["questions"]:
+        # Keep only a sub-topic number of the manual ("1.4.2"), else none.
+        sub = (q.get("subtopic") or "").split(" ")[0]
+        q["subtopic"] = sub if manual.heading(sub) else None
     notes = [quiz.get("notes") or ""]
     if len(stored) == 1 and len(quiz["questions"]) > 1:
         # A quiz imported with one overall mark (gradebook): its topic applies to every question.
@@ -582,6 +587,22 @@ async def generator_extract(file: UploadFile | None = File(None), text: str = Fo
     quiz["notes"] = " ".join(n for n in notes if n).strip()
     quiz["stored_title"] = stored_title or None
     return quiz
+
+
+@app.get("/api/manual", dependencies=[Depends(require_auth)])
+def get_manual():
+    """The class manual split into chapters, sub-topics and exercises."""
+    idx = manual.index()
+    return {"manual": manual.MANUAL_NAME, "chapters": idx["chapters"], "exercises": idx["exercises"],
+            "max_exercises": manual.MAX_EXERCISES}
+
+
+@app.get("/api/manual/image/{kind}/{name}", dependencies=[Depends(require_auth)])
+def get_manual_image(kind: str, name: str):
+    f = manual.image_file(f"{kind}/{name}")
+    if f is None:
+        raise HTTPException(404, "Image introuvable.")
+    return FileResponse(f, media_type="image/png", headers={"Cache-Control": "private, max-age=86400"})
 
 
 @app.get("/api/generator/sources", dependencies=[Depends(require_auth)])
@@ -607,11 +628,16 @@ def generator_templates(body: QuizBody):
     slim = {"title": quiz.get("title"), "instructions": quiz.get("instructions") or "", "questions": [
         {k: q.get(k) for k in ("number", "title", "points", "topic", "intro", "parts")}
         for q in quiz["questions"]]}
-    # The manual's chapter(s): chosen by the teacher, else from the questions' topics.
-    chosen = quiz.get("manual_chapters")
-    chapters = [] if chosen == [0] else manual.chapters_for_quiz(quiz, chosen if isinstance(chosen, list) else None)
-    result = pipeline.prepare_templates(quiz, ai.make_templates(slim, manual.chapter_blocks(chapters)))
+    # The manual: chosen exercises or sub-topics, else the questions' sub-topics,
+    # else whole chapters (see manual.resolve_source).
+    source = manual.resolve_source(quiz)
+    chapters = source["chapters"]
+    blocks = manual.exercise_blocks(source["exercises"]) if source["exercises"] else manual.chapter_blocks(chapters)
+    result = pipeline.prepare_templates(quiz, ai.make_templates(slim, blocks, by_exercise=bool(source["exercises"])))
     result["manual_chapters"] = [{"number": c.number, "title": c.title} for c in chapters]
+    result["manual_exercises"] = [e["id"] for e in source["exercises"]]
+    result["manual_sections"] = source["sections"]
+    result["manual_truncated"] = source["truncated"]
     return result
 
 

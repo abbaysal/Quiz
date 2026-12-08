@@ -1,0 +1,6150 @@
+{
+ "manual": "Maths 12 OPE 2025-2026",
+ "dpi": 144,
+ "chapters": [
+  {
+   "number": 1,
+   "title": "Exponentielles et logarithmes",
+   "page": 5,
+   "sections": [
+    {
+     "id": "1.1",
+     "title": "Logarithmes",
+     "page": 5,
+     "intro": null,
+     "subsections": []
+    },
+    {
+     "id": "1.2",
+     "title": "Fonctions exponentielles et logarithmes",
+     "page": 5,
+     "intro": null,
+     "subsections": [
+      {
+       "id": "1.2.1",
+       "title": "Fonctions exponentielles",
+       "page": 5,
+       "intro": null
+      }
+     ]
+    },
+    {
+     "id": "1.3",
+     "title": "Ensemble de définition",
+     "page": 6,
+     "intro": null,
+     "subsections": [
+      {
+       "id": "1.3.1",
+       "title": "Fonctions logarithmes",
+       "page": 6,
+       "intro": null
+      }
+     ]
+    },
+    {
+     "id": "1.4",
+     "title": "Équations avec exponentielles et logarithmes",
+     "page": 6,
+     "intro": {
+      "image": "intro/1.4.png",
+      "text": "X Théorème. a = b ⇔ X = log a (b)"
+     },
+     "subsections": [
+      {
+       "id": "1.4.1",
+       "title": "Équations avec exponentielles",
+       "page": 6,
+       "intro": null
+      },
+      {
+       "id": "1.4.2",
+       "title": "Équations avec logarithmes",
+       "page": 6,
+       "intro": null
+      }
+     ]
+    },
+    {
+     "id": "1.5",
+     "title": "Inéquations avec exponentielles et logarithmes",
+     "page": 7,
+     "intro": {
+      "image": "intro/1.5.png",
+      "text": "Théorème. a ∈]0; +∞[\\{1} X 1. 0 < a < 1 ⇔ (a > b ⇔ X < log a (b)) X 2. 1 < a ⇔ (a > b ⇔ X > log a (b))"
+     },
+     "subsections": [
+      {
+       "id": "1.5.1",
+       "title": "Inéquations avec exponentielles",
+       "page": 7,
+       "intro": null
+      },
+      {
+       "id": "1.5.2",
+       "title": "Inéquations avec logarithmes",
+       "page": 7,
+       "intro": null
+      }
+     ]
+    },
+    {
+     "id": "1.6",
+     "title": "Problèmes",
+     "page": 7,
+     "intro": null,
+     "subsections": []
+    },
+    {
+     "id": "1.7",
+     "title": "Pour s’entraîner",
+     "page": 8,
+     "intro": null,
+     "subsections": []
+    }
+   ]
+  },
+  {
+   "number": 2,
+   "title": "Limite et continuité",
+   "page": 11,
+   "sections": [
+    {
+     "id": "2.1",
+     "title": "Limite",
+     "page": 11,
+     "intro": null,
+     "subsections": [
+      {
+       "id": "2.1.1",
+       "title": "Lecture graphique",
+       "page": 11,
+       "intro": null
+      },
+      {
+       "id": "2.1.2",
+       "title": "Calculs de limites",
+       "page": 11,
+       "intro": {
+        "image": "intro/2.1.2.png",
+        "text": "Limite en un point : sans forme indéterminée."
+       }
+      }
+     ]
+    },
+    {
+     "id": "2.2",
+     "title": "Limites des fonctions exponentielles et logarithmes",
+     "page": 13,
+     "intro": null,
+     "subsections": [
+      {
+       "id": "2.2.1",
+       "title": "Limites",
+       "page": 13,
+       "intro": {
+        "image": "intro/2.2.1.png",
+        "text": "Théorème. x e ln(x) ∗ 1. lim = +∞ (n ∈ N) 3. lim = 0 (n ∈ N ) x7→ +∞ n x7→ +∞ n x x n x n ∗ 2. lim x e = 0 (n ∈ N) 4. lim x ln(x) = 0 (n ∈ N ) x7→−∞ x7→ 0 +"
+       }
+      },
+      {
+       "id": "2.2.2",
+       "title": "Limites des fonctions logarithmes",
+       "page": 13,
+       "intro": null
+      }
+     ]
+    },
+    {
+     "id": "2.3",
+     "title": "Continuité",
+     "page": 14,
+     "intro": null,
+     "subsections": []
+    },
+    {
+     "id": "2.4",
+     "title": "Pour s’entraîner",
+     "page": 15,
+     "intro": null,
+     "subsections": []
+    },
+    {
+     "id": "2.5",
+     "title": "Vers l’université",
+     "page": 18,
+     "intro": null,
+     "subsections": [
+      {
+       "id": "2.5.1",
+       "title": "Définition formelle d’une limite en un point",
+       "page": 18,
+       "intro": {
+        "image": "intro/2.5.1.png",
+        "text": "Soit I un intervalle ou une réunion d’intervalle de la forme ]a, b[ avec a, b ∈ R ∪ {±∞}. L’adhérence de I est l’intervalle ou la réunion d’intervalle noté I et respectivement égal à l’intervalle ou la réunion des intervalles [a, b]. Définition. Soit f une fonction définie sur un intervalle I et soit a un nombre réel tel que a ∈ I. On dit que f admet une limite en a s’il existe un nombre réel l tel que : ∀ϵ > 0 , ∃η > 0 , ∀x ∈ I, 0 < |x − a| < η ⇒ |f (x) − l| < ϵ Le nombre réel l est alors appelé la limite de f en a et on note lim f (x) = l. x7→ a"
+       }
+      },
+      {
+       "id": "2.5.2",
+       "title": "Fonctions équivalentes au voisinage d’un point",
+       "page": 18,
+       "intro": {
+        "image": "intro/2.5.2.png",
+        "text": "Définition. Soit a un nombre réel et soit f et g deux fonctions définies sur un intervalle ou une réunion d’intervalle I tel que a ∈ I tel que g ne s’annule pas sur I \\ {a}. On dit que f est équivalente à g au f (x) voisinage de a, et on note f ∼ g, si lim = 1. a x7→ a g(x) f (x) f ∼ g := lim =1 a x7→ a g(x)"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "number": 3,
+   "title": "Dérivation",
+   "page": 19,
+   "sections": [
+    {
+     "id": "3.1",
+     "title": "Nombre dérivé",
+     "page": 19,
+     "intro": null,
+     "subsections": [
+      {
+       "id": "3.1.1",
+       "title": "Nombre dérivé - Définition analytique",
+       "page": 19,
+       "intro": null
+      },
+      {
+       "id": "3.1.2",
+       "title": "Nombre dérivé - Interprétation géométrique",
+       "page": 19,
+       "intro": null
+      }
+     ]
+    },
+    {
+     "id": "3.2",
+     "title": "Fonction dérivée",
+     "page": 20,
+     "intro": null,
+     "subsections": [
+      {
+       "id": "3.2.1",
+       "title": "Calculer une fonction dérivée",
+       "page": 20,
+       "intro": null
+      },
+      {
+       "id": "3.2.2",
+       "title": "Déterminer l’équation d’une tangente",
+       "page": 21,
+       "intro": null
+      }
+     ]
+    },
+    {
+     "id": "3.3",
+     "title": "La fonction exponentielle eˣ et la fonction logarithme népérien ln(x)",
+     "page": 21,
+     "intro": null,
+     "subsections": [
+      {
+       "id": "3.3.1",
+       "title": "Dérivation",
+       "page": 21,
+       "intro": {
+        "image": "intro/3.3.1.png",
+        "text": "Théorème. x ′ x 1 1. (e ) = e ′ 2. (ln(x)) = x"
+       }
+      }
+     ]
+    },
+    {
+     "id": "3.4",
+     "title": "Variations et extrema",
+     "page": 21,
+     "intro": {
+      "image": "intro/3.4.png",
+      "text": "Méthode. Pour déterminer les variations et les extrema d’une fonction dérivable il suffit de suivre la démarche suivante. 1. Déterminer le domaine de définition de f . ′ 2. Calculer f (x). 3. Déterminer le tableau de signes de f . 4. En déduire le tableau de variations de f . 5. En déduire les extrema et leurs natures."
+     },
+     "subsections": []
+    },
+    {
+     "id": "3.5",
+     "title": "Étude de fonctions (problèmes de synthèse)",
+     "page": 22,
+     "intro": null,
+     "subsections": []
+    },
+    {
+     "id": "3.6",
+     "title": "Problèmes d’optimisation",
+     "page": 22,
+     "intro": {
+      "image": "intro/3.6.png",
+      "text": "Méthode. Pour résoudre un problème d’optimisation il suffit de suivre la démarche suivante. 1. Choisir une ou plusieurs variables adaptées x, y, z . . . au problème. 2. Déterminer les relations de dépendance entre ces variables afin de n’en garder qu’une seule. 3. Déterminer les intervalles de définition de ces variables. 4. Traduire le problème en terme d’extrema d’une fonction dépendant de cette variable. 5. Étudier les variations de cette fonction par l’intermédiaire de sa dérivée (si elle existe). 6. Conclure. Exemples. Problème. Déterminer les deux nombres réels positifs ou nuls a et b do"
+     },
+     "subsections": [
+      {
+       "id": "3.6.1",
+       "title": "En géométrie",
+       "page": 23,
+       "intro": null
+      },
+      {
+       "id": "3.6.2",
+       "title": "En physique",
+       "page": 24,
+       "intro": null
+      },
+      {
+       "id": "3.6.3",
+       "title": "En économie",
+       "page": 24,
+       "intro": null
+      }
+     ]
+    },
+    {
+     "id": "3.7",
+     "title": "Vers l’université",
+     "page": 24,
+     "intro": {
+      "image": "intro/3.7.png",
+      "text": "Approximation polynômiale à l’ordre 1 d’une fonction en un point. Soit f une fonction dérivable en a. Par définition, le nombre dérivé de f en a est la limite du taux d’accroissement de f entre a et a + h quand h tend vers 0. ′ f (a + h) − f (a) f (a) := lim h7→ 0 h Ainsi, plus h est proche de 0, plus le taux d’accroissement de f entre a et a + h est proche de f (a). ′ ′ f (a + h) − f (a) f (a) ≈ h Par conséquent hf (a) ≈ f (a + h) − f (a), et on peut en déduire que plus h est proche de 0, plus f (a) + hf (a) est ′ ′ proche de f (a + h). ′ f (a + h) ≈ f (a) + hf (a) Le polynôme du premier degr"
+     },
+     "subsections": []
+    },
+    {
+     "id": "3.8",
+     "title": "Pour s’entraîner",
+     "page": 25,
+     "intro": null,
+     "subsections": []
+    }
+   ]
+  },
+  {
+   "number": 4,
+   "title": "Suites",
+   "page": 33,
+   "sections": [
+    {
+     "id": "4.1",
+     "title": "Notions de base",
+     "page": 33,
+     "intro": null,
+     "subsections": []
+    },
+    {
+     "id": "4.2",
+     "title": "Le principe de récurrence",
+     "page": 33,
+     "intro": {
+      "image": "intro/4.2.png",
+      "text": "Méthode. Pour démontrer par récurrence une propriété, il suffit de suivre la démarche suivante. 1. Initialisation. Justifier que la propriété est vraie au premier rang n 0 . 2. Hérédité. Supposer que la propriété est vrai au rang n puis démontrer qu’elle reste vraie au rang n + 1. 3. Conclusion. n Exemple. Justifier par récurrence que 3 divise 4 − 1 pour tout n ∈ N. 0 0 1. Initialisation. 4 − 1 = 1 − 1 = 0 donc 3 divise 4 − 1 et la propriété est vraie au rang 0. n 2. Hérédité. Supposons que 3 divise 4 − 1. n+1 n n n 4 − 1 = 4 · 4 − 1 = 4 · 4 − 4 + 3 = 4(4 − 1) + 3. n Or 3 divise 4 − 1 et 3. n "
+     },
+     "subsections": []
+    },
+    {
+     "id": "4.3",
+     "title": "Suites arithmétiques et géométriques",
+     "page": 34,
+     "intro": {
+      "image": "intro/4.3.png",
+      "text": "Méthode. Pour étudier la nature arithmétique ou géométrique d’une suite (u n ) il suffit de : 1. Calculer les premiers termes de la suite (au moins trois). 2. D’après ces calculs : (a) Si la différence de deux termes consécutifs : i. n’est pas constante, alors (u n ) n’est pas arithmétique. ii. est constante, alors calculer u n+1 − u n . A. Si cette différence ne dépend pas de n, alors la suite (u n ) est arithmétique. B. Si cette différence dépend de n, alors la suite (u n ) n’est pas arithmétique. (b) Si le quotient de deux termes consécutifs : i. n’est pas constant, alors (u n ) n’est pas g"
+     },
+     "subsections": []
+    },
+    {
+     "id": "4.4",
+     "title": "Sommes",
+     "page": 34,
+     "intro": {
+      "image": "intro/4.4.png",
+      "text": "q X Notation. La somme des termes compris entre deux indices p et q d’une suite (a n ) est notée a k . k=p q X a k := a p + a p+1 + a p+2 + · · · a q−1 + a q k=p"
+     },
+     "subsections": []
+    },
+    {
+     "id": "4.5",
+     "title": "Limite",
+     "page": 35,
+     "intro": null,
+     "subsections": []
+    },
+    {
+     "id": "4.6",
+     "title": "Étude d’une suite",
+     "page": 36,
+     "intro": {
+      "image": "intro/4.6.png",
+      "text": "Théorème. Soit (a n ) une suite et f une fonction continue. 1. (a n ) croissante et majorée ⇒ (a n ) convergente. 2. (a n ) décroissante et minorée ⇒ (a n ) convergente. 3. lim f (a n ) = f ( lim a n ) n7→ +∞ n7→ +∞"
+     },
+     "subsections": []
+    },
+    {
+     "id": "4.7",
+     "title": "Modélisation",
+     "page": 38,
+     "intro": null,
+     "subsections": []
+    },
+    {
+     "id": "4.8",
+     "title": "Pour s’entraîner",
+     "page": 40,
+     "intro": null,
+     "subsections": [
+      {
+       "id": "4.8.1",
+       "title": "Généralités",
+       "page": 40,
+       "intro": null
+      },
+      {
+       "id": "4.8.2",
+       "title": "Suites arithmétiques et géométriques",
+       "page": 41,
+       "intro": null
+      },
+      {
+       "id": "4.8.3",
+       "title": "Sommes",
+       "page": 42,
+       "intro": null
+      }
+     ]
+    },
+    {
+     "id": "4.9",
+     "title": "Vers l’université",
+     "page": 44,
+     "intro": null,
+     "subsections": [
+      {
+       "id": "4.9.1",
+       "title": "Définition formelle de la limite d’une suite",
+       "page": 44,
+       "intro": {
+        "image": "intro/4.9.1.png",
+        "text": "Définition. Soit (u n ) une suite réelle et l un nombre réel. 1. La suite (u n ) converge vers l si tout intervalle ouvert contenant l contient tous les termes de la suite à partir d’un certain rang. Dans ce cas on écrit lim u n = l. n7→ +∞ (u n ) converge vers l ⇔ ∀ϵ > 0, ∃N ∈ N, ∀n ≥ N, l − ϵ < u n < l + ϵ 2. La suite (u n ) converge vers +∞ si pour tout réel M > 0 l’intervalle ouvert ]M ; +∞[ contient tous les termes de la suite à partir d’un certain rang. Dans ce cas on écrit lim u n = +∞. n7→ +∞ (u n ) converge vers + ∞ ⇔ ∀M > 0, ∃N ∈ N, ∀n ≥ N, u n > M 3. La suite (u n ) converge vers −∞"
+       }
+      },
+      {
+       "id": "4.9.2",
+       "title": "La méthode de Newton",
+       "page": 45,
+       "intro": {
+        "image": "intro/4.9.2.png",
+        "text": "La méthode de Newton est une méthode permettant de déterminer une valeur approchée d’une solution d’une équation du type f (x) = 0. Le principe de cette méthode est de construire une suite (x n ) qui converge vers cette solution quand f est une fonction possédant de bonnes propriétés. Le but de l’exercice ci-dessous est de présenter cette méthode sur deux exemples simples."
+       }
+      },
+      {
+       "id": "4.9.3",
+       "title": "Développement d’une fonction en série entière",
+       "page": 45,
+       "intro": {
+        "image": "intro/4.9.3.png",
+        "text": "Définition. Soit f une fonction réelle définie sur un intervalle ]a; b[. On dit que f est développable en série +∞ X n entière sur ]a; b[ s’il existe une suite (a n ) telle que f (x) = a n x pour tout x ∈]a; b[. n=0"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "number": 5,
+   "title": "Intégration",
+   "page": 47,
+   "sections": [
+    {
+     "id": "5.1",
+     "title": "Intégrale",
+     "page": 47,
+     "intro": null,
+     "subsections": [
+      {
+       "id": "5.1.1",
+       "title": "Le symbole intégrale",
+       "page": 47,
+       "intro": null
+      },
+      {
+       "id": "5.1.2",
+       "title": "Premiers calculs",
+       "page": 47,
+       "intro": null
+      }
+     ]
+    },
+    {
+     "id": "5.2",
+     "title": "Primitive",
+     "page": 47,
+     "intro": {
+      "image": "intro/5.2.png",
+      "text": "n+1 R n x Théorème. x dx = n+1 + c pour tout n ∈ Q \\ {−1}."
+     },
+     "subsections": [
+      {
+       "id": "5.2.1",
+       "title": "Calculs de primitives",
+       "page": 48,
+       "intro": null
+      },
+      {
+       "id": "5.2.2",
+       "title": "Application au calcul d’intégrales",
+       "page": 49,
+       "intro": {
+        "image": "intro/5.2.2.png",
+        "text": "Théorème. (Théorème fondamental de l’analyse ou Formule de Newton-Leibniz) Soit f une fonction continue sur un intervalle [a; b] et soit F une primitive de cette fonction sur ce même intervalle. Z b f (x) dx = F (b) − F (a) a Théorème. (Théorème de changement de variable) Z ϕ(b) Z b ′ f (x) dx = f (ϕ(t))ϕ (t) dt ϕ(a) a"
+       }
+      },
+      {
+       "id": "5.2.3",
+       "title": "Intégration",
+       "page": 49,
+       "intro": {
+        "image": "intro/5.2.3.png",
+        "text": "Théorème. Z Z 1 x x 1. e dx = e + c 2. dx = ln(|x|) + c x"
+       }
+      },
+      {
+       "id": "5.2.4",
+       "title": "Application au calcul d’aires",
+       "page": 50,
+       "intro": null
+      }
+     ]
+    },
+    {
+     "id": "5.3",
+     "title": "Intégration par parties",
+     "page": 50,
+     "intro": {
+      "image": "intro/5.3.png",
+      "text": "Théorème. (Intégration par parties) 1. Pour les intégrales : Z b Z b ′ ′ u (x)v(x) dx = [u(x)v(x)] ba − u(x)v (x) dx a a 2. Pour les primitives : Z Z ′ ′ u (x)v(x) dx = u(x)v(x) − u(x)v (x) dx"
+     },
+     "subsections": []
+    },
+    {
+     "id": "5.4",
+     "title": "Pour s’entraîner",
+     "page": 52,
+     "intro": null,
+     "subsections": [
+      {
+       "id": "5.4.1",
+       "title": "Primitives",
+       "page": 52,
+       "intro": null
+      },
+      {
+       "id": "5.4.2",
+       "title": "Intégrale",
+       "page": 54,
+       "intro": null
+      },
+      {
+       "id": "5.4.3",
+       "title": "Aire",
+       "page": 56,
+       "intro": null
+      },
+      {
+       "id": "5.4.4",
+       "title": "Autres",
+       "page": 57,
+       "intro": null
+      }
+     ]
+    },
+    {
+     "id": "5.5",
+     "title": "Vers l’université",
+     "page": 58,
+     "intro": null,
+     "subsections": []
+    }
+   ]
+  },
+  {
+   "number": 6,
+   "title": "Trigonométrie",
+   "page": 59,
+   "sections": [
+    {
+     "id": "6.1",
+     "title": "Rappels",
+     "page": 59,
+     "intro": null,
+     "subsections": []
+    },
+    {
+     "id": "6.2",
+     "title": "Formules d’addition",
+     "page": 59,
+     "intro": null,
+     "subsections": []
+    },
+    {
+     "id": "6.3",
+     "title": "Formules de duplication",
+     "page": 59,
+     "intro": null,
+     "subsections": []
+    },
+    {
+     "id": "6.4",
+     "title": "Équations trigonométriques",
+     "page": 60,
+     "intro": null,
+     "subsections": []
+    }
+   ]
+  },
+  {
+   "number": 7,
+   "title": "Isométries du plan",
+   "page": 61,
+   "sections": [
+    {
+     "id": "7.1",
+     "title": "Les différents types d’isométries du plan",
+     "page": 61,
+     "intro": null,
+     "subsections": [
+      {
+       "id": "7.1.1",
+       "title": "Translation",
+       "page": 61,
+       "intro": null
+      },
+      {
+       "id": "7.1.2",
+       "title": "Rotation de centre l’origine",
+       "page": 62,
+       "intro": null
+      },
+      {
+       "id": "7.1.3",
+       "title": "Symétrie",
+       "page": 62,
+       "intro": null
+      }
+     ]
+    },
+    {
+     "id": "7.2",
+     "title": "Composition d’isométries du plan",
+     "page": 62,
+     "intro": null,
+     "subsections": [
+      {
+       "id": "7.2.1",
+       "title": "Composée d’une translation et d’une rotation",
+       "page": 62,
+       "intro": null
+      },
+      {
+       "id": "7.2.2",
+       "title": "Composée d’une translation et d’une symétrie axiale",
+       "page": 64,
+       "intro": null
+      }
+     ]
+    },
+    {
+     "id": "7.3",
+     "title": "Vers l’université",
+     "page": 64,
+     "intro": null,
+     "subsections": []
+    }
+   ]
+  },
+  {
+   "number": 8,
+   "title": "Équations de cercles",
+   "page": 69,
+   "sections": [
+    {
+     "id": "8.1",
+     "title": "Prérequis : distance et milieu",
+     "page": 69,
+     "intro": null,
+     "subsections": []
+    },
+    {
+     "id": "8.2",
+     "title": "Équation d’un cercle",
+     "page": 69,
+     "intro": null,
+     "subsections": [
+      {
+       "id": "8.2.1",
+       "title": "Déterminer une équation de cercle par lecture graphique",
+       "page": 69,
+       "intro": null
+      },
+      {
+       "id": "8.2.2",
+       "title": "Déterminer une équation de cercle par le calcul",
+       "page": 70,
+       "intro": null
+      },
+      {
+       "id": "8.2.3",
+       "title": "Équation cartésienne d’un cercle",
+       "page": 70,
+       "intro": null
+      }
+     ]
+    },
+    {
+     "id": "8.3",
+     "title": "Intersections de cercles",
+     "page": 70,
+     "intro": null,
+     "subsections": []
+    },
+    {
+     "id": "8.4",
+     "title": "Cercles et droites",
+     "page": 70,
+     "intro": null,
+     "subsections": [
+      {
+       "id": "8.4.1",
+       "title": "Tangente et normale à un cercle",
+       "page": 70,
+       "intro": null
+      }
+     ]
+    },
+    {
+     "id": "8.5",
+     "title": "Cercles tangents et cercles perpendiculaires",
+     "page": 71,
+     "intro": null,
+     "subsections": []
+    }
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "id": "1-1",
+   "chapter": 1,
+   "number": 1,
+   "section": "1.1",
+   "subsection": null,
+   "page": 5,
+   "pages": [
+    5
+   ],
+   "image": "ex/1-1.png",
+   "width": 972,
+   "height": 260,
+   "text": "Simplifier au maximum les nombres réels ci-dessous. √ 7 1. log 2 (8) 7. log 4 ( 64) 13. log 5 (3) log 81 (125) √ 7 2. log 2 ( 14 ) 8. log 5 ( 25) 14. 2 3 5 √ log (3) log (5) log (8) √ log 5 (6) 15. log 2 (3) log 9 (125) log 5 (32) 3. log 2 ( 2) 9. 5 log 49 (6) log 3 (8) log(125) 4. log ( 14 ) 10. 7 + 12 16. log 3 (10) log(10) 5. log 3 (1) 11. log 5 (e + 11 ) ln(4) log 4 (16) √ 1 1 5 17. + 6. log ( 9) 12. 2 log 25 (5) − log 3 (7) + log 3 (21). log (14) log (14) 13 4 49"
+  },
+  {
+   "id": "1-2",
+   "chapter": 1,
+   "number": 2,
+   "section": "1.1",
+   "subsection": null,
+   "page": 5,
+   "pages": [
+    5
+   ],
+   "image": "ex/1-2.png",
+   "width": 946,
+   "height": 108,
+   "text": "Simplifier au maximum les expressions suivantes. 2 ln(3)+ln(4) 3 ln(2)−ln(4 ln(6)+1 2 ln(5)+ln(3) 1. e 2. e e e 3. 4. ln(9)+2 2 ln(3) e e"
+  },
+  {
+   "id": "1-3",
+   "chapter": 1,
+   "number": 3,
+   "section": "1.1",
+   "subsection": null,
+   "page": 5,
+   "pages": [
+    5
+   ],
+   "image": "ex/1-3.png",
+   "width": 856,
+   "height": 203,
+   "text": "1. Exprimer chacun des nombres suivants sous la forme ln(a), avec a un réel strictement positif. a) 2 ln(5) − ln(15) b) − ln(3) + 4 ln(2) − ln(5) 2. Exprimer chacun des nombres suivants en fonction de ln 5. √ a) 4 ln(2) + ln(25) − 3 ln( 2 ) b) ln(125) − 12 ln(25) − 4 ln( 5) 1 \u0001"
+  },
+  {
+   "id": "1-4",
+   "chapter": 1,
+   "number": 4,
+   "section": "1.1",
+   "subsection": null,
+   "page": 5,
+   "pages": [
+    5
+   ],
+   "image": "ex/1-4.png",
+   "width": 793,
+   "height": 39,
+   "text": "Démontrer que, pour tout nombre réel x, on a ln(1 + e ) = x + ln(1 + e ) x −x"
+  },
+  {
+   "id": "1-5",
+   "chapter": 1,
+   "number": 5,
+   "section": "1.2",
+   "subsection": "1.2.1",
+   "page": 5,
+   "pages": [
+    5,
+    6
+   ],
+   "image": "ex/1-5.png",
+   "width": 1032,
+   "height": 144,
+   "text": "Déterminer si les fonctions f ci-dessous sont des fonctions exponentielles. Si oui, indiquer la base et la variation. 1. f (x) = 5 3. f (x) = ( 25 ) 5. f (x) = (−5) x x x 2. f (x) = x 4. f (x) = ( 52 ) 6. f (x) = 5 5 x −x"
+  },
+  {
+   "id": "1-6",
+   "chapter": 1,
+   "number": 6,
+   "section": "1.3",
+   "subsection": "1.3.1",
+   "page": 6,
+   "pages": [
+    6
+   ],
+   "image": "ex/1-6.png",
+   "width": 948,
+   "height": 139,
+   "text": "Déterminer les ensembles de définition des fonctions suivantes. 1. f (x) = ln(x + 1) 3. h(x) = log(x − 5x + 6) 5. l(x) = log x (4 − x ) 2 2 x − 1 2. g(x) = log (x − 1) 4. k(x) = log (1 + x − x ) 6. x+1 2 2 m(x) = log ( ) 3 13 x − 2"
+  },
+  {
+   "id": "1-7",
+   "chapter": 1,
+   "number": 7,
+   "section": "1.3",
+   "subsection": "1.3.1",
+   "page": 6,
+   "pages": [
+    6
+   ],
+   "image": "ex/1-7.png",
+   "width": 1030,
+   "height": 296,
+   "text": "1. Soit f la fonction définie par f (x) = log 5 (x). (a) Préciser l’ensemble de définition de f , sa fonction réciproque et ses variations. √ 3 (b) Calculer f (25) et f ( 25). (c) Sans les calculer, comparer f (7) et f (8). Justifier. (d) Répondre aux mêmes questions avec la fonction g définie par g(x) = log (x). 15 2. Soit f et g les fonctions définies par f (x) = log 7 (x) et par g(x) = log 2 (x). (a) Préciser les ensembles de définition des fonctions f, g et f ◦g, leurs fonctions réciproques et leurs variations. (b) Calculer (f ◦ g)(128). (c) Sans les calculer, comparer (f ◦ g)(7) et (f ◦ g)(8). Justifier."
+  },
+  {
+   "id": "1-8",
+   "chapter": 1,
+   "number": 8,
+   "section": "1.3",
+   "subsection": "1.3.1",
+   "page": 6,
+   "pages": [
+    6
+   ],
+   "image": "ex/1-8.png",
+   "width": 975,
+   "height": 149,
+   "text": "Déterminer la réciproque de chacune des fonctions ci-dessous. x 2−4x 1. 6. 2 f (x) = 2 7 f (x) = log (x + 7) 4. f (x) = − 4 x−2 9 2. f (x) = 3 7. f (x) = log 5 (2 − x) + 3 3. f (x) = 5 +2 5. f (x) = log 3 (x) 8. f (x) = 3 log 7 (6 + 3x) − 4 x−3"
+  },
+  {
+   "id": "1-9",
+   "chapter": 1,
+   "number": 9,
+   "section": "1.4",
+   "subsection": "1.4.1",
+   "page": 6,
+   "pages": [
+    6
+   ],
+   "image": "ex/1-9.png",
+   "width": 956,
+   "height": 112,
+   "text": "Résoudre les équations ci-dessous. x 1. 2 = 7 3. 5 = 2 5. 2 = 3 · 7 7. 2 + 4 = 8 x x x 1−x x x 2 x 2. 3 = 5 4. 3 = 6 6. 3 + 9 = 5 x+1 x+2 x 4x 2x"
+  },
+  {
+   "id": "1-10",
+   "chapter": 1,
+   "number": 10,
+   "section": "1.4",
+   "subsection": "1.4.1",
+   "page": 6,
+   "pages": [
+    6
+   ],
+   "image": "ex/1-10.png",
+   "width": 712,
+   "height": 114,
+   "text": "Résoudre les équations ci-dessous. 1. e = 2 3. 3e − 9e = 0 5−2x 2x x 2. e = 5 4. 5 + 6e = 3 4x+1 2x"
+  },
+  {
+   "id": "1-11",
+   "chapter": 1,
+   "number": 11,
+   "section": "1.4",
+   "subsection": "1.4.1",
+   "page": 6,
+   "pages": [
+    6
+   ],
+   "image": "ex/1-11.png",
+   "width": 973,
+   "height": 84,
+   "text": "Résoudre les équations ci-dessous à l’aide d’un changement de variable approprié. 1. 4 + 5 · 2 − 36 = 0 2. e − 14e + 49 = 0 3. 3 − 2 · 3 = 1 4. 2e + 3 = 9e x x 2x x x −x x −x"
+  },
+  {
+   "id": "1-12",
+   "chapter": 1,
+   "number": 12,
+   "section": "1.4",
+   "subsection": "1.4.2",
+   "page": 6,
+   "pages": [
+    6,
+    7
+   ],
+   "image": "ex/1-12.png",
+   "width": 1003,
+   "height": 186,
+   "text": "Déterminer l’ensemble des solutions pour chacune des équations suivantes : √ 1. log 2 (x) = 7 5. log 3 ( x − 2) = 2 9. log x (x + 2) = 2 √ log (x + 1) = 5 6. log 2 ( x − 1) = −1 log (27) = −3 2. 3 10. x 4 22 3. log 5 (x ) = 3 7. log 8 (x ) − log (x) = 11. log x (20 − x) = 2 2 1 4 3 √ 2 2 4. log 3 ( x) = −2 8. log(x + 3) + log(−x − 1) = 0 12. log 5 (x − 4) = log 5 (3x − x )"
+  },
+  {
+   "id": "1-13",
+   "chapter": 1,
+   "number": 13,
+   "section": "1.4",
+   "subsection": "1.4.2",
+   "page": 7,
+   "pages": [
+    7
+   ],
+   "image": "ex/1-13.png",
+   "width": 745,
+   "height": 114,
+   "text": "Résoudre les équations suivantes. 1. ln(2x − 1) = 0 3. 2ln(x) + 1 = −3 2. ln(x − e) = 1 4. ln(x + x − 6) = 0 2"
+  },
+  {
+   "id": "1-14",
+   "chapter": 1,
+   "number": 14,
+   "section": "1.5",
+   "subsection": "1.5.1",
+   "page": 7,
+   "pages": [
+    7
+   ],
+   "image": "ex/1-14.png",
+   "width": 892,
+   "height": 100,
+   "text": "Résoudre les inéquations suivantes. x 2 81 x x 1. 5 − 25 > 0 x 3. 9 + 3 − 6 ≤ 0 2. ( ) < 3 16"
+  },
+  {
+   "id": "1-15",
+   "chapter": 1,
+   "number": 15,
+   "section": "1.5",
+   "subsection": "1.5.1",
+   "page": 7,
+   "pages": [
+    7
+   ],
+   "image": "ex/1-15.png",
+   "width": 737,
+   "height": 112,
+   "text": "Résoudre les inéquations suivantes. 1. 3e − 1 < 8 3. 5e − 1 ≥ 3 − 4e x x x 2. e − 3e ≥ 0 4. e − 2e > 8 2x x 2x x"
+  },
+  {
+   "id": "1-16",
+   "chapter": 1,
+   "number": 16,
+   "section": "1.5",
+   "subsection": "1.5.2",
+   "page": 7,
+   "pages": [
+    7
+   ],
+   "image": "ex/1-16.png",
+   "width": 924,
+   "height": 144,
+   "text": "Résoudre les inéquations suivantes. \u0010 x − 3 \u0011 1. log 5 (3x − 2) ≤ 2 4. 1 ≤ log 2 (x + 3) < 2 3 7. log ≥ −1 2 4 2 − x 2. log 2 (x − 5) > 3 5. 3 log(x) ≤ log(x ) + 1 3. log 1 (2 − 3x) > 1 6. log (x − 3) + log (x + 3) ≤ 4 8. log (4 − 2x) > 1 3 2 2 x"
+  },
+  {
+   "id": "1-17",
+   "chapter": 1,
+   "number": 17,
+   "section": "1.5",
+   "subsection": "1.5.2",
+   "page": 7,
+   "pages": [
+    7
+   ],
+   "image": "ex/1-17.png",
+   "width": 976,
+   "height": 135,
+   "text": "Résoudre les inéquations suivantes. 1. ln(1 − x) > 0 3. ln(x + 2x) − 1 > 0 5. (ln(x)) + 3 ln(x) − 4 ≥ 0 2 2 5x + 1 2. ln(3 − 2x) ≤ 1 4. −(ln(x)) + 7 ln(x) − 10 > 0 6. 2 ln( ) ≤ 0 x − 2"
+  },
+  {
+   "id": "1-18",
+   "chapter": 1,
+   "number": 18,
+   "section": "1.6",
+   "subsection": null,
+   "page": 7,
+   "pages": [
+    7
+   ],
+   "image": "ex/1-18.png",
+   "width": 1032,
+   "height": 135,
+   "text": "(Terminale Scientifique). On tire successivement, et avec remise, n boules d’une urne contenant 5 boules blanches et 25 boules noires. Déterminer le nombre minimum de tirages pour que la probabilité de tirer au moins une boule blanche soit supérieure à 0, 999. En biologie"
+  },
+  {
+   "id": "1-19",
+   "chapter": 1,
+   "number": 19,
+   "section": "1.6",
+   "subsection": null,
+   "page": 7,
+   "pages": [
+    7
+   ],
+   "image": "ex/1-19.png",
+   "width": 1032,
+   "height": 133,
+   "text": "(Terminale Scientifique). Dans un bouillon de culture on observe au temps t = 0 la présence de 10000 bactéries. Ce nombre est multiplié par 1, 5 toutes les heures. Au bout de combien d’heures le nombre de bactérie aura dépassé 1000000 ? En économie"
+  },
+  {
+   "id": "1-20",
+   "chapter": 1,
+   "number": 20,
+   "section": "1.6",
+   "subsection": null,
+   "page": 7,
+   "pages": [
+    7
+   ],
+   "image": "ex/1-20.png",
+   "width": 1030,
+   "height": 109,
+   "text": "(Terminale Économique et Social). On place 2500e à intérêts composés à un taux annuel de 1, 75%. Combien d’années faudra-t-il pour doubler son capital ? Démontrer"
+  },
+  {
+   "id": "1-21",
+   "chapter": 1,
+   "number": 21,
+   "section": "1.6",
+   "subsection": null,
+   "page": 7,
+   "pages": [
+    7,
+    8
+   ],
+   "image": "ex/1-21.png",
+   "width": 1032,
+   "height": 194,
+   "text": "Démontrer que le nombre réel log 2 (3) n’est pas un nombre rationnel (c’est à dire qu’il ne peut pas p ∗ s’écrire comme une fraction avec p ∈ Z et q ∈ N ). q Programmer Le nombre réel log 2 (3) est un nombre irrationnel. Son écriture décimale n’est donc pas périodique. Le but de cet exercice est de comprendre comment déterminer les décimales de log 2 (3) à l’aide de l’algorithme de dichotomie, puis de le programmer."
+  },
+  {
+   "id": "1-22",
+   "chapter": 1,
+   "number": 22,
+   "section": "1.6",
+   "subsection": null,
+   "page": 8,
+   "pages": [
+    8
+   ],
+   "image": "ex/1-22.png",
+   "width": 1031,
+   "height": 605,
+   "text": "1. Partie entière de log 2 (3). (a) Déterminer deux entiers successifs a 0 et b 0 tels que a 0 < log 2 (3) < b 0 . (b) En déduire la partie entière de log 2 (3). 2. Première décimale de log 2 (3). a 0 + b 0 (a) Écrire sous forme décimale puis en déduire un encadrement plus précis que le précédent. 2 a 1 = . . . · · · < log 2 (3) < . . . · · · = b 1 a 1 + b 1 (b) Écrire sous forme décimale puis en déduire un encadrement plus précis que le précédent. 2 a 2 = . . . · · · < log 2 (3) < . . . · · · = b 2 (c) Réitérer ce processus jusqu’à déterminer la première décimale de log 2 (3). 3. Déterminer les décimales de log 2 (3) par ordinateur. (a) avec le tableur Geogebra : Déduire des questions précédentes une valeur approchée de log 2 (3) à l’aide d’un tableur. (b) avec un programme Python : i. En vous inspirant des questions précédentes, écrire un algorithme permettant de donner des encadre- ments de log 2 (3). ii. Programmer cet algorithme en Python. iii. Á l’aide de ce programme, déterminer les 10 premières décimales de log 2 (3)."
+  },
+  {
+   "id": "1-23",
+   "chapter": 1,
+   "number": 23,
+   "section": "1.7",
+   "subsection": null,
+   "page": 8,
+   "pages": [
+    8
+   ],
+   "image": "ex/1-23.png",
+   "width": 553,
+   "height": 136,
+   "text": "∀x, y ∈ R, f (x + y) = f (x)f (y). Parmi les fonctions suivantes, laquelle vérifie la propriété ci-dessus ? A) f (x) = x B) f (x) = 2x + 4 C) f (x) = log 3 (x) 3 x √ D) f (x) = 2 E) f (x) = x + 1"
+  },
+  {
+   "id": "1-24",
+   "chapter": 1,
+   "number": 24,
+   "section": "1.7",
+   "subsection": null,
+   "page": 8,
+   "pages": [
+    8
+   ],
+   "image": "ex/1-24.png",
+   "width": 520,
+   "height": 125,
+   "text": "Pour quelle valeur de a la fonction f (x) = (2a − 3) n’est pas une fonction exponentielle ? x A) 2 B) 3 C) 4 D) 5 E) 6"
+  },
+  {
+   "id": "1-25",
+   "chapter": 1,
+   "number": 25,
+   "section": "1.7",
+   "subsection": null,
+   "page": 8,
+   "pages": [
+    8
+   ],
+   "image": "ex/1-25.png",
+   "width": 553,
+   "height": 148,
+   "text": "Déterminer la solution de l’équation 3x+1 2x−1 1 − 3 x 4 + 8 = ( ) 2 + 25. 16 1 1 1 2 A) B) C) D) E) 1 6 3 2 3"
+  },
+  {
+   "id": "1-26",
+   "chapter": 1,
+   "number": 26,
+   "section": "1.7",
+   "subsection": null,
+   "page": 8,
+   "pages": [
+    8
+   ],
+   "image": "ex/1-26.png",
+   "width": 520,
+   "height": 140,
+   "text": "f (x) = 5 − 1. Quelle est la valeur de 3x+1 f (624) ? −1 4 8 A) 1 B) C) 2 D) E) 3 3 3"
+  },
+  {
+   "id": "1-27",
+   "chapter": 1,
+   "number": 27,
+   "section": "1.7",
+   "subsection": null,
+   "page": 8,
+   "pages": [
+    8
+   ],
+   "image": "ex/1-27.png",
+   "width": 553,
+   "height": 228,
+   "text": "Laquelle des fonctions suivantes est une fonc- tion exponentielle ? 3 x +1 5 −x A) f (x) = x B) g(x) = C) h(x) = ( ) 2 3 D) t(x) = (−2) E) x x x D-A-C-A-C-A"
+  },
+  {
+   "id": "1-28",
+   "chapter": 1,
+   "number": 28,
+   "section": "1.7",
+   "subsection": null,
+   "page": 8,
+   "pages": [
+    8
+   ],
+   "image": "ex/1-28.png",
+   "width": 520,
+   "height": 148,
+   "text": "f (x) = log 7−x (3x − 6). Combien d’entiers naturels font partie du plus grande ensemble de définition de la fonction ? A) 2 B) 3 C) 4 D) 5 E) 6"
+  },
+  {
+   "id": "1-29",
+   "chapter": 1,
+   "number": 29,
+   "section": "1.7",
+   "subsection": null,
+   "page": 9,
+   "pages": [
+    9
+   ],
+   "image": "ex/1-29.png",
+   "width": 553,
+   "height": 216,
+   "text": "log 6 (1512 − 36 ) = 2x + 1. Déterminer la x+1 valeur de x. A) 1 B) 2 C) 3 D) 4 E) 5 A-E"
+  },
+  {
+   "id": "1-30",
+   "chapter": 1,
+   "number": 30,
+   "section": "1.7",
+   "subsection": null,
+   "page": 9,
+   "pages": [
+    9
+   ],
+   "image": "ex/1-30.png",
+   "width": 520,
+   "height": 157,
+   "text": "f (x) = log 7 (2x − 1) − 3. Déterminer f (x). −1 x+3 x+1 x+3 7 − 1 7 + 3 7 A) B) C) 2 2 2 x x+3 7 +1 7 +1 D) E) 2 2"
+  },
+  {
+   "id": "1-32",
+   "chapter": 1,
+   "number": 32,
+   "section": "1.7",
+   "subsection": null,
+   "page": 9,
+   "pages": [
+    9
+   ],
+   "image": "ex/1-32.png",
+   "width": 520,
+   "height": 125,
+   "text": "f (x) = log 3 (2x + 3) et g(x) = log 9 (7x − 5). Pour quelle valeur de m a-t-on (g ◦ f ) (m) = 3? −1 A) 1 B) 2 C) 3 D) 4 E) 5"
+  },
+  {
+   "id": "1-31",
+   "chapter": 1,
+   "number": 31,
+   "section": "1.7",
+   "subsection": null,
+   "page": 9,
+   "pages": [
+    9
+   ],
+   "image": "ex/1-31.png",
+   "width": 553,
+   "height": 157,
+   "text": "Sachant que a = log 1 (3), b = log ( ), C = 5 15 2 7 log ( ), comparer a, b et c. 15 5 A) c < b < a B) b < c < a C) b < a < c D) c < a < b E) a < b < c"
+  },
+  {
+   "id": "1-33",
+   "chapter": 1,
+   "number": 33,
+   "section": "1.7",
+   "subsection": null,
+   "page": 9,
+   "pages": [
+    9
+   ],
+   "image": "ex/1-33.png",
+   "width": 553,
+   "height": 177,
+   "text": "Sachant que a = log(2) et b = log(3), déter- miner log 6 (15) en fonction de a et b. 2b − a b − a +1 1+ b A) B) C) a + b a + b a + b 1+ a b + a − 1 D) E) a + b a + b"
+  },
+  {
+   "id": "1-34",
+   "chapter": 1,
+   "number": 34,
+   "section": "1.7",
+   "subsection": null,
+   "page": 9,
+   "pages": [
+    9
+   ],
+   "image": "ex/1-34.png",
+   "width": 520,
+   "height": 148,
+   "text": "ln(x) − ln(y) = 2 et log(x) + log(y) = log(2x + y). Quelle est la valeur de x ? A) e B) 2e C) 2e + 1 D) e E) 2e + 1 2 2"
+  },
+  {
+   "id": "1-35",
+   "chapter": 1,
+   "number": 35,
+   "section": "1.7",
+   "subsection": null,
+   "page": 9,
+   "pages": [
+    9
+   ],
+   "image": "ex/1-35.png",
+   "width": 553,
+   "height": 212,
+   "text": "−3 Exercice 35. ln(2) · log 2 (6) · log 6 (e ) =? A) −3 B) e 3 C) −2 D) e E) 1 − E-A-B-C-A-D"
+  },
+  {
+   "id": "1-36",
+   "chapter": 1,
+   "number": 36,
+   "section": "1.7",
+   "subsection": null,
+   "page": 9,
+   "pages": [
+    9
+   ],
+   "image": "ex/1-36.png",
+   "width": 520,
+   "height": 134,
+   "text": "Sachant que = = . log(2) log(y) log(4) Quelle est la valeur de x + y ? A) 3 B) 5 C) 8 D) 11 E) 13"
+  },
+  {
+   "id": "2-1",
+   "chapter": 2,
+   "number": 1,
+   "section": "2.1",
+   "subsection": "2.1.1",
+   "page": 11,
+   "pages": [
+    11
+   ],
+   "image": "ex/2-1.png",
+   "width": 941,
+   "height": 371,
+   "text": "À l’aide de la courbe représentative de la fonction f ci-dessous compléter le tableau suivant. x 0 −3 −2 −1 0 2 3 lim f (x) − x7→ x 0 lim f (x) + x7→ x 0 lim f (x) x7→ x 0 f (x 0 ) Continuité en x 0 ?"
+  },
+  {
+   "id": "2-2",
+   "chapter": 2,
+   "number": 2,
+   "section": "2.1",
+   "subsection": "2.1.2",
+   "page": 11,
+   "pages": [
+    11
+   ],
+   "image": "ex/2-2.png",
+   "width": 936,
+   "height": 389,
+   "text": "Calculer les limites ci-dessous. 1 1. lim 8 √ 13. lim (cos(x) + sin(x)) x7→ 3 7. lim √ x7→ 0 1+ x − x x7→ 0 + lim 2x + 1 14. lim (1 + sin(x)) 2. 2 3π x7→−4 x7→ 2 8. lim x7→ 1 + x − 1 1 3. lim −x 15. lim 2 2 x+1 x7→−2 5 x7→ 1 9. lim 1 3 2 x7→ 2 + 4 − 2x x+1 lim x − 2x + 1 16. lim 2 4. 2 x7→−1 − 10. lim π 1 + tan (x) x7→ 3 2 x7→ 2 2 −3x + 1 1 + sin (x) lim 17. lim 5. 11. lim cot(x) 3 x7→ 0 + x x7→−2 x + x − 7 − x7→ 0 2 p 1 + sin (x) 2 12. lim tan(x) 6. lim −x x − 4 π − 18. lim x7→−4 x7→ 2 x7→ 0 − x Limite en un point : avec forme indéterminée."
+  },
+  {
+   "id": "2-3",
+   "chapter": 2,
+   "number": 3,
+   "section": "2.1",
+   "subsection": "2.1.2",
+   "page": 11,
+   "pages": [
+    11,
+    12
+   ],
+   "image": "ex/2-3.png",
+   "width": 1032,
+   "height": 294,
+   "text": "Calculer les limites ci-dessous en levant l’indétermination par factorisation. 2 2 2 x + 4x x + 3x − 10 x − 4 1. lim 3. lim 5. lim √ √ x7→−4 2 x7→ 2 2 + −x − 2x + 8 3x − 5x − 2 x7→ 2 2 − x 3 2 x − 9 4x − 2x + x lim 4. lim √ 2. 2 x7→ 9 + 2 x7→ 0 3x + 2x x − 81 √ 3 √ 4 3 x − 1 x − 1 x − 1 6. lim 8. lim √ 9. lim x7→ 1 x − 1 x7→ 1 x − 1 x7→ 1 x − 1 1 3 7. lim − x7→ 1 3 1 − x 1 − x"
+  },
+  {
+   "id": "2-4",
+   "chapter": 2,
+   "number": 4,
+   "section": "2.1",
+   "subsection": "2.1.2",
+   "page": 12,
+   "pages": [
+    12
+   ],
+   "image": "ex/2-4.png",
+   "width": 990,
+   "height": 111,
+   "text": "Calculer les limites ci-dessous en levant l’indétermination par multiplication par le conjugué. √ √ √ √ √ 1+ x − 1 2x + 1 − 3 2 1 + x + x − 1 x − 5 1. lim 2. lim √ √ 3. lim 4. lim x7→ 0 x x7→ 4 x − 2 − 2 x7→ 0 x x7→ 5 x − 5"
+  },
+  {
+   "id": "2-5",
+   "chapter": 2,
+   "number": 5,
+   "section": "2.1",
+   "subsection": "2.1.2",
+   "page": 12,
+   "pages": [
+    12
+   ],
+   "image": "ex/2-5.png",
+   "width": 1032,
+   "height": 178,
+   "text": "Calculer les limites ci-dessous en levant l’indétermination par composition ou changement de variable. 2 sin(3x) sin (5x) 4x + tan(3x) 1. lim 3. lim 5. lim x7→ 0 6x x7→ 0 x 2 x7→ 0 x sin(3x − 6) 2. lim 4. lim x cot(2x) x7→ 2 2x − 4 x7→ 0"
+  },
+  {
+   "id": "2-6",
+   "chapter": 2,
+   "number": 6,
+   "section": "2.1",
+   "subsection": "2.1.2",
+   "page": 12,
+   "pages": [
+    12
+   ],
+   "image": "ex/2-6.png",
+   "width": 862,
+   "height": 197,
+   "text": "Calculer les limites ci-dessous en levant l’indétermination par comparaison. 1 2 1 1. lim x cos( ) 3. lim x sin ( ) x7→ 0 + x x7→ 0 − x 2 1 2 3 2. lim x sin( ) 4. lim 3 + |x − x − 2| cos( ) x7→ 0 − x x7→ 2 + x − 2 Limite en l’infini : sans forme indéterminée."
+  },
+  {
+   "id": "2-7",
+   "chapter": 2,
+   "number": 7,
+   "section": "2.1",
+   "subsection": "2.1.2",
+   "page": 12,
+   "pages": [
+    12
+   ],
+   "image": "ex/2-7.png",
+   "width": 984,
+   "height": 192,
+   "text": "Calculer les limites ci-dessous. √ x 2x+1 x 2 3. lim 2x x + 1 5. lim 8 + 2 − 2 − 3 1. lim +1 x7→ +∞ x7→−∞ x7→−∞ x −2 lim x + 2x + 1 4. lim 2. 2 √ x7→ +∞ x7→ +∞ 1 − x Limite en l’infini : avec forme indéterminée."
+  },
+  {
+   "id": "2-8",
+   "chapter": 2,
+   "number": 8,
+   "section": "2.1",
+   "subsection": "2.1.2",
+   "page": 12,
+   "pages": [
+    12
+   ],
+   "image": "ex/2-8.png",
+   "width": 1061,
+   "height": 175,
+   "text": "Calculer les limites ci-dessous par factorisation. 2 2x − 1 2 3x x 1. lim lim x − x x − 3x − 2 2 − 2 + 1 x7→ +∞ 4. 6. lim 8. lim x 4x x7→ +∞ 3x + 2 x7→−∞ x7→−∞ 4 3 −2 − 3x 2 − 2 · 2 2. lim x − 5x + x − 1 x7→ +∞ 3 √ 4 3 4 − 3x + x x x p 3. lim −5x + 3x − x 5. lim 7. lim 4 − 2 9. lim 1 − x − x + 1 2 x7→−∞ x7→ +∞ 2 x7→ +∞ x7→−∞ 3 − x + 4x"
+  },
+  {
+   "id": "2-9",
+   "chapter": 2,
+   "number": 9,
+   "section": "2.1",
+   "subsection": "2.1.2",
+   "page": 12,
+   "pages": [
+    12
+   ],
+   "image": "ex/2-9.png",
+   "width": 749,
+   "height": 149,
+   "text": "Calculer les limites ci-dessous par multiplication par le conjugué. √ √ p 2 p 2 1. lim x +3 − x − 4 3. lim x − 1 − x − 6 x7→ +∞ x7→ +∞ 1 q √ √ 2. lim √ √ lim x + x − x 4. x7→ +∞ 1+ x − x x7→ +∞"
+  },
+  {
+   "id": "2-10",
+   "chapter": 2,
+   "number": 10,
+   "section": "2.1",
+   "subsection": "2.1.2",
+   "page": 12,
+   "pages": [
+    12
+   ],
+   "image": "ex/2-10.png",
+   "width": 885,
+   "height": 103,
+   "text": "Calculer les limites ci-dessous par composition ou changement de variable. √ √ 3 x 2. lim 2 − x 3. lim 1 + 3 1. lim 2x sin( ) x7→−∞ x7→−∞ x7→−∞ x"
+  },
+  {
+   "id": "2-11",
+   "chapter": 2,
+   "number": 11,
+   "section": "2.1",
+   "subsection": "2.1.2",
+   "page": 12,
+   "pages": [
+    12,
+    13
+   ],
+   "image": "ex/2-11.png",
+   "width": 1032,
+   "height": 349,
+   "text": "Calculer les limites ci-dessous par comparaison. 2 x lim 7. sin(x) x + sin (x) lim 3 (2 + sin(x)) 1. 4. lim x7→ +∞ x7→−∞ x x7→ +∞ x sin(x) + cos(x) 8. lim 5 + 2 sin(x) x cos(x) x7→−∞ 5. lim 2. lim x7→−∞ 2 x7→ +∞ x x + 1 2 1 + 3 cos(x) x + cos(x) lim 2x + sin(x) lim 9. lim 3. 6. 2 x7→−∞ x7→ +∞ x +1 x7→ +∞ (x + 1) x 2 lim 3 cos(x) −2 sin(x) + 5 sin (x) 10. lim x7→−∞ 12. x+1 14. lim x7→−∞ 2 x7→−∞ x + 3 √ 3 + cos(x) lim cos(x) − x 13. lim √ 11. x7→ +∞ x7→ +∞ x"
+  },
+  {
+   "id": "2-12",
+   "chapter": 2,
+   "number": 12,
+   "section": "2.1",
+   "subsection": "2.1.2",
+   "page": 13,
+   "pages": [
+    13
+   ],
+   "image": "ex/2-12.png",
+   "width": 853,
+   "height": 337,
+   "text": "Considérons la fonction f définie sur R par : 3x + 10 si x < 0    −x + 9 si 0 ≤ x < 3  2 f (x) = 2 x − 9 si x > 3    2 si x = 3 1. Calculer les limites suivantes. (a) lim f (x) (c) lim f (x) (e) lim f (x) x7→−∞ x7→ 0 − x7→ 3 − (b) lim f (x) (d) lim f (x) (f) lim f (x) x7→ +∞ x7→ 0 + x7→ 3 + 2. f admet-elle une limite en 0 ? en 3 ? Justifier."
+  },
+  {
+   "id": "2-13",
+   "chapter": 2,
+   "number": 13,
+   "section": "2.1",
+   "subsection": "2.1.2",
+   "page": 13,
+   "pages": [
+    13
+   ],
+   "image": "ex/2-13.png",
+   "width": 840,
+   "height": 93,
+   "text": "On considère la fonction f : x 7→ 2x+1 . x−2 1. Montrer que C f possède deux asymptotes : une d’équation y = 12 et une d’équation x = −4. 2. Étudier la position relative de C f par rapport à son asymptote horizontale."
+  },
+  {
+   "id": "2-14",
+   "chapter": 2,
+   "number": 14,
+   "section": "2.1",
+   "subsection": "2.1.2",
+   "page": 13,
+   "pages": [
+    13
+   ],
+   "image": "ex/2-14.png",
+   "width": 872,
+   "height": 106,
+   "text": "Calculer les limites suivantes. |x − 2| |x − 2| |9 − x| 1. lim 2. lim 3. lim x7→ 2 2 + − 2 x − 9x + 14 x7→ 2 4 − 2x x7→ 9 x − 81"
+  },
+  {
+   "id": "2-15",
+   "chapter": 2,
+   "number": 15,
+   "section": "2.2",
+   "subsection": "2.2.1",
+   "page": 13,
+   "pages": [
+    13
+   ],
+   "image": "ex/2-15.png",
+   "width": 965,
+   "height": 213,
+   "text": "Calculer les limites ci-dessous. x x 4 x 2 1 e 1 4. lim e + x 8. lim x − 2xe + e x 1. lim x7→−∞ x7→ +∞ 11. lim e + x7→ +∞ x7→ 0 + x x 5. lim e − xe + 1 1 2x x x x7→ +∞ − 1 e lim e x−2 1 9. lim e + 2. lim 2x x x7→ 2 12. + x x 6. x7→−∞ lim e − xe + 1 x7→ 0 − x x7→−∞ 1 √ x 4 x 2 − x−2 1−x 3. lim e + x 7. lim x − 2xe + e 10. lim e 13. lim xe x7→ +∞ x7→−∞ x7→ 2 − x7→ +∞"
+  },
+  {
+   "id": "2-16",
+   "chapter": 2,
+   "number": 16,
+   "section": "2.2",
+   "subsection": "2.2.2",
+   "page": 13,
+   "pages": [
+    13,
+    14
+   ],
+   "image": "ex/2-16.png",
+   "width": 1032,
+   "height": 263,
+   "text": "Calculer les limites ci-dessous. 1. lim ln(3 − 4x) 5. lim 5x ln(x) − 4x + 1 2 2 ln(1 + x) x7→−∞ x7→ +∞ 9. lim x7→ +∞ 3 x 2. lim x ln(x) − x lim ln(3 − 4x) 3 2 2 − lim x ln(x) + 10. x7→ 34 6. + x7→ +∞ x7→ 0 x 2 − x (x − 1) ln(x − 1) lim ln( ) ln(x − 3) 11. lim 1 3. 2 x7→−1 x +1 7. (1 − x ) + lim + 3x x7→ 1 + x7→ 3 + x − 3 2 − x ln(x) + 2 4. lim ln( ) lim ln(x) − 3x 12. lim 8. 2 x7→ 2 − x +1 x7→ +∞ x7→ +∞ ln(x) − 4"
+  },
+  {
+   "id": "2-17",
+   "chapter": 2,
+   "number": 17,
+   "section": "2.3",
+   "subsection": null,
+   "page": 14,
+   "pages": [
+    14
+   ],
+   "image": "ex/2-17.png",
+   "width": 1031,
+   "height": 240,
+   "text": "1. Soit f la fonction définie sur R par f (x) = . La fonction f est-elle continue 1 si x ≥ 1 en 1 ? 1 + x si x ̸ = 1 \u001a 2 2. Soit f la fonction définie sur R par f (x) = . La fonction f est-elle continue en 1 ? 1 si x = 1 1 + sin(x) si x < 0   3. Soit f la fonction définie sur R par f (x) = 1 si x = 0 . La fonction f est-elle continue en 0 ?  cos(x) si x > 0  1"
+  },
+  {
+   "id": "2-18",
+   "chapter": 2,
+   "number": 18,
+   "section": "2.3",
+   "subsection": null,
+   "page": 14,
+   "pages": [
+    14
+   ],
+   "image": "ex/2-18.png",
+   "width": 1031,
+   "height": 93,
+   "text": " 2 x − 9 Exercice 18. Soit f la fonction définie par f (x) = . Déterminer l’ensemble de continuité x +2 si − 2 ≤ x ≤ 2   3x − 2 si x > 2 de f ."
+  },
+  {
+   "id": "2-19",
+   "chapter": 2,
+   "number": 19,
+   "section": "2.3",
+   "subsection": null,
+   "page": 14,
+   "pages": [
+    14
+   ],
+   "image": "ex/2-19.png",
+   "width": 881,
+   "height": 153,
+   "text": "Déterminer l’ensemble de continuité des fonctions ci-dessous. 5 x x +1 1 1. f (x) = x − 3 + 7 3. 5. f (x) = tan( ) 2 x − 5x − 6 x x − 1 √ 2. f (x) = x 2 − 7x + 12 f (x) = 1 + 2 f (x) = 1 x(x + 1)(x − 4) 4. 6. 2 x"
+  },
+  {
+   "id": "2-20",
+   "chapter": 2,
+   "number": 20,
+   "section": "2.3",
+   "subsection": null,
+   "page": 14,
+   "pages": [
+    14,
+    15
+   ],
+   "image": "ex/2-20.png",
+   "width": 1031,
+   "height": 56,
+   "text": "Soit f la fonction définie par l’expression f (x) = . Pour quelles valeurs de m, g est-elle 2 x + 3x − m continue sur R ?"
+  },
+  {
+   "id": "2-21",
+   "chapter": 2,
+   "number": 21,
+   "section": "2.4",
+   "subsection": null,
+   "page": 15,
+   "pages": [
+    15
+   ],
+   "image": "ex/2-21.png",
+   "width": 553,
+   "height": 310,
+   "text": "Sachant que la courbe représente la fonction f , que vaut f (1) + lim f (x) ? x7→ 1 A) 10 B) 8 C) 6 D) 4 E) 1"
+  },
+  {
+   "id": "2-22",
+   "chapter": 2,
+   "number": 22,
+   "section": "2.4",
+   "subsection": null,
+   "page": 15,
+   "pages": [
+    15
+   ],
+   "image": "ex/2-22.png",
+   "width": 520,
+   "height": 345,
+   "text": "Sachant que lim f (x) = 3 quelle courbe x7→ 1 peut représenter la fonction f ? A) B) C) D) E)"
+  },
+  {
+   "id": "2-23",
+   "chapter": 2,
+   "number": 23,
+   "section": "2.4",
+   "subsection": null,
+   "page": 15,
+   "pages": [
+    15
+   ],
+   "image": "ex/2-23.png",
+   "width": 553,
+   "height": 409,
+   "text": "Sachant que la courbe ci-dessous représente la fonction f , quelle limite est fausse ? A) lim f (x) = 0 x7→−2 B) lim f (x) n’existe pas x7→−1 C) lim f (x) = 2 x7→ 0 D) lim f (x) = 1 x7→ 1 E) lim f (x) = 1 x7→ 2"
+  },
+  {
+   "id": "2-24",
+   "chapter": 2,
+   "number": 24,
+   "section": "2.4",
+   "subsection": null,
+   "page": 15,
+   "pages": [
+    15
+   ],
+   "image": "ex/2-24.png",
+   "width": 520,
+   "height": 356,
+   "text": "Sachant que la courbe ci-dessous représente la fonction f , si les limites de f en −1,0,1,2,3 et 4 existent, que vaut la somme de ces limites ? A) 5 B) 6 C) 7 D) 8 E) 9"
+  },
+  {
+   "id": "2-25",
+   "chapter": 2,
+   "number": 25,
+   "section": "2.4",
+   "subsection": null,
+   "page": 15,
+   "pages": [
+    15
+   ],
+   "image": "ex/2-25.png",
+   "width": 553,
+   "height": 461,
+   "text": "Parmi les égalités proposées ci-dessous, la- quelle ou lesquelles sont fausses ? 1. lim f (x) = 1 3. f (2) = 3 x7→ 2 − 2. lim f (x) = 2 4. lim f (x) = 3 x7→ 2 + x7→ 2 A) 1 B) 2 C) 3 D) 4 E) 2 et 4 Réponses : 1.(A) - 2.(B) - 3.(D) - 4.(D) - 5.(D) - 6.(B)"
+  },
+  {
+   "id": "2-26",
+   "chapter": 2,
+   "number": 26,
+   "section": "2.4",
+   "subsection": null,
+   "page": 15,
+   "pages": [
+    15
+   ],
+   "image": "ex/2-26.png",
+   "width": 520,
+   "height": 312,
+   "text": "Calculer la somme suivante : lim f (x) + lim f (x) + lim f (x) x7→ a + x7→ b − x7→ c + A) −2 B) −1 C) 0 D) 1 E) 3"
+  },
+  {
+   "id": "2-27",
+   "chapter": 2,
+   "number": 27,
+   "section": "2.4",
+   "subsection": null,
+   "page": 16,
+   "pages": [
+    16
+   ],
+   "image": "ex/2-27.png",
+   "width": 553,
+   "height": 95,
+   "text": "lim = x7→ 0 2 x − x + 3 A) 6 B) 4 C) 3 D) 2 E) 1"
+  },
+  {
+   "id": "2-28",
+   "chapter": 2,
+   "number": 28,
+   "section": "2.4",
+   "subsection": null,
+   "page": 16,
+   "pages": [
+    16
+   ],
+   "image": "ex/2-28.png",
+   "width": 466,
+   "height": 95,
+   "text": "lim = x7→ 0 2 x + x + 1 A) 5 B) 4 C) 3 D) 2 E) 1"
+  },
+  {
+   "id": "2-29",
+   "chapter": 2,
+   "number": 29,
+   "section": "2.4",
+   "subsection": null,
+   "page": 16,
+   "pages": [
+    16
+   ],
+   "image": "ex/2-29.png",
+   "width": 553,
+   "height": 96,
+   "text": "2 Exercice 29. lim 4x − 3x + 1 = x7→−2 A) −21 B) −9 C) 23 D) 29 E) 33"
+  },
+  {
+   "id": "2-30",
+   "chapter": 2,
+   "number": 30,
+   "section": "2.4",
+   "subsection": null,
+   "page": 16,
+   "pages": [
+    16
+   ],
+   "image": "ex/2-30.png",
+   "width": 475,
+   "height": 96,
+   "text": "lim = x7→ 4 x + 2 A) −1 B) 0 C) 1 D) 2 E) 4"
+  },
+  {
+   "id": "2-31",
+   "chapter": 2,
+   "number": 31,
+   "section": "2.4",
+   "subsection": null,
+   "page": 16,
+   "pages": [
+    16
+   ],
+   "image": "ex/2-31.png",
+   "width": 553,
+   "height": 137,
+   "text": "f (x) = Que vaut 4x − 2 si x < 2 lim f (x) ? x7→ 2 − A) −10 B) −8 C) 6 D) 8 E) 10"
+  },
+  {
+   "id": "2-32",
+   "chapter": 2,
+   "number": 32,
+   "section": "2.4",
+   "subsection": null,
+   "page": 16,
+   "pages": [
+    16
+   ],
+   "image": "ex/2-32.png",
+   "width": 522,
+   "height": 252,
+   "text": "f (x) = 3x + 1 si x ≤ 2 Choisir la bonne réponse. A) lim f (x) = 6 B) lim f (x) = 10 C) lim f (x) = 7 x7→ 2 + x7→ 3 + x7→ 2 D) lim f (x) = 3 E) lim f (x) = 7 x7→ 1 − x7→ (−2) − 2"
+  },
+  {
+   "id": "2-33",
+   "chapter": 2,
+   "number": 33,
+   "section": "2.4",
+   "subsection": null,
+   "page": 16,
+   "pages": [
+    16
+   ],
+   "image": "ex/2-33.png",
+   "width": 553,
+   "height": 170,
+   "text": "lim − lim x7→ 0 + x x7→ 0 − |x| A) −1 B) 0 C) 1 D) 2 E) 3 2"
+  },
+  {
+   "id": "2-34",
+   "chapter": 2,
+   "number": 34,
+   "section": "2.4",
+   "subsection": null,
+   "page": 16,
+   "pages": [
+    16
+   ],
+   "image": "ex/2-34.png",
+   "width": 474,
+   "height": 95,
+   "text": "lim x7→ 1 + |x − 1| A) −1 B) 0 C) 1 D) 2 E) 3"
+  },
+  {
+   "id": "2-35",
+   "chapter": 2,
+   "number": 35,
+   "section": "2.4",
+   "subsection": null,
+   "page": 16,
+   "pages": [
+    16
+   ],
+   "image": "ex/2-35.png",
+   "width": 553,
+   "height": 97,
+   "text": "lim + |x| x7→ 2 − |x − 2| A) −4 B) −2 C) 2 D) 4 E) 6"
+  },
+  {
+   "id": "2-36",
+   "chapter": 2,
+   "number": 36,
+   "section": "2.4",
+   "subsection": null,
+   "page": 16,
+   "pages": [
+    16
+   ],
+   "image": "ex/2-36.png",
+   "width": 522,
+   "height": 170,
+   "text": "lim − x +3 x7→ 6 + x − 6 A) −3 B) −2 C) −1 D) 0 E) 1 2"
+  },
+  {
+   "id": "2-37",
+   "chapter": 2,
+   "number": 37,
+   "section": "2.4",
+   "subsection": null,
+   "page": 16,
+   "pages": [
+    16
+   ],
+   "image": "ex/2-37.png",
+   "width": 553,
+   "height": 95,
+   "text": "lim x7→ 3 − |3 − x| A) −1 B) 0 C) 1 D) 2 E) 3"
+  },
+  {
+   "id": "2-38",
+   "chapter": 2,
+   "number": 38,
+   "section": "2.4",
+   "subsection": null,
+   "page": 16,
+   "pages": [
+    16
+   ],
+   "image": "ex/2-38.png",
+   "width": 480,
+   "height": 97,
+   "text": "lim − x +3 x7→ 3 + |x − 3| A) −5 B) 0 C) 1 D) 5 E) 10"
+  },
+  {
+   "id": "2-39",
+   "chapter": 2,
+   "number": 39,
+   "section": "2.4",
+   "subsection": null,
+   "page": 16,
+   "pages": [
+    16
+   ],
+   "image": "ex/2-39.png",
+   "width": 553,
+   "height": 233,
+   "text": "lim − 2 x7→ 1 2x − 2 A) −1 B) 0 C) 1 D) 14 E) − 14 Réponses : 24.(D) - 25.(C) - 26.(C) - 27.(B) - 28.(C) - 29.(C) 36.(A) - 37.(B)"
+  },
+  {
+   "id": "2-40",
+   "chapter": 2,
+   "number": 40,
+   "section": "2.4",
+   "subsection": null,
+   "page": 16,
+   "pages": [
+    16
+   ],
+   "image": "ex/2-40.png",
+   "width": 522,
+   "height": 209,
+   "text": "lim π x7→ 3 cos(x) √ √ √ √ A) − 3 B) 0 C) 3 D) 2 3 E) 3 3 - 30.(D) - 31.(D) - 32.(B) - 33.(B) - 34.(A) - 35.(D) -"
+  },
+  {
+   "id": "2-41",
+   "chapter": 2,
+   "number": 41,
+   "section": "2.4",
+   "subsection": null,
+   "page": 17,
+   "pages": [
+    17
+   ],
+   "image": "ex/2-41.png",
+   "width": 553,
+   "height": 98,
+   "text": "lim x7→ 0 sin(x) + cos(x) A) −1 B) − 12 C) 0 D) 12 E) 1"
+  },
+  {
+   "id": "2-42",
+   "chapter": 2,
+   "number": 42,
+   "section": "2.4",
+   "subsection": null,
+   "page": 17,
+   "pages": [
+    17
+   ],
+   "image": "ex/2-42.png",
+   "width": 404,
+   "height": 138,
+   "text": "lim π π x7→ 6 − x 3 √ √ (1− 3) A) 0 B) 3 − 1 C) 2π √ 3(1+ 3) π D) E) π 3"
+  },
+  {
+   "id": "2-44",
+   "chapter": 2,
+   "number": 44,
+   "section": "2.4",
+   "subsection": null,
+   "page": 17,
+   "pages": [
+    17
+   ],
+   "image": "ex/2-44.png",
+   "width": 522,
+   "height": 176,
+   "text": "lim sin(x) cos(x) tan(2x) −π x7→ 3 √ A) 3 B) −3 C) 2 D) 4 E) 2 3 −3 1 2"
+  },
+  {
+   "id": "2-43",
+   "chapter": 2,
+   "number": 43,
+   "section": "2.4",
+   "subsection": null,
+   "page": 17,
+   "pages": [
+    17
+   ],
+   "image": "ex/2-43.png",
+   "width": 553,
+   "height": 100,
+   "text": "lim −π tan(−5x) x7→ 4 √ √ √ A) 0 B) 2 C) 2 D) − E) − 2 2 √ 1 2"
+  },
+  {
+   "id": "2-45",
+   "chapter": 2,
+   "number": 45,
+   "section": "2.4",
+   "subsection": null,
+   "page": 17,
+   "pages": [
+    17
+   ],
+   "image": "ex/2-45.png",
+   "width": 553,
+   "height": 121,
+   "text": "lim 2 sin(x) 7π x7→ 6 A) −1 B) 0 C) 1 D) − 12 E) 12"
+  },
+  {
+   "id": "2-46",
+   "chapter": 2,
+   "number": 46,
+   "section": "2.4",
+   "subsection": null,
+   "page": 17,
+   "pages": [
+    17
+   ],
+   "image": "ex/2-46.png",
+   "width": 522,
+   "height": 184,
+   "text": "lim x7→−1 x + 1 A) −2 B) −1 C) 0 D) 1 E) 2 2"
+  },
+  {
+   "id": "2-47",
+   "chapter": 2,
+   "number": 47,
+   "section": "2.4",
+   "subsection": null,
+   "page": 17,
+   "pages": [
+    17
+   ],
+   "image": "ex/2-47.png",
+   "width": 553,
+   "height": 172,
+   "text": "lim x7→ 2 2 x − 7x + 10 A) B) C) 27 D) 32 E) −3 −2 2 2 3 3 3 2"
+  },
+  {
+   "id": "2-48",
+   "chapter": 2,
+   "number": 48,
+   "section": "2.4",
+   "subsection": null,
+   "page": 17,
+   "pages": [
+    17
+   ],
+   "image": "ex/2-48.png",
+   "width": 522,
+   "height": 169,
+   "text": "lim x7→ 3 2 −x + 14x − 33 A) 12 B) 3 C) 0 D) − 12 E) − 13 1 2"
+  },
+  {
+   "id": "2-49",
+   "chapter": 2,
+   "number": 49,
+   "section": "2.4",
+   "subsection": null,
+   "page": 17,
+   "pages": [
+    17
+   ],
+   "image": "ex/2-49.png",
+   "width": 553,
+   "height": 95,
+   "text": "lim x7→ 0 2 x − 2x A) −4 B) −3 C) −2 D) −1 E) 0"
+  },
+  {
+   "id": "2-50",
+   "chapter": 2,
+   "number": 50,
+   "section": "2.4",
+   "subsection": null,
+   "page": 17,
+   "pages": [
+    17
+   ],
+   "image": "ex/2-50.png",
+   "width": 467,
+   "height": 95,
+   "text": "lim x7→ 2 2 2x − 7x + 6 A) 4 B) 5 C) 6 D) 7 E) 8"
+  },
+  {
+   "id": "2-51",
+   "chapter": 2,
+   "number": 51,
+   "section": "2.4",
+   "subsection": null,
+   "page": 17,
+   "pages": [
+    17
+   ],
+   "image": "ex/2-51.png",
+   "width": 553,
+   "height": 246,
+   "text": "En quelles valeurs f est-elle discontinue ? A) −4, 4 B) 2, 3, 1 C) −4, 0, 4, 5 D) −4, 0, 4 E) 2, 3, 1, −2"
+  },
+  {
+   "id": "2-52",
+   "chapter": 2,
+   "number": 52,
+   "section": "2.4",
+   "subsection": null,
+   "page": 17,
+   "pages": [
+    17
+   ],
+   "image": "ex/2-52.png",
+   "width": 467,
+   "height": 237,
+   "text": "En combien de valeurs réelles  x si x ≥ 1  2 x − 4 f (x) = x + 1  si x < 1 2 x − 9 est-elle discontinue ? A) 6 B) 5 C) 4 D) 3 E) 2"
+  },
+  {
+   "id": "2-54",
+   "chapter": 2,
+   "number": 54,
+   "section": "2.4",
+   "subsection": null,
+   "page": 17,
+   "pages": [
+    17
+   ],
+   "image": "ex/2-54.png",
+   "width": 517,
+   "height": 135,
+   "text": "Sachant que f (x) = 2x − 4 si x ≤ a est continue sur R que vaut a ? A) −5 B) −3 C) 2 D) 3 E) 5"
+  },
+  {
+   "id": "2-53",
+   "chapter": 2,
+   "number": 53,
+   "section": "2.4",
+   "subsection": null,
+   "page": 17,
+   "pages": [
+    17
+   ],
+   "image": "ex/2-53.png",
+   "width": 553,
+   "height": 201,
+   "text": "En quelle valeur f (x) = admet 2 x − 5x + 4 une limite et y est discontinue ? A) −4 B) −2 C) −1 D) 1 E) 4 Réponses : 38.(E) - 39.(D) - 40.(A) - 41.(D) - 42(A) -"
+  },
+  {
+   "id": "2-55",
+   "chapter": 2,
+   "number": 55,
+   "section": "2.5",
+   "subsection": "2.5.1",
+   "page": 18,
+   "pages": [
+    18
+   ],
+   "image": "ex/2-55.png",
+   "width": 874,
+   "height": 144,
+   "text": "Justifier les limites ci-dessous à l’aide la définition. 1 1 1. lim x = 1 3. lim 2x − 3 = 2 x7→ 1 x7→ 1 5. lim = x7→ 2 x 2 √ √ 2. lim 3x = 6 4. lim x = 4 6. lim x = 3 2 x7→ 2 x7→ 2 x7→ 3"
+  },
+  {
+   "id": "2-56",
+   "chapter": 2,
+   "number": 56,
+   "section": "2.5",
+   "subsection": "2.5.2",
+   "page": 18,
+   "pages": [
+    18,
+    19
+   ],
+   "image": "ex/2-56.png",
+   "width": 915,
+   "height": 140,
+   "text": "Donner une fonction équivalente en a de la forme x pour chaque fonction f ci-dessous. n 1. f (x) = x + 1 en a = +∞ 3. f (x) = sin(x) en a = 0 2 2 x +1 2. en 4. f (x) = tan (x) en a = 0 f (x) = a = +∞ 4 x"
+  },
+  {
+   "id": "3-1",
+   "chapter": 3,
+   "number": 1,
+   "section": "3.1",
+   "subsection": "3.1.1",
+   "page": 19,
+   "pages": [
+    19
+   ],
+   "image": "ex/3-1.png",
+   "width": 1031,
+   "height": 227,
+   "text": "Soit f la fonction définie sur R par l’expression f (x) = x et soit h un nombre réel différent de 0. 2 1. Écrire le taux d’accroissement τ 1,1+h (f ) de f entre 1 et 1 + h. 2. Justifier que τ 1,1+h (f ) = 2 + h. 3. En déduire le nombre dérivé f (1). ′ 4. Reprendre les questions précédentes en remplaçant 1 par un nombre réel quelconque a, puis en déduire la fonction dérivée de f (x) = x . 2 3 1 5. Reprendre les questions précédentes avec f (x) = x et f (x) = . x"
+  },
+  {
+   "id": "3-2",
+   "chapter": 3,
+   "number": 2,
+   "section": "3.1",
+   "subsection": "3.1.1",
+   "page": 19,
+   "pages": [
+    19
+   ],
+   "image": "ex/3-2.png",
+   "width": 930,
+   "height": 68,
+   "text": "1. Justifier que le nombre dérivé de f (x) = |x| en 0 n’existe pas à l’aide de la définition. √ 2. Justifier que le nombre dérivé de f (x) = x en 0 n’existe pas à l’aide de la définition."
+  },
+  {
+   "id": "3-3",
+   "chapter": 3,
+   "number": 3,
+   "section": "3.1",
+   "subsection": "3.1.2",
+   "page": 19,
+   "pages": [
+    19
+   ],
+   "image": "ex/3-3.png",
+   "width": 1031,
+   "height": 284,
+   "text": "Soit f une fonction dont la courbe représentative est tracée ci-dessous ainsi que certaines de ces tangentes. Déterminer f (a), f (a) et l’équation de la tangente en a ′ dans chacun des cas suivants : 1. a = −3, 5 3. a = −1 2. a = −2 4. a = 2"
+  },
+  {
+   "id": "3-4",
+   "chapter": 3,
+   "number": 4,
+   "section": "3.1",
+   "subsection": "3.1.2",
+   "page": 19,
+   "pages": [
+    19
+   ],
+   "image": "ex/3-4.png",
+   "width": 954,
+   "height": 283,
+   "text": "Soit la fonction f définie par f (x) = x dont la courbe représentative est donnée ci-dessous : 2 1. Calculer le nombre dérivé de f en 1. 2. Tracer sa tangente au point d’abscisse 1. 3. Calculer le nombre dérivé de f en −2. 4. Tracer sa tangente au point d’abscisse −2."
+  },
+  {
+   "id": "3-5",
+   "chapter": 3,
+   "number": 5,
+   "section": "3.1",
+   "subsection": "3.1.2",
+   "page": 19,
+   "pages": [
+    19,
+    20
+   ],
+   "image": "ex/3-5.png",
+   "width": 1032,
+   "height": 268,
+   "text": "Soit f une fonction dont la représentation graphique est donnée ci-dessous. Déterminer les valeurs en lesquelles la fonction f n’est pas dérivable."
+  },
+  {
+   "id": "3-6",
+   "chapter": 3,
+   "number": 6,
+   "section": "3.2",
+   "subsection": "3.2.1",
+   "page": 20,
+   "pages": [
+    20
+   ],
+   "image": "ex/3-6.png",
+   "width": 1020,
+   "height": 264,
+   "text": "(Somme, différence et multiplication par un scalaire de fonctions puissances). ′ ′ ′ Propriété. (f + λg) (x) = f (x) + λg (x) (λ ∈ R) Calculer la fonction dérivée f de chacune des fonctions f ci-dessous : ′ 7 5 1 1. f (x) = x + 3x − 6 4. f (x) = 6x + 4x + 2x 7. f (x) = 4 2 2 2 √ x x √ √ 3 1 2 2. f (x) = 6x − x 5. f (x) = x + x + x 8. f (x) = 3 3 2 √ x x 3 2 √ √ 3 x −x +1 3 √ x 3. f (x) = 6. f (x) = x − 2 x + 5 9. f (x) = 2 √ 5 x"
+  },
+  {
+   "id": "3-7",
+   "chapter": 3,
+   "number": 7,
+   "section": "3.2",
+   "subsection": "3.2.1",
+   "page": 20,
+   "pages": [
+    20
+   ],
+   "image": "ex/3-7.png",
+   "width": 1020,
+   "height": 176,
+   "text": "(Produit de fonctions). ′ ′ ′ Propriété. (f g) (x) = f (x)g(x) + f (x)g (x) Calculer la fonction dérivée f de chacune des fonctions f ci-dessous : ′ 1. f (x) = (1 + 4x )(1 + 2x ) 2. f (x) = x(2x − 1)(3x + 2) 3. f (x) = (2x − 1)(x − 6x + 3) 3 2 2"
+  },
+  {
+   "id": "3-8",
+   "chapter": 3,
+   "number": 8,
+   "section": "3.2",
+   "subsection": "3.2.1",
+   "page": 20,
+   "pages": [
+    20
+   ],
+   "image": "ex/3-8.png",
+   "width": 1020,
+   "height": 208,
+   "text": "(Quotient de fonctions). ′ ′ ′ f (x)g(x)−f (x)g (x) Propriété. ( fg ) (x) = g(x) 2 Calculer la fonction dérivée f de chacune des fonctions f ci-dessous : ′ 4 1 − x 3 3 2x t u + 2 f (x) = 2. f (x) = f (t) = f (u) = 1. 3. 4. 2 1+ x 2 2 4 − x 1 + t u − u − 2"
+  },
+  {
+   "id": "3-9",
+   "chapter": 3,
+   "number": 9,
+   "section": "3.2",
+   "subsection": "3.2.1",
+   "page": 20,
+   "pages": [
+    20
+   ],
+   "image": "ex/3-9.png",
+   "width": 1020,
+   "height": 224,
+   "text": "(Composée de fonctions). ′ ′ ′ Propriété. (f ◦ g) (x) = f (g(x))g (x) Calculer la fonction dérivée f de chacune des fonctions f ci-dessous : ′ √ √ √ 1. f (x) = (2x − 3) 3. f (x) = x + 9 5. f (x) = (1 + x) 7. f (x) = x + x 2 2 2 3 3 p √ 3 √ q 1+x 2. f (x) = (x + 1) 4. f (x) = x + x + 1 6. f (x) = (1 + x) 1 − x 8. 1−x 2 5 2 f (x) ="
+  },
+  {
+   "id": "3-10",
+   "chapter": 3,
+   "number": 10,
+   "section": "3.2",
+   "subsection": "3.2.1",
+   "page": 20,
+   "pages": [
+    20,
+    21
+   ],
+   "image": "ex/3-10.png",
+   "width": 1016,
+   "height": 107,
+   "text": "(Fonctions trigonométriques). Calculer la fonction dérivée f de chacune des fonctions f ci-dessous : ′ 1. f (x) = sin (x) 3. f (x) = tan(2x + 3) 5. f (x) = cot (5x) 2 2 2. f (x) = 2 sin(x) + cos(3x) 4. f (x) = sin(2x) cos(3x) 6. f (x) = sin(cos(x))"
+  },
+  {
+   "id": "3-11",
+   "chapter": 3,
+   "number": 11,
+   "section": "3.2",
+   "subsection": "3.2.1",
+   "page": 21,
+   "pages": [
+    21
+   ],
+   "image": "ex/3-11.png",
+   "width": 1030,
+   "height": 147,
+   "text": "(Fonctions trigonométriques inverses). Calculer la fonction dérivée f de chacune des fonctions f ci- ′ dessous : 1. f (x) = arcsin(2x) 3. f (x) = arctan(x + 1) 5. f (x) = arccos(x ) 2 2 2 2x arccos(x) 2. f (x) = arcsin (x) 4. f (x) = arctan( 1−x 2 ) 6. f (x) = x"
+  },
+  {
+   "id": "3-12",
+   "chapter": 3,
+   "number": 12,
+   "section": "3.2",
+   "subsection": "3.2.1",
+   "page": 21,
+   "pages": [
+    21
+   ],
+   "image": "ex/3-12.png",
+   "width": 980,
+   "height": 147,
+   "text": "Étudier la dérivabilité en a de chacune des fonctions f ci-dessous : 1. En a = −2 pour 2. En a = 2 pour 3. En a = 1 pour 2 \u001a 2 ( √ 3 −x si x < −2 x si x < 2 x x < 1 \u001a 2 f (x) = f (x) = si 3 . x −2x x ≥ 2 f (x) = 1 si x ≥ −2 si √ x ≥ 1 3 x si"
+  },
+  {
+   "id": "3-13",
+   "chapter": 3,
+   "number": 13,
+   "section": "3.2",
+   "subsection": "3.2.2",
+   "page": 21,
+   "pages": [
+    21
+   ],
+   "image": "ex/3-13.png",
+   "width": 1030,
+   "height": 117,
+   "text": "Déterminer l’équation de la tangente à C f au point d’abscisse a pour chacune des fonctions f ci-dessous : 1. f (x) = x 2 en a = 1. 3. f (x) = 2x − 2x − 1 en a = 1. 5. f (x) = sin (3x) en a = 3 1 3 2 2 π √ 2. f (x) = (x −2x)(1+x) en a = 2. 4. f (x) = 1 − 4x en a = −1. 6. f (x) = arctan(2x) en a = 3 3 3"
+  },
+  {
+   "id": "3-14",
+   "chapter": 3,
+   "number": 14,
+   "section": "3.3",
+   "subsection": "3.3.1",
+   "page": 21,
+   "pages": [
+    21
+   ],
+   "image": "ex/3-14.png",
+   "width": 998,
+   "height": 121,
+   "text": "Déterminer la dérivée de chacune des fonctions suivantes : 1. f (x) = xe 3. h(x) = x e 5. j(x) = ln(x − x − 2) 7. l(x) = (x + 2)e x 2 x+1 2 2 2x 2. g(x) = (x − 1)e 4. t(x) = ln(x + 1) 6. k(x) = ln( x−3 ) 8. m(x) = x 2x+1"
+  },
+  {
+   "id": "3-15",
+   "chapter": 3,
+   "number": 15,
+   "section": "3.4",
+   "subsection": null,
+   "page": 21,
+   "pages": [
+    21,
+    22
+   ],
+   "image": "ex/3-15.png",
+   "width": 998,
+   "height": 137,
+   "text": "Déterminer les extrema et leurs natures pour chacune des fonctions ci-dessous. 2 1 x−1 √ a) f (x) = −x + 3x − 2 d) f (x) = x+1 f) f (x) = x 2 −4 h) f (x) = (x − 1) x b) f (x) = x + x − x x 3 2 √ e + 1 c) f (x) = x − 4x e) f (x) = g) f (x) = x − 3 i) 4 2 2x−3 f (x) = 4−x x e + 2"
+  },
+  {
+   "id": "3-16",
+   "chapter": 3,
+   "number": 16,
+   "section": "3.5",
+   "subsection": null,
+   "page": 22,
+   "pages": [
+    22
+   ],
+   "image": "ex/3-16.png",
+   "width": 867,
+   "height": 181,
+   "text": "On considère la fonction f : x 7→ x 2 −4 définie sur ] − ∞ ; −2[ ∪ ]−2 ; 2[ ∪ ]2 ; +∞[. 2x 1. Montrer que f possède une asymptote horizontale et préciser son équation. 2. Calculer les limites à droite et à gauche de f en 2. La courbe f possède-t-elle une asymptote ? si oui, préciser son équation. 3. La courbe f possède-t-elle une autre asymptote verticale ? Justifier. 4. Dresser le tableau de variation de f . 5. En déduire une allure de la courbe f ."
+  },
+  {
+   "id": "3-17",
+   "chapter": 3,
+   "number": 17,
+   "section": "3.5",
+   "subsection": null,
+   "page": 22,
+   "pages": [
+    22
+   ],
+   "image": "ex/3-17.png",
+   "width": 800,
+   "height": 130,
+   "text": "Soit la fonction f définie par l’expression f (x) = ln(x) − (1 + e) ln(x) + e. 2 1. Déterminer la tableau de variations de f . 2. En déduire le nombre d’antécédents de 0 par f . 3. Retrouver la réponse à la question précédente en résolvant une équation."
+  },
+  {
+   "id": "3-18",
+   "chapter": 3,
+   "number": 18,
+   "section": "3.5",
+   "subsection": null,
+   "page": 22,
+   "pages": [
+    22
+   ],
+   "image": "ex/3-18.png",
+   "width": 1032,
+   "height": 183,
+   "text": "Soit f la fonction définie par f (x) = x + 3 + e x +1 pour x ∈ R. On note C f sa courbe représentative 2 dans un repère. 1. Déterminer l’expression de f (x). ′ 2. Déterminer le sens de variation de f . 3. C f admet-elle une tangente horizontale ? 4. Étudier la position relative de C f et de la droite (d) d’équation y = x + 3. 5. Tracer (d) et C f dans un repère."
+  },
+  {
+   "id": "3-19",
+   "chapter": 3,
+   "number": 19,
+   "section": "3.5",
+   "subsection": null,
+   "page": 22,
+   "pages": [
+    22
+   ],
+   "image": "ex/3-19.png",
+   "width": 888,
+   "height": 238,
+   "text": "Soit la fonction f définie par, x x −xe + e − e f (x) = x e On note C f sa courbe représentative dans un repère. 1. Déterminer les coordonnées du point d’intersection de C f avec l’axe des ordonnées. 2. Déterminer une expression de f (x) . ′ 3. Étudier les variations de f . 4. Soit (d) la droite d’équation y = −x + 1. Étudier la position relative de C f et (d) dans un repère."
+  },
+  {
+   "id": "3-20",
+   "chapter": 3,
+   "number": 20,
+   "section": "3.5",
+   "subsection": null,
+   "page": 22,
+   "pages": [
+    22
+   ],
+   "image": "ex/3-20.png",
+   "width": 1032,
+   "height": 280,
+   "text": "Soit la fonction f définie sur R par f (x) = ln(e + 1), et soit C sa représentation graphique. −x 1. Justifier que f est bien définie sur R. 2. a) Étudier les limites de f aux bornes de son ensemble de définition. b) En déduire l’existence d’une asymptote. 3. a) Déterminer la fonction dérivée de f . b) En déduire le sens de variation de f . 4. a) Montrer que, pour tout x ∈ R, f (x) = −x + ln(1 + e ). x b) Soit la droite (d) d’équation y = −x. Déterminer la limite de f (x) + x en −∞ et en déduire une interprétation graphique. c) Étudier la position relative de C et de (d)."
+  },
+  {
+   "id": "3-21",
+   "chapter": 3,
+   "number": 21,
+   "section": "3.6",
+   "subsection": "3.6.1",
+   "page": 23,
+   "pages": [
+    23
+   ],
+   "image": "ex/3-21.png",
+   "width": 1030,
+   "height": 68,
+   "text": "1. Parmi les triangles rectangle d’hypoténuse 3, déterminer les dimensions de celui d’aire maximale. 2. Généraliser votre résultat aux triangles d’hypoténuse de longueur a."
+  },
+  {
+   "id": "3-22",
+   "chapter": 3,
+   "number": 22,
+   "section": "3.6",
+   "subsection": "3.6.1",
+   "page": 23,
+   "pages": [
+    23
+   ],
+   "image": "ex/3-22.png",
+   "width": 1030,
+   "height": 99,
+   "text": "1. Déterminer les dimensions du rectangle de périmètre maximal inscrit dans un cercle de rayon 1. 2. Déterminer les dimensions du rectangle d’aire maximale inscrit dans un cercle de rayon 1. 3. Généraliser les résultats obtenus au deux questions précédentes au cas d’un cercle de rayon R."
+  },
+  {
+   "id": "3-23",
+   "chapter": 3,
+   "number": 23,
+   "section": "3.6",
+   "subsection": "3.6.1",
+   "page": 23,
+   "pages": [
+    23
+   ],
+   "image": "ex/3-23.png",
+   "width": 1031,
+   "height": 122,
+   "text": "1. Déterminer les dimensions du triangle rectangle de périmètre maximal inscrit dans un cercle de rayon 1. 2. Déterminer les dimensions du triangle rectangle d’aire maximale inscrit dans un cercle de rayon 1. 3. Généraliser les résultats obtenus au deux questions précédentes au cas d’un cercle de rayon R."
+  },
+  {
+   "id": "3-24",
+   "chapter": 3,
+   "number": 24,
+   "section": "3.6",
+   "subsection": "3.6.1",
+   "page": 23,
+   "pages": [
+    23
+   ],
+   "image": "ex/3-24.png",
+   "width": 1031,
+   "height": 123,
+   "text": "1. Déterminer les dimensions du triangle isocèle de périmètre maximal inscrit dans un cercle de rayon 1. 2. Déterminer les dimensions du triangle isocèle d’aire maximale inscrit dans un cercle de rayon 1. 3. Généraliser les résultats obtenus au deux questions précédentes au cas d’un cercle de rayon R."
+  },
+  {
+   "id": "3-25",
+   "chapter": 3,
+   "number": 25,
+   "section": "3.6",
+   "subsection": "3.6.1",
+   "page": 23,
+   "pages": [
+    23
+   ],
+   "image": "ex/3-25.png",
+   "width": 1031,
+   "height": 170,
+   "text": "1. Déterminer les dimensions du triangle isocèle de périmètre minimal circonscrit à un cercle de rayon 1. 2. Déterminer les dimensions du triangle isocèle d’aire minimale circonscrit à un cercle de rayon 1. 3. Généraliser les résultats obtenus au deux questions précédentes au cas d’un cercle de rayon R. En trois dimensions."
+  },
+  {
+   "id": "3-26",
+   "chapter": 3,
+   "number": 26,
+   "section": "3.6",
+   "subsection": "3.6.1",
+   "page": 23,
+   "pages": [
+    23,
+    24
+   ],
+   "image": "ex/3-26.png",
+   "width": 1032,
+   "height": 160,
+   "text": "1. Déterminer les dimensions (hauteur et côtés) d’un parallélépipède de volume maximal inscrit dans une pyramide régulière à base carrée de côtés 6 et de hauteur 3. 2. Généraliser le résultat obtenus ci-dessus au cas d’une pyramide régulière à base carrée de côtés de longueur L et de hauteur H. 3. Reprendre les questions précédentes en remplaçant le volume par la surface."
+  },
+  {
+   "id": "3-27",
+   "chapter": 3,
+   "number": 27,
+   "section": "3.6",
+   "subsection": "3.6.1",
+   "page": 24,
+   "pages": [
+    24
+   ],
+   "image": "ex/3-27.png",
+   "width": 1031,
+   "height": 140,
+   "text": "1. Déterminer les dimensions (hauteur et rayon) d’un cylindre de surface latérale maximale inscrit dans une sphère de rayon 1. 2. Déterminer les dimensions (hauteur et rayon) d’un cylindre de volume maximal inscrit dans une sphère de rayon 1. 3. Généraliser les résultats obtenus au deux questions précédentes au cas d’une sphère de rayon R."
+  },
+  {
+   "id": "3-28",
+   "chapter": 3,
+   "number": 28,
+   "section": "3.6",
+   "subsection": "3.6.1",
+   "page": 24,
+   "pages": [
+    24
+   ],
+   "image": "ex/3-28.png",
+   "width": 1031,
+   "height": 88,
+   "text": "1. Déterminer les dimensions (hauteur et rayon) du cône droit de volume minimal circonscrit à une sphère de rayon 1. 2. Généraliser les résultats obtenus aux deux questions précédentes au cas d’une sphère de rayon R."
+  },
+  {
+   "id": "3-29",
+   "chapter": 3,
+   "number": 29,
+   "section": "3.6",
+   "subsection": "3.6.1",
+   "page": 24,
+   "pages": [
+    24
+   ],
+   "image": "ex/3-29.png",
+   "width": 1031,
+   "height": 140,
+   "text": "1. Parmi les cylindres de volume 1, déterminer les dimensions (hauteur et rayon) de celui de surface minimale. 2. Parmi les cylindres sans disque supérieur de volume 1, déterminer les dimensions (hauteur et rayon) de surface minimale. 3. Généraliser les résultats obtenus aux deux questions précédentes au cas d’un cylindre de volume V ."
+  },
+  {
+   "id": "3-30",
+   "chapter": 3,
+   "number": 30,
+   "section": "3.6",
+   "subsection": "3.6.1",
+   "page": 24,
+   "pages": [
+    24
+   ],
+   "image": "ex/3-30.png",
+   "width": 1031,
+   "height": 90,
+   "text": "1. Déterminer les dimensions (hauteur et rayon) d’un cône droit de volume 1 et de surface latérale minimale. Généraliser votre résultat à un cône droit de volume V . √ 2. En déduire que la hauteur doit être 2 fois plus grande que le rayon."
+  },
+  {
+   "id": "3-31",
+   "chapter": 3,
+   "number": 31,
+   "section": "3.6",
+   "subsection": "3.6.2",
+   "page": 24,
+   "pages": [
+    24
+   ],
+   "image": "ex/3-31.png",
+   "width": 1032,
+   "height": 108,
+   "text": "La portée R d’un projectile lancé (dans le vide) avec une vitesse initiale v 0 sous un angle θ avec 2 v 0 sin(θ) l’horizon est donnée par la formule R(θ) = où g est l’accélération de la pesanteur. Déterminer pour quelle g valeur de l’angle θ la portée sera la plus grande."
+  },
+  {
+   "id": "3-32",
+   "chapter": 3,
+   "number": 32,
+   "section": "3.6",
+   "subsection": "3.6.3",
+   "page": 24,
+   "pages": [
+    24
+   ],
+   "image": "ex/3-32.png",
+   "width": 1031,
+   "height": 83,
+   "text": "(L1 AES - Université de Rennes). On construit une boîte de base rectangulaire, sans couvercle, ayant deux faces carrées de 10m de volume. La base coûte 100euro/m et les côtés 60euro/m . Déterminer les dimensions 3 2 2 de la boîte qui permettent de minimiser le prix."
+  },
+  {
+   "id": "3-33",
+   "chapter": 3,
+   "number": 33,
+   "section": "3.6",
+   "subsection": "3.6.3",
+   "page": 24,
+   "pages": [
+    24
+   ],
+   "image": "ex/3-33.png",
+   "width": 1031,
+   "height": 100,
+   "text": "(TS - Lycée - France). Une usine fabrique une certaine quantité x d’objets. Le coût de production de x 100 ces objets est donnée par P (x) = + . Déterminer le nombre d’objets que doit fabriquer cette usine pour que 4 x +3 le coût de production soit minimale."
+  },
+  {
+   "id": "3-34",
+   "chapter": 3,
+   "number": 34,
+   "section": "3.6",
+   "subsection": "3.6.3",
+   "page": 24,
+   "pages": [
+    24
+   ],
+   "image": "ex/3-34.png",
+   "width": 1032,
+   "height": 82,
+   "text": "(L1 AES - Université de Rennes). Un portefeuille boursier est composé de deux titres A et B en proportions respectives a et b. La rentabilité R de ce portefeuille est donnée par R = 4a + 8b − (a + 4b ). Quelle 2 2 4 4 diversification de portefeuille garantit la meilleure rentabilité ?"
+  },
+  {
+   "id": "3-35",
+   "chapter": 3,
+   "number": 35,
+   "section": "3.6",
+   "subsection": "3.6.3",
+   "page": 24,
+   "pages": [
+    24
+   ],
+   "image": "ex/3-35.png",
+   "width": 1031,
+   "height": 110,
+   "text": "(HEC - Montreal). La compagnie Kola produit et distribue de la boisson gazeuse. Les contenants ont une forme cylindrique de hauteur h et de rayon r. Afin de réduire les coûts, kola veut minimiser la surface d’aluminium nécessaire à la construction des contenants. Cependant, ils doivent s’assurer qu’un contenant ait un volume de 128cm . 3 Quelles sont les dimensions du contenant qui réalisent l’objectif et satisfait la contrainte ?"
+  },
+  {
+   "id": "3-36",
+   "chapter": 3,
+   "number": 36,
+   "section": "3.7",
+   "subsection": null,
+   "page": 25,
+   "pages": [
+    25
+   ],
+   "image": "ex/3-36.png",
+   "width": 1026,
+   "height": 284,
+   "text": "1. (a) Déterminer le polynôme de Taylor d’ordre 1 de f (x) = x en 1. 2 (b) En déduire une valeur approchée de 1, 005 et 0, 999 , puis comparer avec leurs valeurs exactes. 2 2 √ 2. (a) Déterminer le polynôme de Taylor d’ordre 1 de f (x) = x en 1. √ √ (b) En déduire une valeur approchée de 1, 002 et 0, 994, puis comparer avec leurs valeurs exactes. 1 3. (a) Déterminer le polynôme de Taylor d’ordre 1 de f (x) = en 1. x 1 1 (b) En déduire une valeur approchée de et , puis comparer avec leurs valeurs exactes. 0, 991 0, 007 1 √ 3 4. En vous inspirant des questions précédentes, déterminer une valeur approchée de 3, 0014 , −1,999 et 0, 9955. 2"
+  },
+  {
+   "id": "3-37",
+   "chapter": 3,
+   "number": 37,
+   "section": "3.8",
+   "subsection": null,
+   "page": 25,
+   "pages": [
+    25
+   ],
+   "image": "ex/3-37.png",
+   "width": 553,
+   "height": 148,
+   "text": "Soit f la fonction définie par f (x) = x + 4. 2 Quel est le coefficient directeur de la tangente à la courbe de f au point d’abscisse 2 ? A) 2 B) 4 C) 6 D) 8 E) 10"
+  },
+  {
+   "id": "3-38",
+   "chapter": 3,
+   "number": 38,
+   "section": "3.8",
+   "subsection": null,
+   "page": 25,
+   "pages": [
+    25
+   ],
+   "image": "ex/3-38.png",
+   "width": 520,
+   "height": 148,
+   "text": "Soit f la fonction définie par f (x) = x + 3x + 1. Quelle est la pente de la tan- 2 gente à la courbe de f au point d’abscisse 1 ? A) 1 B) 2 C) 3 D) 4 E) 5"
+  },
+  {
+   "id": "3-39",
+   "chapter": 3,
+   "number": 39,
+   "section": "3.8",
+   "subsection": null,
+   "page": 25,
+   "pages": [
+    25
+   ],
+   "image": "ex/3-39.png",
+   "width": 553,
+   "height": 303,
+   "text": "On considère la fonction f dont la courbe et sa tangente au point d’abscisse 6 sont donnés ci-dessous : Déterminer la valeur de f (6). ′ √ √ A) 0 B) 1 C) 2 D) 3 E) 2"
+  },
+  {
+   "id": "3-40",
+   "chapter": 3,
+   "number": 40,
+   "section": "3.8",
+   "subsection": null,
+   "page": 25,
+   "pages": [
+    25
+   ],
+   "image": "ex/3-40.png",
+   "width": 520,
+   "height": 298,
+   "text": "On considère la fonction f dont la courbe et sa tangente au point d’abscisse −2 sont donnés ci-dessous : Déterminer la valeur de f (−2). ′ A) B) 0 C) − D) − 12 E) −1 √ 1 √ 1 3 3"
+  },
+  {
+   "id": "3-41",
+   "chapter": 3,
+   "number": 41,
+   "section": "3.8",
+   "subsection": null,
+   "page": 25,
+   "pages": [
+    25
+   ],
+   "image": "ex/3-41.png",
+   "width": 553,
+   "height": 390,
+   "text": "On considère la fonction f dont la courbe et sa tangente au point d’abscisse 4 sont donnés ci-dessous : Déterminer la valeur de f (4). ′ √ √ √ A) − 3 B) 0 C) − D) 3 E) 3 √ 1 3 3 Réponses : 1.(B) - 2.(E) - 3.(D) - 4(C) - 5(E) - 6(B) - 7(e) -"
+  },
+  {
+   "id": "3-42",
+   "chapter": 3,
+   "number": 42,
+   "section": "3.8",
+   "subsection": null,
+   "page": 25,
+   "pages": [
+    25
+   ],
+   "image": "ex/3-42.png",
+   "width": 522,
+   "height": 390,
+   "text": "On considère la fonction f dont la courbe et sa tangente au point d’abscisse 4 sont donnés ci-dessous : Déterminer la valeur de f (4). ′ √ √ √ A) 3 B) C) D) 2 E) 2 √ 1 √ 1 3 3 2 - 9(a)"
+  },
+  {
+   "id": "3-43",
+   "chapter": 3,
+   "number": 43,
+   "section": "3.8",
+   "subsection": null,
+   "page": 26,
+   "pages": [
+    26
+   ],
+   "image": "ex/3-43.png",
+   "width": 553,
+   "height": 136,
+   "text": "Quelle est l’expression de la fonction dérivée de la fonction f définie par f (x) = (6x − 3) ? 3 A) 18(6x − 3) B) 3(6x − 3) C) (6x − 3) 2 2 2 D) 6x E) 6"
+  },
+  {
+   "id": "3-44",
+   "chapter": 3,
+   "number": 44,
+   "section": "3.8",
+   "subsection": null,
+   "page": 26,
+   "pages": [
+    26
+   ],
+   "image": "ex/3-44.png",
+   "width": 520,
+   "height": 136,
+   "text": "Quelle est l’expression de la fonction dérivée de la fonction f définie par f (x) = (2x + 1) ? 2 A) 2(2x + 1) B) 4(2x + 1) C) 2x + 1 D) 2 E) 4"
+  },
+  {
+   "id": "3-45",
+   "chapter": 3,
+   "number": 45,
+   "section": "3.8",
+   "subsection": null,
+   "page": 26,
+   "pages": [
+    26
+   ],
+   "image": "ex/3-45.png",
+   "width": 553,
+   "height": 160,
+   "text": "Soit la fonction f définie par f (x) = x − 2 2x + 5. Quelle est l’équation de la tangente à la courbe de f au point d’abscsse 2 ? A) y = x + 4 B) y = 3x − 1 C) y = −2x + 9 D) y = 2x − 1 E) y = 2x + 1"
+  },
+  {
+   "id": "3-46",
+   "chapter": 3,
+   "number": 46,
+   "section": "3.8",
+   "subsection": null,
+   "page": 26,
+   "pages": [
+    26
+   ],
+   "image": "ex/3-46.png",
+   "width": 520,
+   "height": 160,
+   "text": "Soit la fonction f définie par f (x) = x +6x. 2 Quelle est l’équation de la tangente à la courbe de f au point d’abscsse 1 ? A) y = 8x − 1 B) y = 8x C) y = 8x + 1 D) y = 4x + 3 E) y = 4x + 4"
+  },
+  {
+   "id": "3-47",
+   "chapter": 3,
+   "number": 47,
+   "section": "3.8",
+   "subsection": null,
+   "page": 26,
+   "pages": [
+    26
+   ],
+   "image": "ex/3-47.png",
+   "width": 553,
+   "height": 150,
+   "text": "Soit la fonction f définie par f (x) = x + 2x + 14 . Sachant que l’équation de la tangente à 2 la courbe de f au point d’abscisse m est y = x, que vaut m ? A) − 12 B) 12 C) − 4 D) 14 E) 1 1"
+  },
+  {
+   "id": "3-48",
+   "chapter": 3,
+   "number": 48,
+   "section": "3.8",
+   "subsection": null,
+   "page": 26,
+   "pages": [
+    26
+   ],
+   "image": "ex/3-48.png",
+   "width": 520,
+   "height": 160,
+   "text": "Soit une fonction f définie par f (x) = √ 3 sur l’ensemble des réels. Que vaut 1 (2x−1) 2 f (1) ? ′ A) 3 B) 3 C) 3 D) 3 E) −1 −7 −5 −4 −1"
+  },
+  {
+   "id": "3-49",
+   "chapter": 3,
+   "number": 49,
+   "section": "3.8",
+   "subsection": null,
+   "page": 26,
+   "pages": [
+    26
+   ],
+   "image": "ex/3-49.png",
+   "width": 553,
+   "height": 127,
+   "text": "Quelle est l’expression de la fonction dérivée de la fonction f définie par f (x) = x ? √ 1 A) x B) x C) 0 D) 1 E) x"
+  },
+  {
+   "id": "3-50",
+   "chapter": 3,
+   "number": 50,
+   "section": "3.8",
+   "subsection": null,
+   "page": 26,
+   "pages": [
+    26
+   ],
+   "image": "ex/3-50.png",
+   "width": 393,
+   "height": 215,
+   "text": "Quelle propriété est fausse ? A) f (x) = 3 ⇒ f (x) = 0 ′ B) f (x) = 3 ⇒ f (x) = 0 ′ C) f (x) = −1 ⇒ f (x) = 0 ′ D) f (x) = 3 ⇒ f (x) = 0 1 ′ E) f (x) = x ⇒ f (x) = 0 ′"
+  },
+  {
+   "id": "3-51",
+   "chapter": 3,
+   "number": 51,
+   "section": "3.8",
+   "subsection": null,
+   "page": 26,
+   "pages": [
+    26
+   ],
+   "image": "ex/3-51.png",
+   "width": 553,
+   "height": 201,
+   "text": "Quelle est l’expression de la fonction dérivée de la fonction f définie par f (x) = x ? 7 A) x B) 7x C) 17 x D) 7x E) 17 x 6 6 6 Réponses : A-B-E-B-A-C-D-E-B-A"
+  },
+  {
+   "id": "3-52",
+   "chapter": 3,
+   "number": 52,
+   "section": "3.8",
+   "subsection": null,
+   "page": 26,
+   "pages": [
+    26
+   ],
+   "image": "ex/3-52.png",
+   "width": 520,
+   "height": 127,
+   "text": "Quelle est l’expression de la fonction dérivée de la fonction f définie par f (x) = x ? −3 A) x 4 B) x 3 C) x 2 D) x 3 E) x 4 −3 −3 −3 3 3"
+  },
+  {
+   "id": "3-53",
+   "chapter": 3,
+   "number": 53,
+   "section": "3.8",
+   "subsection": null,
+   "page": 27,
+   "pages": [
+    27
+   ],
+   "image": "ex/3-53.png",
+   "width": 553,
+   "height": 174,
+   "text": "Quelle est l’expression de la fonction dérivée −2 de la fonction définie par ? f f (x) = x 3 1 −1 2 −5 2 5 A) B) C) x 3 x 3 x 3 3 3 3 −2 −5 −2 5 D) E) x 3 x 3 3 3"
+  },
+  {
+   "id": "3-54",
+   "chapter": 3,
+   "number": 54,
+   "section": "3.8",
+   "subsection": null,
+   "page": 27,
+   "pages": [
+    27
+   ],
+   "image": "ex/3-54.png",
+   "width": 520,
+   "height": 127,
+   "text": "Sachant que f (x) = x, quelle est la valeur de f (4) ? ′ A) B) 18 C) 16 D) E) 12 1 1 12 4"
+  },
+  {
+   "id": "3-55",
+   "chapter": 3,
+   "number": 55,
+   "section": "3.8",
+   "subsection": null,
+   "page": 27,
+   "pages": [
+    27
+   ],
+   "image": "ex/3-55.png",
+   "width": 553,
+   "height": 124,
+   "text": "Quelle est l’expression de la fonction dérivée de la fonction f définie par f (x) = 7x ? 3 A) 21x B) 7x C) 21x D) 7x E) 7 2 2 3"
+  },
+  {
+   "id": "3-56",
+   "chapter": 3,
+   "number": 56,
+   "section": "3.8",
+   "subsection": null,
+   "page": 27,
+   "pages": [
+    27
+   ],
+   "image": "ex/3-56.png",
+   "width": 520,
+   "height": 159,
+   "text": "Quelle est l’expression de la fonction dérivée de la fonction f définie par f (x) = 5 x − 13 x + x + 5 ? 1 5 3 2 A) x − x + 2x B) x − x + 2x + 1 C) x − x + x 4 2 4 2 5 3 2 D) 5x − 3x + 2x E) x − x + 1 4 3 3"
+  },
+  {
+   "id": "3-57",
+   "chapter": 3,
+   "number": 57,
+   "section": "3.8",
+   "subsection": null,
+   "page": 27,
+   "pages": [
+    27
+   ],
+   "image": "ex/3-57.png",
+   "width": 553,
+   "height": 135,
+   "text": "Quelle est l’expression de la fonction dérivée de la fonction f définie par f (x) = x − 3x + x + 4 ? 4 3 A) x − 3x + 1 B) x − x − x C) 4x − 9x + x 3 2 4 3 4 2 D) 4x − 3x + 1 E) 4x − 9x + 1 3 2 3 2"
+  },
+  {
+   "id": "3-58",
+   "chapter": 3,
+   "number": 58,
+   "section": "3.8",
+   "subsection": null,
+   "page": 27,
+   "pages": [
+    27
+   ],
+   "image": "ex/3-58.png",
+   "width": 520,
+   "height": 145,
+   "text": "Quelle est l’expression de la fonction dérivée −1 −1 de la fonction définie par ? f f (x) = 3x 3 − 2x 2 −4 −3 −4 −3 −4 −3 A) B) C) −x 3 + x 2 x 3 + x 2 −x 3 − x 2 1 −1 −1 D) 13 E) x − x 2 −x 3 + x 2"
+  },
+  {
+   "id": "3-59",
+   "chapter": 3,
+   "number": 59,
+   "section": "3.8",
+   "subsection": null,
+   "page": 27,
+   "pages": [
+    27
+   ],
+   "image": "ex/3-59.png",
+   "width": 553,
+   "height": 153,
+   "text": "Quelle est l’expression de la fonction dérivée 1 −5 −2 de la fonction f définie par f (x) = x + x ? 5 A) −x + 2x B) −x − 2x C) x + 2x −4 −1 −6 −3 −6 −3 D) −x + 2x E) −x − 2x −6 −3 −4 −1"
+  },
+  {
+   "id": "3-60",
+   "chapter": 3,
+   "number": 60,
+   "section": "3.8",
+   "subsection": null,
+   "page": 27,
+   "pages": [
+    27
+   ],
+   "image": "ex/3-60.png",
+   "width": 520,
+   "height": 168,
+   "text": "Quelle est l’expression de la fonction dérivée 1 5 1 3 2 de la fonction f définie par f (x) = x − x + x + 5 ? 5 3 A) x − x + 2x B) x − x + 2x + 1 C) x − x + x 4 2 4 2 5 3 2 D) 5x − 3x + 2x E) x − x + 1 4 3 3"
+  },
+  {
+   "id": "3-61",
+   "chapter": 3,
+   "number": 61,
+   "section": "3.8",
+   "subsection": null,
+   "page": 27,
+   "pages": [
+    27
+   ],
+   "image": "ex/3-61.png",
+   "width": 553,
+   "height": 127,
+   "text": "Soit la fonction f définie par f (x) = 2x −x. 3 f (x)−f (1) Que vaut lim x−1 ? x→1 A) 5 B) 4 C) 3 D) 2 E) 1"
+  },
+  {
+   "id": "3-62",
+   "chapter": 3,
+   "number": 62,
+   "section": "3.8",
+   "subsection": null,
+   "page": 27,
+   "pages": [
+    27
+   ],
+   "image": "ex/3-62.png",
+   "width": 520,
+   "height": 126,
+   "text": "Soit la fonction f définie par 3 1 2 f (x)−f (2) f (x) = x − 2 x + 5. Que vaut lim x−2 ? x→2 A) 6 B) 8 C) 10 D) 12 E) 14"
+  },
+  {
+   "id": "3-63",
+   "chapter": 3,
+   "number": 63,
+   "section": "3.8",
+   "subsection": null,
+   "page": 27,
+   "pages": [
+    27
+   ],
+   "image": "ex/3-63.png",
+   "width": 553,
+   "height": 207,
+   "text": "Soit la fonction f définie par −1 −1 f (x)−f (1) . Que vaut ? f (x) = 3x 3 − 2x 2 lim x→1 x−1 A) −1 B) 0 C) 2 D) 3 E) 4 Réponses : 44(D) - 45(D) - 46(A) - 47(A) - 48(E) - 49(A) -"
+  },
+  {
+   "id": "3-64",
+   "chapter": 3,
+   "number": 64,
+   "section": "3.8",
+   "subsection": null,
+   "page": 27,
+   "pages": [
+    27
+   ],
+   "image": "ex/3-64.png",
+   "width": 522,
+   "height": 207,
+   "text": "Soit la fonction f définie par f (x) = 2 x+ x . 1 f (x)−f (4) Que vaut lim x−4 ? x→4 A) −1 B) − 16 C) 0 D) 16 E) 16 7 7 9 - 51(A) -52(A) - 53(C) - 54(B) - 55(D)"
+  },
+  {
+   "id": "3-65",
+   "chapter": 3,
+   "number": 65,
+   "section": "3.8",
+   "subsection": null,
+   "page": 28,
+   "pages": [
+    28
+   ],
+   "image": "ex/3-65.png",
+   "width": 553,
+   "height": 148,
+   "text": "Quelle est l’expression de la fonction dérivée √ 5 de la fonction f définie par f (x) = x ? A) 4 5 B) 5 4 C) 5 x √ 1 √ 1 √ 1 5 x 5 x D) − 4 5 E) − 4 5 √ 1 √ 1 5 x 5 x"
+  },
+  {
+   "id": "3-66",
+   "chapter": 3,
+   "number": 66,
+   "section": "3.8",
+   "subsection": null,
+   "page": 28,
+   "pages": [
+    28
+   ],
+   "image": "ex/3-66.png",
+   "width": 520,
+   "height": 159,
+   "text": "Quelle est l’expression de la fonction dérivée de la fonction f définie par f (x) = 3 2 ? √ 1 x A) − 3 5 B) − 5 3 C) 3 5 √ 2 √ 2 √ 2 3 x 3 x 3 x √ 3 D) E) 2 3 x 5 √ 5 3 x 3 2"
+  },
+  {
+   "id": "3-67",
+   "chapter": 3,
+   "number": 67,
+   "section": "3.8",
+   "subsection": null,
+   "page": 28,
+   "pages": [
+    28
+   ],
+   "image": "ex/3-67.png",
+   "width": 553,
+   "height": 148,
+   "text": "Quelle est l’expression de la fonction dérivée √ 3 de la fonction f définie par f (x) = 3 x + 2 ? A) 3 4 B) 3 2 C) 3 2 √ 1 √ 1 √ 1 3 x 3 x x D) − 3 2 E) − 3 2 √ 1 √ 1 x 3 x"
+  },
+  {
+   "id": "3-68",
+   "chapter": 3,
+   "number": 68,
+   "section": "3.8",
+   "subsection": null,
+   "page": 28,
+   "pages": [
+    28
+   ],
+   "image": "ex/3-68.png",
+   "width": 520,
+   "height": 154,
+   "text": "Quelle est l’expression de la fonction dérivée √ 5 √ 4 de la fonction f définie par f (x) = x + x ? 4 5 √ 4 1 1 1 1 4 5 x A) B) C) √ 5 + √ 4 − √ 5 − √ 4 √ 5 + x 4 x 5 x 4 x 5 5 x 4 √ 5 √ 4 4 x 5 x 4 1 D) E) + √ 5 + √ 4 5 4 5 x 4 x"
+  },
+  {
+   "id": "3-69",
+   "chapter": 3,
+   "number": 69,
+   "section": "3.8",
+   "subsection": null,
+   "page": 28,
+   "pages": [
+    28
+   ],
+   "image": "ex/3-69.png",
+   "width": 553,
+   "height": 153,
+   "text": "Quelle est l’expression de la fonction dérivée de la fonction f définie par f (x) = x + + 13 ? 1 √ 1 x A) − x 2 − 3 B) −1 + C) − 3 1 √ 1 √ 1 √ 1 √ 1 2 x 2 x x 2 x D) − x 2 − 3 2 − 1 E) + 3 1 √ 4 √ 1 √ 1 2 x x 2 x"
+  },
+  {
+   "id": "3-70",
+   "chapter": 3,
+   "number": 70,
+   "section": "3.8",
+   "subsection": null,
+   "page": 28,
+   "pages": [
+    28
+   ],
+   "image": "ex/3-70.png",
+   "width": 520,
+   "height": 169,
+   "text": "Quelle est l’expression de la fonction dérivée de la fonction f définie par f (x) = 4 3 + 3 4 ? √ 1 √ 1 x x A) 4 7 + 3 7 B) 4 7 + 3 7 C) − 4 7 − 3 7 √ 3 √ 3 √ 1 √ 1 √ 4 √ 3 3 x 4 x 4 x 3 x 3 x 4 x D) − 4 7 − 3 7 E) − 4 7 − 3 7 √ 3 √ 4 √ 1 √ 1 4 x 3 x x x"
+  },
+  {
+   "id": "3-71",
+   "chapter": 3,
+   "number": 71,
+   "section": "3.8",
+   "subsection": null,
+   "page": 28,
+   "pages": [
+    28
+   ],
+   "image": "ex/3-71.png",
+   "width": 553,
+   "height": 154,
+   "text": "Quelle est l’expression de la fonction dérivée √ 4 de la fonction définie par 12 ? f f (x) = − x + √ 3 + 5 x A) + 3 B) − + 3 2 C) − 3 2 √ 1 √ 4 √ 1 √ 1 √ 1 √ 1 2 x 3 x x x x x D) − − 3 4 E) + 3 4 √ 1 √ 4 √ 1 √ 1 4 x 3 x 4 x 3 x"
+  },
+  {
+   "id": "3-72",
+   "chapter": 3,
+   "number": 72,
+   "section": "3.8",
+   "subsection": null,
+   "page": 28,
+   "pages": [
+    28
+   ],
+   "image": "ex/3-72.png",
+   "width": 520,
+   "height": 154,
+   "text": "Quelle est l’expression de la fonction dérivée de la fonction f définie par f (x) = 5 x − 5 + 2 − π ? 1 5 √ 1 x A) x − 6 5 B) x − 5 6 C) x + 5 6 4 √ 1 4 √ 1 4 √ 1 x x 5 x D) x − 5 6 E) x − 5 6 5 √ 1 4 √ 1 5 x 5 x"
+  },
+  {
+   "id": "3-73",
+   "chapter": 3,
+   "number": 73,
+   "section": "3.8",
+   "subsection": null,
+   "page": 28,
+   "pages": [
+    28
+   ],
+   "image": "ex/3-73.png",
+   "width": 553,
+   "height": 316,
+   "text": "Quelle est l’expression de la fonction déri- vée de la fonction f définie par f (x) = (x +1)(x −2x+1) ? 2 2 A) (2x + 1)(2x − 2) B) (2x + 1)(x − 2x + 1) + (2x − 2)(x + 1) 2 2 C) 2x(x − 2x + 1) + (2x − 2)(x + 1) 2 2 D) x (x − 2x + 1) + (x + 1) 2 2 2 E) (x + 1) + (x − 2x + 1) 2 2 Réponses : 56(B) - 57(A) - 58(C) - 59(C) - 60(A) - 61(D) -"
+  },
+  {
+   "id": "3-74",
+   "chapter": 3,
+   "number": 74,
+   "section": "3.8",
+   "subsection": null,
+   "page": 28,
+   "pages": [
+    28
+   ],
+   "image": "ex/3-74.png",
+   "width": 522,
+   "height": 316,
+   "text": "Quelle est l’expression de la fonction déri- vée de la fonction f définie par f (x) = (x +1)(x −2x+1) ? 2 2 A) −6x + 4x − 2 2 B) 4x − 2x + 4x − 2 3 2 C) 4x − 6x + 4x − 2 3 2 D) 4x − 6x − 2 3 2 E) 4x + 2x − 2 3 2 - 63(C) - 64(C) - 65(C)"
+  },
+  {
+   "id": "3-75",
+   "chapter": 3,
+   "number": 75,
+   "section": "3.8",
+   "subsection": null,
+   "page": 29,
+   "pages": [
+    29
+   ],
+   "image": "ex/3-75.png",
+   "width": 553,
+   "height": 244,
+   "text": "Quelle est l’expression de la fonction dérivée de la fonction f définie par f (x) = x (6x + 1) ? 1/2 A) x (6x + 1) + x −1/2 1/2 B) 12 x .(6x + 1) + x −1/2 1/2 C) 12 x (6x + 1) + 6x −1/2 1/2 D) x (6x + 1) + 6x −1/2 1/2 E) x(6x + 1) + 6x 1/2"
+  },
+  {
+   "id": "3-76",
+   "chapter": 3,
+   "number": 76,
+   "section": "3.8",
+   "subsection": null,
+   "page": 29,
+   "pages": [
+    29
+   ],
+   "image": "ex/3-76.png",
+   "width": 520,
+   "height": 154,
+   "text": "Quelle est l’expression de la fonction dérivée de la fonction f définie par f (x) = x + + 13 ? 1 √ 1 x A) − x 2 − 3 B) −1 + C) − 3 1 √ 1 √ 1 √ 1 √ 1 2 x 2 x x 2 x D) − x 2 − 3 2 − 1 E) − x 2 + 3 2 1 √ 4 1 √ 4 2 x 2 x"
+  },
+  {
+   "id": "3-77",
+   "chapter": 3,
+   "number": 77,
+   "section": "3.8",
+   "subsection": null,
+   "page": 29,
+   "pages": [
+    29
+   ],
+   "image": "ex/3-77.png",
+   "width": 553,
+   "height": 152,
+   "text": "Quelle est l’expression de la fonction dérivée de la fonction f définie par f (x) = x (6x + 1) ? 1/2 12x+1 18x+1 (18x+1) A) B) C) √ √ 2 x 2x x √ √ (18x−1). x (18x+1). x D) E) 2x 2x"
+  },
+  {
+   "id": "3-78",
+   "chapter": 3,
+   "number": 78,
+   "section": "3.8",
+   "subsection": null,
+   "page": 29,
+   "pages": [
+    29
+   ],
+   "image": "ex/3-78.png",
+   "width": 520,
+   "height": 125,
+   "text": "f (x) = (3x − 5x − 1)(x + 2x + 1). Calculer 2 3 ′ f (1). A) −11 B) −10 C) 8 D) 9 E) 10"
+  },
+  {
+   "id": "3-79",
+   "chapter": 3,
+   "number": 79,
+   "section": "3.8",
+   "subsection": null,
+   "page": 29,
+   "pages": [
+    29
+   ],
+   "image": "ex/3-79.png",
+   "width": 553,
+   "height": 143,
+   "text": "Quelle est l’expression de la fonction dérivée √ de la fonction f définie par f (x) = x(x + 1) ? A) B) C) 3x+1 √ 5x+1 √ 3x+1 √ 2 x x x D) E) 2x+1 √ 3x−1 √ 2 x 2 x"
+  },
+  {
+   "id": "3-80",
+   "chapter": 3,
+   "number": 80,
+   "section": "3.8",
+   "subsection": null,
+   "page": 29,
+   "pages": [
+    29
+   ],
+   "image": "ex/3-80.png",
+   "width": 520,
+   "height": 127,
+   "text": "f (x) = (ax + 1)(x − 3). Sachant que f (1) = 5, calculer a. ′ A) −6 B) −4 C) 1 D) 3 E) 3 4"
+  },
+  {
+   "id": "3-81",
+   "chapter": 3,
+   "number": 81,
+   "section": "3.8",
+   "subsection": null,
+   "page": 29,
+   "pages": [
+    29
+   ],
+   "image": "ex/3-81.png",
+   "width": 553,
+   "height": 124,
+   "text": "Sachant que f (x) = xg(x), g(−2) = 3 et g (−2) = 1 calculer f (−2). ′ ′ A) −1 B) 1 C) 3 D) 4 E) 6"
+  },
+  {
+   "id": "3-82",
+   "chapter": 3,
+   "number": 82,
+   "section": "3.8",
+   "subsection": null,
+   "page": 29,
+   "pages": [
+    29
+   ],
+   "image": "ex/3-82.png",
+   "width": 520,
+   "height": 127,
+   "text": "Sachant que f (x) = ( x − 1)(x + 1), 2 calculer f (4). ′ A) 4 B) 4 C) 12 D) 4 E) 4 17 49 81"
+  },
+  {
+   "id": "3-83",
+   "chapter": 3,
+   "number": 83,
+   "section": "3.8",
+   "subsection": null,
+   "page": 29,
+   "pages": [
+    29
+   ],
+   "image": "ex/3-83.png",
+   "width": 553,
+   "height": 124,
+   "text": "Sachant que f (x) = (x − 1) (2x − a) et 2 f (2) = 12, calculer f (a). ′ A) −8 B) −4 C) 0 D) 4 E) 12"
+  },
+  {
+   "id": "3-84",
+   "chapter": 3,
+   "number": 84,
+   "section": "3.8",
+   "subsection": null,
+   "page": 29,
+   "pages": [
+    29
+   ],
+   "image": "ex/3-84.png",
+   "width": 520,
+   "height": 134,
+   "text": "f (x)−f (−2) Exercice 84. Sachant que lim x+2 = −16, que x→−2 f (−2) = 4 et g(x) = (2x + 3) .f (x), calculer g (−2). 2 ′ A) −32 B) −24 C) −16 D) 0 E) 28"
+  },
+  {
+   "id": "3-85",
+   "chapter": 3,
+   "number": 85,
+   "section": "3.8",
+   "subsection": null,
+   "page": 29,
+   "pages": [
+    29
+   ],
+   "image": "ex/3-85.png",
+   "width": 553,
+   "height": 237,
+   "text": "Quelle est l’expression de la fonction dérivée de la fonction f définie par f (x) = x+2 ? x−1 A) (x+2) 2 B) (x+2) 2 C) (x+2) 2 2x x 1 3 2x + 3 D) (x+2) 2 E) 2 (x + 2) Réponses : 66(C) - 67(A) - 68(E) - 69(A) - 70(A) - 71(B) -"
+  },
+  {
+   "id": "3-86",
+   "chapter": 3,
+   "number": 86,
+   "section": "3.8",
+   "subsection": null,
+   "page": 29,
+   "pages": [
+    29
+   ],
+   "image": "ex/3-86.png",
+   "width": 522,
+   "height": 237,
+   "text": "Quelle est l’expression de la fonction dérivée de la fonction f définie par f (x) = 2x+1 ? 5x−3 A) (2x+1) 2 B) (2x+1) 2 C) (2x+1) 2 D) (2x+1) 2 18 15 11 5 - 73(D) - 74(B) - 75(A) - 76(D) - 77(C)"
+  },
+  {
+   "id": "3-87",
+   "chapter": 3,
+   "number": 87,
+   "section": "3.8",
+   "subsection": null,
+   "page": 30,
+   "pages": [
+    30
+   ],
+   "image": "ex/3-87.png",
+   "width": 553,
+   "height": 312,
+   "text": "Soit le graphe d’une fonction f définie sur ] − 8; 8[. En combien de valeurs entières naturelles de ] − 8; 8[ f est-elle dérivable ? A) 11 B) 12 C) 13 D) 14 E) 15"
+  },
+  {
+   "id": "3-88",
+   "chapter": 3,
+   "number": 88,
+   "section": "3.8",
+   "subsection": null,
+   "page": 30,
+   "pages": [
+    30
+   ],
+   "image": "ex/3-88.png",
+   "width": 520,
+   "height": 280,
+   "text": "Soit le graphe d’une fonction f définie sur [0; 8]. En combien de valeurs entières naturelles de [0; 8] f est-elle dérivable ? A) 1 B) 2 C) 3 D) 4 E) 5"
+  },
+  {
+   "id": "3-89",
+   "chapter": 3,
+   "number": 89,
+   "section": "3.8",
+   "subsection": null,
+   "page": 30,
+   "pages": [
+    30
+   ],
+   "image": "ex/3-89.png",
+   "width": 553,
+   "height": 384,
+   "text": "Soit le graphe d’une fonction f définie sur [−6; 6]. Laquelle des affirmations suivantes est-elle fausse ? A) f est croissante sur ] − 5; −3[ B) f (−4) > 0 ′ C) f (−2) < 0 ′ D) f (2) = 0 ′ E) f admet un minimum global en 0"
+  },
+  {
+   "id": "3-90",
+   "chapter": 3,
+   "number": 90,
+   "section": "3.8",
+   "subsection": null,
+   "page": 30,
+   "pages": [
+    30
+   ],
+   "image": "ex/3-90.png",
+   "width": 520,
+   "height": 390,
+   "text": "Soit le graphe de la fonction dérivée f ′ d’une fonction f définie sur [−4; 6]. Laquelle des affirmations suivantes est-elle fausse ? A) f est décroissante sur ] − 1; −1[ B) f est croissante sur ]2; 5[ C) f admet un maximum local en − 3 D) f admet un minimum local en 1 E) f admet un maximum local en 2"
+  },
+  {
+   "id": "3-91",
+   "chapter": 3,
+   "number": 91,
+   "section": "3.8",
+   "subsection": null,
+   "page": 30,
+   "pages": [
+    30
+   ],
+   "image": "ex/3-91.png",
+   "width": 553,
+   "height": 154,
+   "text": "Quelle est l’expression de la fonction dérivée de la fonction f définie par f (x) = x 2 +3 ? 3x+1 2 2 2 A) (x 2 +3) 2 B) (x 2 +3) 2 C) (x 2 +3) 2 x +2x x +3x −3x +3 2 2 D) (x 2 +3) 2 E) (x 2 +3) 2 −3x −2x+9 −x −2x−3"
+  },
+  {
+   "id": "3-92",
+   "chapter": 3,
+   "number": 92,
+   "section": "3.8",
+   "subsection": null,
+   "page": 30,
+   "pages": [
+    30
+   ],
+   "image": "ex/3-92.png",
+   "width": 520,
+   "height": 156,
+   "text": "Quelle est l’expression de la fonction dérivée 3 de la fonction f définie par f (x) = x 3 −2 ? x +2 3 3 3 A) (x 3 −2) 2 B) (2x 3 −2) 2 C) (x 3 −2) 2 x x x +2 2 2 D) − (x 3 −2) 2 E) − (x 3 −2) 2 6x 12x"
+  },
+  {
+   "id": "3-93",
+   "chapter": 3,
+   "number": 93,
+   "section": "3.8",
+   "subsection": null,
+   "page": 30,
+   "pages": [
+    30
+   ],
+   "image": "ex/3-93.png",
+   "width": 553,
+   "height": 211,
+   "text": "2 Exercice 93. Sachant que f (x) = x 3 , calculer f (−1). x −1 ′ A) 2 B) 1 C) −1 D) −2 E) −3 Réponses : 78(A) - 79(B) - 80(D) - 81(E) - 82(D) - 83(E) -"
+  },
+  {
+   "id": "3-94",
+   "chapter": 3,
+   "number": 94,
+   "section": "3.8",
+   "subsection": null,
+   "page": 30,
+   "pages": [
+    30
+   ],
+   "image": "ex/3-94.png",
+   "width": 522,
+   "height": 211,
+   "text": "2 Exercice 94. Soit la fonction f définie par f (x) = x −1 √−x f (x)−f (−1) sur ] − ∞; 0[. Que vaut lim x+1 ? x→−1 A) 1 B) 0 C) −1 D) −2 E) −3 - 85(E)"
+  },
+  {
+   "id": "3-95",
+   "chapter": 3,
+   "number": 95,
+   "section": "3.8",
+   "subsection": null,
+   "page": 31,
+   "pages": [
+    31
+   ],
+   "image": "ex/3-95.png",
+   "width": 553,
+   "height": 136,
+   "text": "Soit une fonction f définie par f (x) = ((2x+ 1) + 3) sur l’ensemble des réels. Que vaut f (−1) ? 2 2 ′ A) −32 B) −84 C) −96 D) −132 E) −192"
+  },
+  {
+   "id": "3-96",
+   "chapter": 3,
+   "number": 96,
+   "section": "3.8",
+   "subsection": null,
+   "page": 31,
+   "pages": [
+    31
+   ],
+   "image": "ex/3-96.png",
+   "width": 520,
+   "height": 182,
+   "text": "Quelle est l’expression de la fonction dérivée de la fonction f définie sur l’ensemble des réels par f (x) = 2 6x 2 −9x+5 ? 4x −6x+2 2 2 A) (6x 2 −9x+5) 2 B) (6x 2 −9x+5) 2 C) (6x 2 −9x+5) 2 16x−12 −72x +16x−12 72x +16x−18 2 D) (6x 2 −9x+5) 2 E) (6x 2 −9x+5) 2 −16x−12 −72x +8x−12"
+  },
+  {
+   "id": "3-97",
+   "chapter": 3,
+   "number": 97,
+   "section": "3.8",
+   "subsection": null,
+   "page": 31,
+   "pages": [
+    31
+   ],
+   "image": "ex/3-97.png",
+   "width": 553,
+   "height": 328,
+   "text": "Quelle est l’expression de la fonction dérivée 1 de la fonction f définie par f (x) = (x + 5x ) ? 5 2 5 1 4 A) 5 (x + 5x ) 5 2 − 5 4 B) 15 (x + 5x ) 5 2 5 4 C) (x + 2x)(x + x ) 4 5 2 − 5 4 D) (x + 2x)(x + 5x ) 4 5 2 − 5 4 E) (5x + 5)(x + 5x ) 5 2 − 5 Réponses : 89(A) - 90(A) - 91(A) - 92(B) - 93(C)"
+  },
+  {
+   "id": "3-98",
+   "chapter": 3,
+   "number": 98,
+   "section": "3.8",
+   "subsection": null,
+   "page": 31,
+   "pages": [
+    31
+   ],
+   "image": "ex/3-98.png",
+   "width": 520,
+   "height": 129,
+   "text": "Soit une fonction f définie par √ f (x) = x + 2x sur ]0; +∞[. Que vaut f (1) ? 2 ′ √ √ √ A) 3 B) 3 C) 3 D) 3 E) 9 3 2 3"
+  },
+  {
+   "id": "4-1",
+   "chapter": 4,
+   "number": 1,
+   "section": "4.1",
+   "subsection": null,
+   "page": 33,
+   "pages": [
+    33
+   ],
+   "image": "ex/4-1.png",
+   "width": 1030,
+   "height": 134,
+   "text": "Pour chaque suite ci-dessous déterminer le terme d’indice 3, le terme de rang 5, et le mode de définition. 1. (u n ) définie par u n = 2.n pour tout n ∈ N. 2 2. (v n ) définie par v 1 = 1 et v n+1 = v n + 2 pour tout n ∈ N . ∗ 3. (w n ) définie par w 0 = 2, w 1 = 1 et w n+2 − 2w n+1 + 3w n = 1 pour tout n ∈ N"
+  },
+  {
+   "id": "4-2",
+   "chapter": 4,
+   "number": 2,
+   "section": "4.2",
+   "subsection": null,
+   "page": 33,
+   "pages": [
+    33
+   ],
+   "image": "ex/4-2.png",
+   "width": 665,
+   "height": 38,
+   "text": "Montrer par récurrence que 4 divise 5 − 1 pour tout n ∈ N. n"
+  },
+  {
+   "id": "4-3",
+   "chapter": 4,
+   "number": 3,
+   "section": "4.2",
+   "subsection": null,
+   "page": 33,
+   "pages": [
+    33
+   ],
+   "image": "ex/4-3.png",
+   "width": 1032,
+   "height": 61,
+   "text": "(Inégalité de Bernoulli). Montrer par récurrence que (1 + x) ≥ 1 + nx pour tout nombre réel positif x n et pour tout entier naturel n."
+  },
+  {
+   "id": "4-4",
+   "chapter": 4,
+   "number": 4,
+   "section": "4.2",
+   "subsection": null,
+   "page": 33,
+   "pages": [
+    33
+   ],
+   "image": "ex/4-4.png",
+   "width": 872,
+   "height": 102,
+   "text": "Soit (u n ) la suite définie pour tout n ∈ N par u 0 = 4 et u n+1 = 4 pour tout n ∈ N. u n 1. Calculer les premiers termes et conjecturer une forme explicite pour u n . 2. Démontrer votre conjecture par récurrence."
+  },
+  {
+   "id": "4-5",
+   "chapter": 4,
+   "number": 5,
+   "section": "4.2",
+   "subsection": null,
+   "page": 33,
+   "pages": [
+    33
+   ],
+   "image": "ex/4-5.png",
+   "width": 738,
+   "height": 102,
+   "text": "Soit (v n ) la suite définie par v 0 = 1 et v n+1 = 1+v pour tout n ∈ N. v n n 1. Calculer les premiers termes et conjecturer une forme explicite pour v n . 2. Démontrer votre conjecture par récurrence."
+  },
+  {
+   "id": "4-6",
+   "chapter": 4,
+   "number": 6,
+   "section": "4.2",
+   "subsection": null,
+   "page": 33,
+   "pages": [
+    33
+   ],
+   "image": "ex/4-6.png",
+   "width": 1031,
+   "height": 63,
+   "text": "Soit (u n ) la suite définie par u 0 = −3 et u n+1 = 2u n + 7 pour tout n ∈ N. Montrer par récurrence que la suite (u n ) est strictement croissante."
+  },
+  {
+   "id": "4-7",
+   "chapter": 4,
+   "number": 7,
+   "section": "4.2",
+   "subsection": null,
+   "page": 33,
+   "pages": [
+    33,
+    34
+   ],
+   "image": "ex/4-7.png",
+   "width": 1031,
+   "height": 63,
+   "text": "Soit (v n ) la suite définie par v 0 = 10 et v n+1 = 3v n + 7 pour tout n ∈ N. Montrer par récurrence que la suite (v n ) est strictement décroissante."
+  },
+  {
+   "id": "4-8",
+   "chapter": 4,
+   "number": 8,
+   "section": "4.3",
+   "subsection": null,
+   "page": 34,
+   "pages": [
+    34
+   ],
+   "image": "ex/4-8.png",
+   "width": 1032,
+   "height": 239,
+   "text": "Déterminer la nature (arithmétique ou géométrique) des suites (u n ) n∈N ci-dessous. Préciser la raison si elle existe. n 1. u n = 2 6. u n = |n − 4|. 11. u n = 2 n+2 3 2. u n = 4n + 7 7. u 1 = 1000 et u n+1 = u n + 1 12. u n = 8 n+2 3. u n = n + 1 8. u 1 = −1 et u n+1 = −2 + 2u n 13. u 1 = 2 et u n+1 = 3 + 2u n 2 4. u n = 8 9. u 1 = 1 et u n+1 = u − 14. u 1 = 13 et u n+1 = 2u n 2 1 1 n 2 n 5. u n = 2 10. u n = 3 15. u n = 4 2n+5 n−1"
+  },
+  {
+   "id": "4-9",
+   "chapter": 4,
+   "number": 9,
+   "section": "4.4",
+   "subsection": null,
+   "page": 34,
+   "pages": [
+    34
+   ],
+   "image": "ex/4-9.png",
+   "width": 1030,
+   "height": 301,
+   "text": "(Le symbole Σ). Écrire les sommes ci-dessous à l’aide des symboles de l’addition ou de la soustraction. 4 6 6 k+1 6 X X X (−1) X 1. 3n 4. 5 7. 10. u k−2 2k + 1 n=1 n=2 k=0 k=3 6 4 5 6 X 11. 2u k X n X n X 2. 3 5. (−1) 8. u k k=3 n=1 k=2 k=3 6 X 12. u 2k 3 5 6 X 2 X n X 2 k=3 3. 3n 6. (−1) n 9. u k avec u k = 3k − 1 n=0 k=2 k=3"
+  },
+  {
+   "id": "4-10",
+   "chapter": 4,
+   "number": 10,
+   "section": "4.4",
+   "subsection": null,
+   "page": 34,
+   "pages": [
+    34,
+    35
+   ],
+   "image": "ex/4-10.png",
+   "width": 1020,
+   "height": 433,
+   "text": "(Le symbole Σ). Écrire les sommes suivantes à l’aide du symbole . P 1. S 1 = 3 + 3 + 3 + 3 + 3 + 3 + 3 5. S 5 = −2 + 4 − 6 + 8 + · · · − 18 + 20 S 2 = 1 + 2 + 3 · · · + 15 + 16 6. S 6 = 1 + 2 + 4 + 8 + · · · + 1024 2. 7. S 7 = 64 + 128 + · · · + 1024 3. S 3 = 8 + 9 + · · · + 15 + 16 1 1 1 1 4. S 4 = 3 + 6 + 9 · · · + 45 + 48 8. S 8 = 1 − + − + ··· + 3 9 27 729 Somme des termes d’une suite arithmétique ou géométrique. Théorème. Soit (a n ) une suite. n X a m + a n 1. Si (a n ) est une suite arithmétique de raison r alors a k = (n − m + 1) · 2 k=m n X a n+1 − a m 2. Si (a n ) est une suite géométrique de raison q alors a k = q − 1 k=m"
+  },
+  {
+   "id": "4-11",
+   "chapter": 4,
+   "number": 11,
+   "section": "4.4",
+   "subsection": null,
+   "page": 35,
+   "pages": [
+    35
+   ],
+   "image": "ex/4-11.png",
+   "width": 985,
+   "height": 194,
+   "text": "Calculer les sommes ci-dessous. 18 8 7 X X −k X k 1. 5k − 1 3. −3 · 2 5. u k avec u k = 2 . k=3 k=3 k=3 12 50 4 \u001a \u001a X X u n+1 = u n + 7 X u n+1 = 3u n 2. 3 − 2k 4. u n avec 6. u k avec u 1 = 3 u 1 = −2 k=3 n=1 k=1"
+  },
+  {
+   "id": "4-12",
+   "chapter": 4,
+   "number": 12,
+   "section": "4.4",
+   "subsection": null,
+   "page": 35,
+   "pages": [
+    35
+   ],
+   "image": "ex/4-12.png",
+   "width": 1020,
+   "height": 312,
+   "text": "(Somme Soit la suite des nombres impairs. Exercice 12 des nombres impairs). (i n ) n∈N ∗ 1. Déterminer une formule explicite pour la suite (i n ). 2. En déduire la nature de la suite (i n ). 3. En déduire une expression en fonction de n pour la somme des n nombres premiers impairs. Sommes télescopiques. Théorème. La somme des n premières différences successives d’une suite (a n ) n∈N est égale à a n − a 0 . n−1 X a k+1 − a k = a n − a 0 k=0"
+  },
+  {
+   "id": "4-13",
+   "chapter": 4,
+   "number": 13,
+   "section": "4.4",
+   "subsection": null,
+   "page": 35,
+   "pages": [
+    35
+   ],
+   "image": "ex/4-13.png",
+   "width": 972,
+   "height": 220,
+   "text": "1. Soit (a n ) et (b n ) les suites définie par a 0 = 2 et a n+1 = a n + 3n + 1 et b n = a n+1 − a n pour tout n ∈ N. (a) Déterminer la nature de la suite (b n ). n−1 X (b) En déduire une expression de b k en fonction de n. k=0 (c) En déduire une expression de a n en fonction de n. 2. Reprendre les questions précédentes avec la suite (a n ) définie par a 0 = 3 et a n+1 = a n + 5 n . 2"
+  },
+  {
+   "id": "4-14",
+   "chapter": 4,
+   "number": 14,
+   "section": "4.4",
+   "subsection": null,
+   "page": 35,
+   "pages": [
+    35
+   ],
+   "image": "ex/4-14.png",
+   "width": 1031,
+   "height": 68,
+   "text": "Pour tout n ∈ N , notons S n = 1 + 2 + 3 + ... + n . Montrer par récurrence que pour tout entier ∗ 2 2 2 2 ∗ n(n+1)(2n+1) n ∈ N , S n = 6 ."
+  },
+  {
+   "id": "4-15",
+   "chapter": 4,
+   "number": 15,
+   "section": "4.5",
+   "subsection": null,
+   "page": 35,
+   "pages": [
+    35,
+    36
+   ],
+   "image": "ex/4-15.png",
+   "width": 943,
+   "height": 381,
+   "text": "Calculer les limites des suites suivantes. 2 √ 1 1 1. u n = n + 2n − 4 4. u n = n n 7. u n = (n + n )( n 2 − 5) u n = −n + 5 u = 2n − 1 8. u n = 1 3 3+n 2. 5. n 2+ n 3. u n = 6. u n = −3 + 9. u n = (2 − n 2 )( ) 5 √ 5 1 √ 1 3+ n n+4 n−2 Avec forme indéterminée."
+  },
+  {
+   "id": "4-16",
+   "chapter": 4,
+   "number": 16,
+   "section": "4.5",
+   "subsection": null,
+   "page": 36,
+   "pages": [
+    36
+   ],
+   "image": "ex/4-16.png",
+   "width": 861,
+   "height": 168,
+   "text": "Calculer les limites des suites suivantes par factorisation. 3 1. u n = n − 2n 4. u n = 2n+4 7. u n = 2 2 n−5 n +2 2n −1 2 2. u n = n − n 5. u n = n + 3n − n 8. u n = n+1 2 2 3 n +2n √ 2 2n 3n+ n 3. u n = 3n − n + 2 6. u n = 1−n 2 9. u n = 2n+3"
+  },
+  {
+   "id": "4-17",
+   "chapter": 4,
+   "number": 17,
+   "section": "4.5",
+   "subsection": null,
+   "page": 36,
+   "pages": [
+    36
+   ],
+   "image": "ex/4-17.png",
+   "width": 894,
+   "height": 129,
+   "text": "Calculer les limites des suites suivantes par comparaison. √ n 2 n (−1) 1. 3. 5. u n = 3n + 1 u n = (n + 1) + (−1) n u n = 4 + √ n cos(n) sin(n) 2. u n = −n − sin(n) 4. u n = 5 + n 2 6. u n = 42 − n 5"
+  },
+  {
+   "id": "4-18",
+   "chapter": 4,
+   "number": 18,
+   "section": "4.5",
+   "subsection": null,
+   "page": 36,
+   "pages": [
+    36
+   ],
+   "image": "ex/4-18.png",
+   "width": 998,
+   "height": 140,
+   "text": "Calculer les limites des suites suivantes. 2 cos(n) 1. u n = 2n 3 +5n 2 −1 3. u n = 25 + n 5. u n = 3 − 4 n +3n−8 n n √ n 2 n 1 2. n 4. n 6. n+1− n u = n + (−1) u = n 2 u n = √ √ n"
+  },
+  {
+   "id": "4-19",
+   "chapter": 4,
+   "number": 19,
+   "section": "4.5",
+   "subsection": null,
+   "page": 36,
+   "pages": [
+    36
+   ],
+   "image": "ex/4-19.png",
+   "width": 1030,
+   "height": 543,
+   "text": "X k Exercice 19 (Limite de la somme des puissances d’un nombre.). Soit (S n ) la suite définie par S n = q k=0 où q est un nombre réel strictement compris entre −1 et 1. 1. Déterminer une formule explicite pour S n . 2. En déduire lim S n . n7→ +∞ +∞ X k Dans la suite cette limite sera notée q . k=0 3. En déduire les valeurs des sommes suivantes. (a) 1 + 2 + 14 + 18 + · · · 1 (b) 1 + 13 + 19 + 27 + ··· 1 (c) 1 + + 2 + + ··· √ 1 1 √ 1 2 2 2 4. (Le diable réside dans les détails.) Déterminer l’erreur dans le raisonnement ci-dessous. +∞ X k 1 q = . 1 − q k=0 +∞ X k 1 Donc pour q = 2 on a 2 = . 1 − 2 k=0 C’est à dire 1 + 2 + 4 + 8 + 16 + · · · = −1."
+  },
+  {
+   "id": "4-20",
+   "chapter": 4,
+   "number": 20,
+   "section": "4.6",
+   "subsection": null,
+   "page": 36,
+   "pages": [
+    36,
+    37
+   ],
+   "image": "ex/4-20.png",
+   "width": 814,
+   "height": 364,
+   "text": "Soit (u n ) la suite définie par u 0 = 0 et u n+1 = u n + 2n + 1 pour tout n ∈ N. 1. Variations. Étudier les variations de la suite (u n ) 2. Limite. (a) Montrer par récurrence que u n ≥ n pour tout n ∈ N. (b) En déduire la limite de u n . 3. Forme explicite. (a) Calculer les premiers termes de la suite (u n ). (b) Conjecturer une expression de u n en fonction de n. (c) Démontrer par récurrence votre conjecture."
+  },
+  {
+   "id": "4-21",
+   "chapter": 4,
+   "number": 21,
+   "section": "4.6",
+   "subsection": null,
+   "page": 37,
+   "pages": [
+    37
+   ],
+   "image": "ex/4-21.png",
+   "width": 640,
+   "height": 303,
+   "text": "Soit (u n ) la suite définie par u 0 = 0 et u n+1 = u n + 1. p 2 1. Variations. Étudier les variations de la suite (u n ) 2. Limite. √ (a) Montrer par récurrence que u n ≥ n pour tout n ∈ N. (b) En déduire la limite de (u n ). 3. Forme explicite. (a) Calculer les premiers termes de la suite (u n ). (b) Conjecturer une expression de u n en fonction de n. (c) Démontrer par récurrence votre conjecture."
+  },
+  {
+   "id": "4-22",
+   "chapter": 4,
+   "number": 22,
+   "section": "4.6",
+   "subsection": null,
+   "page": 37,
+   "pages": [
+    37
+   ],
+   "image": "ex/4-22.png",
+   "width": 1031,
+   "height": 174,
+   "text": "(Bac Scientifique). Soit (u n ) la suite définie par u 0 = −3 et u n+1 = 6−u . Soit (v n ) la suite définie 9 n v n = u −3 . 1 n 1. Démontrer que la suite (v n ) est arithmétique de raison 3 . −1 2. En déduire l’expression de v n puis de u n en fonction de n. 3. Déterminer la limite de (u n )."
+  },
+  {
+   "id": "4-23",
+   "chapter": 4,
+   "number": 23,
+   "section": "4.6",
+   "subsection": null,
+   "page": 37,
+   "pages": [
+    37
+   ],
+   "image": "ex/4-23.png",
+   "width": 976,
+   "height": 302,
+   "text": "(Bac Scientifique 2018). Soit (u n ) la suite définie par u 0 = 1 et u n+1 = u +8 . u n n 1. Étude générale. (a) Démontrer par récurrence que u n est positif pour tout n ∈ N. (b) Étudier les variations de la suite (u n ). (c) La suite (u n ) est-elle convergente ? 2. Forme explicite. Soit (v n ) la suite définie pour tout n ∈ N par v n = 1 + u . 7 n (a) Montrer que la suite (v n ) est une suite géométrique de raison 8 dont on précisera le premier terme. (b) Justifier que u n = 8 n+1 −1 . 7 (c) Déterminer la limite de la suite (u n )."
+  },
+  {
+   "id": "4-24",
+   "chapter": 4,
+   "number": 24,
+   "section": "4.6",
+   "subsection": null,
+   "page": 37,
+   "pages": [
+    37
+   ],
+   "image": "ex/4-24.png",
+   "width": 1032,
+   "height": 265,
+   "text": "(Bac Scientifique 2019). Soit f la fonction définie sur [0; 4] par f (x) = 4+x . Soit (u n ) la suite définie 2+3x par u 0 = 3 et u n+1 = f (u n ) pour tout n ∈ N. 1. Justifier que la suite (u n ) est bien définie. 2. Calculer u 1 . 3. Montrer que la fonction f est croissante sur [0; 4]. 4. Montrer que 1 ≤ u n+1 ≤ u n ≤ 3. 5. Montrer que la suite (u n ) converge vers une limite l. 6. Déterminer l."
+  },
+  {
+   "id": "4-25",
+   "chapter": 4,
+   "number": 25,
+   "section": "4.6",
+   "subsection": null,
+   "page": 37,
+   "pages": [
+    37,
+    38
+   ],
+   "image": "ex/4-25.png",
+   "width": 1032,
+   "height": 234,
+   "text": "(L’algorithme de Héron d’Alexandrie (1 siècle de notre ère)). Soit f la fonction définie sur er R par f (x) = 12 (x + x ). Soit (u n ) la suite définie par u 0 = 5 et u n+1 = f (u n ) pour tout n ∈ N. ∗ 2 1. Justifier que la suite (u n ) est bien définie. 2. Étudier les variations de f . √ 3. Montrer que 2 ≤ u n+1 ≤ u n pour tout n ∈ N. 4. En déduire que la suite (u n ) est convergente et déterminer sa limite. √ 5. Déterminer u 100 à l’aide d’un tableur puis en déduire une valeur approchée de 2."
+  },
+  {
+   "id": "4-26",
+   "chapter": 4,
+   "number": 26,
+   "section": "4.7",
+   "subsection": null,
+   "page": 38,
+   "pages": [
+    38
+   ],
+   "image": "ex/4-26.png",
+   "width": 1032,
+   "height": 1210,
+   "text": "(Le triangle de Sierpinski). Considérons un triangle équilatéral de côtés de longueur égale à 1, puis effectuons la transformation suivante : on divise ce triangle en quatre triangles équilatéraux isométriques et on enlève celui du milieu (cf. représentation ci-dessous). Ensuite on itère cette transformation pour chaque triangles restants. On obtient ainsi une suite de figures géométriques planes dont les trois premières représentations sont données ci-dessous : Notons : • T n la figure obtenue après la n itération. ieme • t n le nombre de triangle gris de T n . • p n le périmètre de T n . • a n l’aire de T n . Étude du nombre de triangle gris. 1. Déterminer les premiers termes de la suite (t n ). 2. Déterminer une formule de récurrence pour la suite (t n ). 3. En déduire la nature de la suite (t n ). 4. En déduire une formule explicite pour la suite (t n ). Étude du périmètre. 1. Exprimer p n en fonction de t n . 2. Déduire des questions précédentes : (a) Les premiers termes de la suite (p n ). (b) Une formule de récurrence pour la suite (p n ). (c) Une formule explicite pour la suite (p n ). (d) La nature de la suite (p n ). (e) Les variations de la suite (p n ). (f) La limite de la suite (p n ). Étude de l’aire. 1. Exprimer a n en fonction de t n . 2. Déduire des questions précédentes : (a) Les premiers termes de la suite (a n ). (b) Une formule de récurrence pour la suite (a n ). (c) Une formule explicite pour la suite (a n ). (d) La nature de la suite (a n ). (e) Les var"
+  },
+  {
+   "id": "4-27",
+   "chapter": 4,
+   "number": 27,
+   "section": "4.7",
+   "subsection": null,
+   "page": 38,
+   "pages": [
+    38,
+    39,
+    40
+   ],
+   "image": "ex/4-27.png",
+   "width": 1031,
+   "height": 557,
+   "text": "(Quel contrat choisir ?) Au moment de l’embauche, une entreprise propose à ses futurs employés deux types de contrat relatifs aux primes. Les primes sont versées une fois par an en fin d’année. • Contrat 1 : La première année, l’entreprise verse 15000 TL. Le montant de la prime augmente de 1000T L chaque année. • Contrat 2 : La première année, l’entreprise verse 15000 TL. Le montant de la prime augmente de 5% chaque année. 1. Étude du Contrat 1 : Notons u n le montant de la prime à la fin de l’année n. (a) Déterminer u 1 , u 2 et u 3 . (b) Exprimer u n+1 en fonction de u n . Quelle est la nature de la suite (u n ) ? (c) Pour tout n ∈ N exprimer u n en fonction de n. ∗ 2. Étude du Contrat 2 : Notons v n le montant de la prime à la fin de l’année n. (a) Déterminer v 1 , v 2 et v 3 . (b) Exprimer v n+1 en fonction de v n . Quelle est la nature de la suite (v n ) ? (c) Pour tout n ∈ N exprimer v n en fonction de n. ∗ 3. Si je pense rester moins de 10 ans dans l’entreprise, quel contrat vaut-il mieux choisir ? 4. À partir de combien d’années dans l’entreprise l’autre contrat devient-il plus avantageux ? 5. Vérifier vos résultats à l’aide d’un tableur."
+  },
+  {
+   "id": "4-28",
+   "chapter": 4,
+   "number": 28,
+   "section": "4.8",
+   "subsection": "4.8.1",
+   "page": 40,
+   "pages": [
+    40
+   ],
+   "image": "ex/4-28.png",
+   "width": 553,
+   "height": 178,
+   "text": "Soit (a n ) la suite définie par 6 − n a n = · a n−1 et a 1 = 2. Quelle est la valeur de n a 5 ? 2 3 2 3 A) 1 B) C) D) E) 3 4 5 5"
+  },
+  {
+   "id": "4-29",
+   "chapter": 4,
+   "number": 29,
+   "section": "4.8",
+   "subsection": "4.8.1",
+   "page": 40,
+   "pages": [
+    40
+   ],
+   "image": "ex/4-29.png",
+   "width": 520,
+   "height": 178,
+   "text": "Soit (a n ) la suite définie par 8 − n a n = · a n−1 et a 1 = 1. Quelle est la valeur de n a 6 ? 5 5 6 A) 1 B) C) D) E) 5! 6 6! 5!"
+  },
+  {
+   "id": "4-30",
+   "chapter": 4,
+   "number": 30,
+   "section": "4.8",
+   "subsection": "4.8.1",
+   "page": 40,
+   "pages": [
+    40
+   ],
+   "image": "ex/4-30.png",
+   "width": 553,
+   "height": 125,
+   "text": "Soit (a n ) une suite satisfaisant a 1 = 1 et a n+1 = n · a n . Quelle est la valeur de a 4 ? 2 A) 12 B) 16 C) 24 D) 36 E) 48"
+  },
+  {
+   "id": "4-31",
+   "chapter": 4,
+   "number": 31,
+   "section": "4.8",
+   "subsection": "4.8.1",
+   "page": 40,
+   "pages": [
+    40
+   ],
+   "image": "ex/4-31.png",
+   "width": 520,
+   "height": 190,
+   "text": "Soit (a n ) la suite définie par pair \u001a n−5 a n = n −3 . 2 n impair 6 Quelle est la valeur de a 10 + a 3 ? 7 5 3 5 1 A) B) C) D) E) 2 2 2 3 3"
+  },
+  {
+   "id": "4-32",
+   "chapter": 4,
+   "number": 32,
+   "section": "4.8",
+   "subsection": "4.8.1",
+   "page": 40,
+   "pages": [
+    40
+   ],
+   "image": "ex/4-32.png",
+   "width": 553,
+   "height": 145,
+   "text": "(a n ) = sin( · n) . Quelle est la valeur de \u0001 2 a 45 ? 1 1 A) −1 B) − C) 0 D) E) 1 2 2"
+  },
+  {
+   "id": "4-33",
+   "chapter": 4,
+   "number": 33,
+   "section": "4.8",
+   "subsection": "4.8.1",
+   "page": 40,
+   "pages": [
+    40
+   ],
+   "image": "ex/4-33.png",
+   "width": 520,
+   "height": 136,
+   "text": "a n = (3n + 2)(n + 1) et b n = (2n + 1)(n − 1). Quelle est le terme général de la suite (2a n − 3b n ) ? A) −11n − 6 B) 12n + 6 C) 10n + 3 D) 13n + 7 E) 11n + 6"
+  },
+  {
+   "id": "4-34",
+   "chapter": 4,
+   "number": 34,
+   "section": "4.8",
+   "subsection": "4.8.1",
+   "page": 40,
+   "pages": [
+    40
+   ],
+   "image": "ex/4-34.png",
+   "width": 553,
+   "height": 124,
+   "text": "a n+2 = 2a n+1 − a n et a 1 = 6, a 2 = 14. Quelle est la valeur de a 4 ? A) 22 B) 28 C) 30 D) 40 E) 44"
+  },
+  {
+   "id": "4-35",
+   "chapter": 4,
+   "number": 35,
+   "section": "4.8",
+   "subsection": "4.8.1",
+   "page": 40,
+   "pages": [
+    40
+   ],
+   "image": "ex/4-35.png",
+   "width": 520,
+   "height": 139,
+   "text": "a n+1 = 2 · a n et a 14 = 156. Quelle est la n+1 valeur de a 11 ? 4 6 3 7 5 A) B) C) D) E) 7 5 2 3 2"
+  },
+  {
+   "id": "4-36",
+   "chapter": 4,
+   "number": 36,
+   "section": "4.8",
+   "subsection": "4.8.1",
+   "page": 40,
+   "pages": [
+    40
+   ],
+   "image": "ex/4-36.png",
+   "width": 553,
+   "height": 204,
+   "text": "Sachant que (a n ) = ( 3n−1 ), quel est le 2n deuxième terme de la suite (a n+2 ) ? 4 3 8 5 12 A) B) C) D) E) 5 4 11 7 17 Réponses : D-A-D-C-E-D-C-A-C"
+  },
+  {
+   "id": "4-37",
+   "chapter": 4,
+   "number": 37,
+   "section": "4.8",
+   "subsection": "4.8.2",
+   "page": 41,
+   "pages": [
+    41
+   ],
+   "image": "ex/4-37.png",
+   "width": 553,
+   "height": 124,
+   "text": "Soit (a n ) la suite définie par a n+1 = a n + 2 et a 2 = 8. Quelle est la valeur de a 10 ? A) 12 B) 16 C) 20 D) 24 E) 30"
+  },
+  {
+   "id": "4-38",
+   "chapter": 4,
+   "number": 38,
+   "section": "4.8",
+   "subsection": "4.8.2",
+   "page": 41,
+   "pages": [
+    41
+   ],
+   "image": "ex/4-38.png",
+   "width": 520,
+   "height": 124,
+   "text": "Soit (a n ) la suite arithmétique satisfaisant a 5 = 12 et a 15 = 32. Quelle est la valeur de a 4 ? A) 8 B) 10 C) 12 D) 14 E) 16"
+  },
+  {
+   "id": "4-39",
+   "chapter": 4,
+   "number": 39,
+   "section": "4.8",
+   "subsection": "4.8.2",
+   "page": 41,
+   "pages": [
+    41
+   ],
+   "image": "ex/4-39.png",
+   "width": 553,
+   "height": 196,
+   "text": "Soit un quadrilatère convexe dont les mesures des angles sont quatres termes consécutifs d’une suite arithmétique. Sachant que la plus petite mesure de ses angles est 60 , quelle est la valeur de la plus grande ◦ mesure de ses angles ? A) 140 B) 135 C) 130 D) 120 E) 115"
+  },
+  {
+   "id": "4-40",
+   "chapter": 4,
+   "number": 40,
+   "section": "4.8",
+   "subsection": "4.8.2",
+   "page": 41,
+   "pages": [
+    41
+   ],
+   "image": "ex/4-40.png",
+   "width": 520,
+   "height": 134,
+   "text": "Sachant que (a n ) est une suite arithmétique, a 13 − 2a 10 + a 19 quelle est la valeur de ? a 21 − a 17 A) 1 B) 2 C) 3 D) 4 E) 5"
+  },
+  {
+   "id": "4-41",
+   "chapter": 4,
+   "number": 41,
+   "section": "4.8",
+   "subsection": "4.8.2",
+   "page": 41,
+   "pages": [
+    41
+   ],
+   "image": "ex/4-41.png",
+   "width": 553,
+   "height": 125,
+   "text": "Sachant qu’une suite arithmétique vérifie a 5 = x − 7 et a 17 = x + 11, quel terme a pour valeur x + 26 ? A) a 23 B) a 25 C) a 27 D) a 29 E) a 31"
+  },
+  {
+   "id": "4-42",
+   "chapter": 4,
+   "number": 42,
+   "section": "4.8",
+   "subsection": "4.8.2",
+   "page": 41,
+   "pages": [
+    41
+   ],
+   "image": "ex/4-42.png",
+   "width": 553,
+   "height": 125,
+   "text": "Soit (a n ) la suite géométrique satisfaisant a 2 = 2 et a 6 = 32. Quelle est la valeur de a 4 ? A) 8 B) 12 C) 16 D) 18 E) 20"
+  },
+  {
+   "id": "4-43",
+   "chapter": 4,
+   "number": 43,
+   "section": "4.8",
+   "subsection": "4.8.2",
+   "page": 41,
+   "pages": [
+    41
+   ],
+   "image": "ex/4-43.png",
+   "width": 520,
+   "height": 164,
+   "text": "Soit (a n ) la suite géométrique dont les deux 3 premiers termes sont respectivement et 3. Quelle est la 2 valeur du sixième terme ? A) 24 B) 28 C) 32 D) 48 E) 52"
+  },
+  {
+   "id": "4-44",
+   "chapter": 4,
+   "number": 44,
+   "section": "4.8",
+   "subsection": "4.8.2",
+   "page": 41,
+   "pages": [
+    41
+   ],
+   "image": "ex/4-44.png",
+   "width": 553,
+   "height": 124,
+   "text": "Trois termes consécutifs d’une suite géo- métrique sont x−2, x+1 et x+5. Quelle est la valeur de x ? A) 10 B) 11 C) 12 D) 13 E) 14"
+  },
+  {
+   "id": "4-45",
+   "chapter": 4,
+   "number": 45,
+   "section": "4.8",
+   "subsection": "4.8.2",
+   "page": 41,
+   "pages": [
+    41
+   ],
+   "image": "ex/4-45.png",
+   "width": 520,
+   "height": 148,
+   "text": "Soit (a n ) une suite géométrique positive telle que a 3 + a 4 + a 5 = 16 et a 6 + a 7 + a 8 = 432. Quelle est la raison de cette suite ? A) 2 B) 3 C) 4 D) 6 E) 9"
+  },
+  {
+   "id": "4-46",
+   "chapter": 4,
+   "number": 46,
+   "section": "4.8",
+   "subsection": "4.8.2",
+   "page": 41,
+   "pages": [
+    41
+   ],
+   "image": "ex/4-46.png",
+   "width": 553,
+   "height": 249,
+   "text": "2x + 1, 3x + 2 et 5x + 3 sont trois termes consécutifs d’une suite géométrique. Quelle est la somme des valeurs possibles de x ? A) 2 B) 3 C) 7 D) 11 E) 13 Réponses : D-B-D-C-C-A-D-B-B-D-C"
+  },
+  {
+   "id": "4-47",
+   "chapter": 4,
+   "number": 47,
+   "section": "4.8",
+   "subsection": "4.8.2",
+   "page": 41,
+   "pages": [
+    41
+   ],
+   "image": "ex/4-47.png",
+   "width": 520,
+   "height": 172,
+   "text": "a + 3, 8, b + 2 sont trois termes consécutifs d’une suite arithmétique et a + 1, 8, b + 4 sont trois termes consécutifs d’une suite géométrique. Quelle est la valeur de a + b ? 2 A) 21 B) 36 C) 53 D) 144 E) 153"
+  },
+  {
+   "id": "4-48",
+   "chapter": 4,
+   "number": 48,
+   "section": "4.8",
+   "subsection": "4.8.3",
+   "page": 42,
+   "pages": [
+    42
+   ],
+   "image": "ex/4-48.png",
+   "width": 553,
+   "height": 148,
+   "text": "La somme des n premiers termes d’une suite arithmétique (a n ) est S n = n − 2n. Quelle est la 2 valeur de a 4 ? A) 2 B) 4 C) 5 D) 8 E) 10"
+  },
+  {
+   "id": "4-49",
+   "chapter": 4,
+   "number": 49,
+   "section": "4.8",
+   "subsection": "4.8.3",
+   "page": 42,
+   "pages": [
+    42
+   ],
+   "image": "ex/4-49.png",
+   "width": 520,
+   "height": 148,
+   "text": "Soit (a n ) une suite arithmétique telle que a 6 = 17 et a 17 − a 11 = 18. Quelle est la valeur de la somme des 15 premiers termes ? A) 345 B) 515 C) 535 D) 575 E) 600"
+  },
+  {
+   "id": "4-50",
+   "chapter": 4,
+   "number": 50,
+   "section": "4.8",
+   "subsection": "4.8.3",
+   "page": 42,
+   "pages": [
+    42
+   ],
+   "image": "ex/4-50.png",
+   "width": 553,
+   "height": 159,
+   "text": "La somme des n premiers termes d’une suite arithmétique est 16n − 4n . Quelle est le terme général de 2 la suite ? A) 12 − 8n B) 20 − 8n C) 21 − 8n D) 24 + 8n E) 22 + 8n"
+  },
+  {
+   "id": "4-51",
+   "chapter": 4,
+   "number": 51,
+   "section": "4.8",
+   "subsection": "4.8.3",
+   "page": 42,
+   "pages": [
+    42
+   ],
+   "image": "ex/4-51.png",
+   "width": 520,
+   "height": 148,
+   "text": "La somme des 10 premiers termes d’une suite arithmétique (a n ) est 120 et a 1 + a 6 = 16. Quelle est la valeur de a 17 ? A) 23 B) 25 C) 27 D) 30 E) 35"
+  },
+  {
+   "id": "4-52",
+   "chapter": 4,
+   "number": 52,
+   "section": "4.8",
+   "subsection": "4.8.3",
+   "page": 42,
+   "pages": [
+    42
+   ],
+   "image": "ex/4-52.png",
+   "width": 553,
+   "height": 148,
+   "text": "La somme S n des n premiers termes d’une suite géométrique vérifie S 6 = 28 · S 3 . Quelle est la raison de la suite géométrique ? A) 5 B) 3 C) 2 D) −2 E) −3"
+  },
+  {
+   "id": "4-53",
+   "chapter": 4,
+   "number": 53,
+   "section": "4.8",
+   "subsection": "4.8.3",
+   "page": 42,
+   "pages": [
+    42
+   ],
+   "image": "ex/4-53.png",
+   "width": 520,
+   "height": 148,
+   "text": "Le premier terme d’une suite géométrique est 324, le n terme est 36 et la somme des n premiers ieme termes est 468. Quelle est la valeur du 4 terme ? eme A) 108 B) 72 C) 27 D) 18 E) 12"
+  },
+  {
+   "id": "4-54",
+   "chapter": 4,
+   "number": 54,
+   "section": "4.8",
+   "subsection": "4.8.3",
+   "page": 42,
+   "pages": [
+    42
+   ],
+   "image": "ex/4-54.png",
+   "width": 553,
+   "height": 284,
+   "text": "Soit (a n ) une suite géométrique de premier 10 X terme a 1 = 2 et de raison 3. Quelle est la valeur de a k ? k=1 10 10 10 1 − 3 3 − 1 A) 3 − 1 B) C) 2 2 10 3 + 1 10 D) E) 1 − 3 2 Réponses : C-A-B-E-B-E-A"
+  },
+  {
+   "id": "4-55",
+   "chapter": 4,
+   "number": 55,
+   "section": "4.8",
+   "subsection": "4.8.3",
+   "page": 42,
+   "pages": [
+    42,
+    43
+   ],
+   "image": "ex/4-55.png",
+   "width": 1032,
+   "height": 1825,
+   "text": "(Le flocon de von Koch). Considérons un triangle équilatéral de côtés de longueur égale à 1, puis effectuons la transformation suivante : on divise chaque côtés en trois segments de même longueur et on remplace celui du milieu par deux segments joints de longueur (cf. représentation ci-dessous). Ensuite on itère cette transformation 1 3 pour chaque segments du bord de la figure. On obtient ainsi une suite de figures géométriques planes dont les trois premières représentations sont données ci-dessous : n =0 n =1 n =2 Notons : • F n la figure obtenue après la n itération. ieme • c n le nombre de côtés de F n . • l n la longueur des côtés de F n . • p n le périmètre de F n . • a n l’aire de F n . Étude du nombre de côtés. 1. Déterminer les premiers termes de la suite (c n ). 2. Déterminer une formule de récurrence pour la suite (c n ). 3. En déduire la nature de la suite (c n ). 4. En déduire une forme explicite pour la suite (c n ). Étude de la longueur des côtés. 1. Déterminer les premiers termes de la suite (l n ). 2. Déterminer une formule de récurrence pour la suite (l n ). 3. En déduire la nature de la suite (l n ). 4. En déduire une forme explicite pour la suite (l n ). Étude du périmètre. 1. Exprimer p n en fonction de c n et l n . 2. Déduire des questions précédentes : (a) Les premiers termes de la suite (p n ). (b) Une formule de récurrence pour la suite (p n ). (c) Une formule explicite pour la suite (p n ). (d) La nature de la suite (p n ). (e) Les variations de la s"
+  },
+  {
+   "id": "4-56",
+   "chapter": 4,
+   "number": 56,
+   "section": "4.8",
+   "subsection": "4.8.3",
+   "page": 43,
+   "pages": [
+    43,
+    44
+   ],
+   "image": "ex/4-56.png",
+   "width": 802,
+   "height": 549,
+   "text": "X Exercice 56. (Le nombre d’Euler) Soit (S n ) la suite définie par S n = . k! k=0 1. Premiers termes. Déterminer les premiers termes de la suite (S n ). 2. Variations. Déterminer les variations de la suite (S n ). 3. Encadrement. (a) Minoration. Justifier l’inégalité S n ≥ 2 pour tout n ∈ N . ∗ (b) Majoration. 1 1 ∗ i. Justifier l’inégalité ≤ pour tout k ∈ N . k−1 k! 2 ii. En déduire l’inégalité S n ≤ 3 pour tout n ∈ N. 4. Convergence. Déduire des questions précédentes que la suite (S n ) est convergente. La limite de cette suite sera noté e et appelé nombre d’Euler. n X 1 e := lim n7→ +∞ k! k=0 5. Valeur approchée. Déterminer une valeur approchée de e à l’aide d’un tableur."
+  },
+  {
+   "id": "4-57",
+   "chapter": 4,
+   "number": 57,
+   "section": "4.8",
+   "subsection": "4.8.3",
+   "page": 44,
+   "pages": [
+    44
+   ],
+   "image": "ex/4-57.png",
+   "width": 1032,
+   "height": 316,
+   "text": "(Somme des cubes). Soit n ∈ N. Le but de cet exercice est de déterminer la somme des cubes des n premiers entiers naturels n X 3 k k=0 1. À l’aide d’un développement montrer que (k + 1) − k = 4k + 6k + 4k + 1. 4 4 3 2 n X 4 4 4 2. Justifier que (k + 1) − k = (n + 1) . k=0 n 2 2 X 3 n (n + 1) 3. Déduire des questions précédentes que k = . 4 k=0"
+  },
+  {
+   "id": "4-58",
+   "chapter": 4,
+   "number": 58,
+   "section": "4.9",
+   "subsection": "4.9.1",
+   "page": 44,
+   "pages": [
+    44,
+    45
+   ],
+   "image": "ex/4-58.png",
+   "width": 906,
+   "height": 164,
+   "text": "Déterminer les limites des suites ci-dessous et justifier en utilisant la définition. 2 √ 1. u n = n 4. u n = n 7. u n = n 2. u n = 3n 5. u n = n 8. u n = 2n+1 1 1−3n 3. u n = 3n + 2 6. u n = n − 3 9. u n = n + 2n + 1 2 2"
+  },
+  {
+   "id": "4-59",
+   "chapter": 4,
+   "number": 59,
+   "section": "4.9",
+   "subsection": "4.9.2",
+   "page": 45,
+   "pages": [
+    45
+   ],
+   "image": "ex/4-59.png",
+   "width": 1033,
+   "height": 767,
+   "text": "1. Soit l’équation E : x − 2 = 0. 2 (a) Déterminer l’ensemble des solutions de cette équation. f (x n ) (b) Une première suite. Soit (x n ) n∈N la suite définie par x 0 = 5 et x n+1 = x n − pour tout n ∈ N. ′ f (x n ) i. Si (x n ) converge vers une limite l, quelles peuvent être les valeurs de cette limite ? (Dans la suite on supposera que (x n ) est convergente. Pour une preuve de cette convergence voir Exercice 25). 1 2 ii. Vérifier que x n+1 = (x n + ) pour tout n ∈ N. 2 x n iii. Déterminer les premiers termes de la suite (x n ). iv. À l’aide d’un tableur déterminer x 10 . v. Que peut-on en déduire ? (c) Une deuxième suite. Reprendre les questions précédentes en prenant x 0 = −5. Que remarquez-vous ? 2. Soit l’équation F : x − 2 = 0. 3 (a) Déterminer l’ensemble des solutions de cette équation. f (y n ) (b) Définition de la suite. Soit (y n ) n∈N la suite définie par y 0 = 6 et y n+1 = y n − pour tout n ∈ N. ′ f (y n ) i. Si (y n ) converge vers une limite l, quelle est la valeur de cette limite ? (Dans la suite on supposera que (y n ) est convergente.) 2 1 ii. Vérifier que y n+1 = (y n + ). 2 3 y n iii. Déterminer les premiers termes de la suite (y n ). iv. À l’aide d’un tableur déterminer y 10 . v. Que peut-on en déduire ? √ √ √ 3 √ 3 √ 4 √ 4 3. S’inspirer des questions précédentes pour déterminer des valeurs approchées de 3, 5, 3, 5, 3 et 5. √ 4. S’inspirer des questions précédentes pour écrire un algorithme Python calculant une valeur approchée de q p où p ∈ N \\ {0; 1} "
+  },
+  {
+   "id": "4-60",
+   "chapter": 4,
+   "number": 60,
+   "section": "4.9",
+   "subsection": "4.9.3",
+   "page": 45,
+   "pages": [
+    45,
+    46,
+    47
+   ],
+   "image": "ex/4-60.png",
+   "width": 1031,
+   "height": 566,
+   "text": "Le but de cet exercice est de déterminer le développement en série entière de la fonction puis 1 − x d’en déduire des sommes infinies et d’autres développements en séries entières. n X k 1. Soit n ∈ N and x ∈] − 1; 1[. Exprimer x en fonction de x et de n. k=0 2. En déduire : 1 (a) le développement en série entière de sur x ∈] − 1; 1[. 1 − x 1 (b) Le développement en série entière de sur ] − 1; 1[. 1+ x 1 (c) Le développement en série entière de sur ] − 1; 1[. 2 1 + x 1 (d) Le développement en série entière de √ sur [0; 1[. 1+ x 3. En déduire la valeur des sommes suivantes. (a) 1 + 2 + 14 + 18 + · · · 1 (b) 1 − 12 + 14 − 18 + · · · (c) −1 + 13 − 19 + 27 − ··· 1 (d) 1 − 4 + 16 − 64 + · · · 1 1 1 (e) 1 + + 12 + + ··· √ 1 √ 1 2 2 2"
+  },
+  {
+   "id": "5-1",
+   "chapter": 5,
+   "number": 1,
+   "section": "5.1",
+   "subsection": "5.1.1",
+   "page": 47,
+   "pages": [
+    47
+   ],
+   "image": "ex/5-1.png",
+   "width": 1031,
+   "height": 277,
+   "text": "Soit f une fonction dont la courbe représentative est donnée ci dessous. Écrire chaque aire A, B et C à l’aide d’une intégrale."
+  },
+  {
+   "id": "5-2",
+   "chapter": 5,
+   "number": 2,
+   "section": "5.1",
+   "subsection": "5.1.2",
+   "page": 47,
+   "pages": [
+    47
+   ],
+   "image": "ex/5-2.png",
+   "width": 929,
+   "height": 348,
+   "text": "Soit f une fonction dont la représentation graphique est donnée ci-dessous Calculer les intégrales suivantes. R −3 R −1 R 4 R 7 1. −5 f (x)dx 2. −3 f (x)dx 3. −1 f (x)dx 4. 4 f (x)dx"
+  },
+  {
+   "id": "5-3",
+   "chapter": 5,
+   "number": 3,
+   "section": "5.1",
+   "subsection": "5.1.2",
+   "page": 47,
+   "pages": [
+    47
+   ],
+   "image": "ex/5-3.png",
+   "width": 872,
+   "height": 89,
+   "text": "(Intégrale d’une fonction affine) Calculer les intégrales suivantes. R 4 R 1 R 5 1. 2 x + 1 dx 2. −2 3 − x dx 3. −2 2x − 4 dx"
+  },
+  {
+   "id": "5-4",
+   "chapter": 5,
+   "number": 4,
+   "section": "5.2",
+   "subsection": "5.2.1",
+   "page": 48,
+   "pages": [
+    48
+   ],
+   "image": "ex/5-4.png",
+   "width": 861,
+   "height": 174,
+   "text": "Déterminer une primitive pour chacune des fonctions f suivantes. 3 √ 1. f (x) = 1 4. f (x) = x 7. f (x) = x √ 3 2. f (x) = x 5. f (x) = x 4 8. f (x) = x 1 2 3. f (x) = x 6. f (x) = x 3 9. f (x) = 5 x 2 1 √ 1"
+  },
+  {
+   "id": "5-5",
+   "chapter": 5,
+   "number": 5,
+   "section": "5.2",
+   "subsection": "5.2.1",
+   "page": 48,
+   "pages": [
+    48
+   ],
+   "image": "ex/5-5.png",
+   "width": 1016,
+   "height": 202,
+   "text": "R R R Théorème. u(x) + λv(x)dx = u(x)dx + λ v(x)dx. Déterminer une primitive pour chacune des fonctions f suivantes. 3 2 √ 3 √ 1. f (x) = x − 7x + 8 3. f (x) = 2 5. f (x) = x + 2 x + 2 5 2 2x −7x −4 2 x 2 3 2. f (x) = x 4. f (x) = x 6. f (x) = x x +5x √ 3 x √ +2"
+  },
+  {
+   "id": "5-6",
+   "chapter": 5,
+   "number": 6,
+   "section": "5.2",
+   "subsection": "5.2.1",
+   "page": 48,
+   "pages": [
+    48
+   ],
+   "image": "ex/5-6.png",
+   "width": 972,
+   "height": 90,
+   "text": "Déterminer la primitive F vérifiant la condition donnée pour chacune des fonctions f suivantes. 1. f (x) = 1 − x + x − x et F (1) = 0 2. f (x) = 1 + x 2 − et F (1) = 1 2 3 1 √ 1 x"
+  },
+  {
+   "id": "5-7",
+   "chapter": 5,
+   "number": 7,
+   "section": "5.2",
+   "subsection": "5.2.1",
+   "page": 48,
+   "pages": [
+    48,
+    49
+   ],
+   "image": "ex/5-7.png",
+   "width": 1032,
+   "height": 937,
+   "text": "R ′ R Théorème. t (x)ϕ(t(x)) dx = ( ϕ(t) dt)(t(x)) Déterminer une primitive de chacune des fonctions suivantes en utilisant la méthode de votre choix. √ 1. f (x) = 4(4x − 1) 4. f (x) = 2x x + 1 7. f (x) = (x 2 −5x+6) 2 3 2 4x−10 √ 5 2. f (x) = (2x + 7) 5. f (x) = x 1 − x 8. f (x) = 6 2 3 √ 1 2x−3 √ 2x+1 3. f (x) = 3 3x + 2 6. f (x) = (4x+3) 2 9. f (x) = 2 1 √ x +x+1 Méthode 1 : Reconnaitre la dérivée d’une composée. 2 5 Exemple. f (x) = 2x(3 + x ) . 2 5  f (x) = 2x (3 + x ) |{z}   t ′ (x) | {z 5 }  t(x)  Z 2 6  2 5 (3 + x ) ⇒ 2x(3 + x ) dx = + c 6 6 Z t   5  t dt = + c   6 Méthode 2 : Faire un changement de variable. 2 5 Exemple. f (x) = 2x(3 + x ) . 2 t = 3 + x dt = 2xdx Z Z Z 6 2 6 2 5 2 5 5 t (3 + x ) 2x(3 + x ) dx = (3 + x ) 2x dx = t dt = + c = + c 6 6 Fonctions trigonométriques et leurs réciproques. Théorème. R R √ −1 1. sin(x)dx = − cos(x) + c 4. 2 dx = arccos(x) + c 1−x R R 1 2. cos(x)dx = sin(x) + c 5. 2 dx = arctan(x) + c 1+x R √ 1 R −1 3. 2 dx = arcsin(x) + c 6. 1+x 2 dx = arccotan(x) + c 1−x"
+  },
+  {
+   "id": "5-8",
+   "chapter": 5,
+   "number": 8,
+   "section": "5.2",
+   "subsection": "5.2.1",
+   "page": 49,
+   "pages": [
+    49
+   ],
+   "image": "ex/5-8.png",
+   "width": 949,
+   "height": 168,
+   "text": "Déterminer une primitive de chacune des fonctions f ci-dessous. 1. f (x) = cos(7x) 4. f (x) = 1+9x 2 7. f (x) = 2 3 √ 1 9−4x 2. f (x) = sin(2x − 6) 5. f (x) = 6+4x 2 8. f (x) = sin(x) cos(x) 1 p 1 2 cos(x) 3. 6. 9. sin (x) f (x) = 2 f (x) = √ f (x) = 2 4+4x 1−4x 2"
+  },
+  {
+   "id": "5-9",
+   "chapter": 5,
+   "number": 9,
+   "section": "5.2",
+   "subsection": "5.2.1",
+   "page": 49,
+   "pages": [
+    49
+   ],
+   "image": "ex/5-9.png",
+   "width": 853,
+   "height": 161,
+   "text": "1. Le but des deux questions suivantes est de déterminer une primitive de f (x) = 2x 2 +8x+10 . 1 (a) Écrire le dénominateur sous forme canonique. (b) En déduire une primitive de f à l’aide d’un changement de variable. 2. Reprendre les deux questions précédentes avec f (x) = x 2 +6x+10 et f (x) = 3x 2 +6x+9 1 1"
+  },
+  {
+   "id": "5-10",
+   "chapter": 5,
+   "number": 10,
+   "section": "5.2",
+   "subsection": "5.2.1",
+   "page": 49,
+   "pages": [
+    49
+   ],
+   "image": "ex/5-10.png",
+   "width": 871,
+   "height": 166,
+   "text": "1. Le but des deux questions suivantes est de déterminer une primitive de f (x) = 2 . 1 √−2x −8x−6 (a) Écrire le radical du dénominateur sous forme canonique. (b) En déduire une primitive de f à l’aide d’un changement de variable. 2. Reprendre les deux questions précédentes avec f (x) = 2 et f (x) = 2 1 1 √−x −6x−8 √−9x −18x+27"
+  },
+  {
+   "id": "5-11",
+   "chapter": 5,
+   "number": 11,
+   "section": "5.2",
+   "subsection": "5.2.2",
+   "page": 49,
+   "pages": [
+    49
+   ],
+   "image": "ex/5-11.png",
+   "width": 949,
+   "height": 335,
+   "text": "Calculer les intégrales suivantes. 3 1 Z π Z Z √ dx x dx 11. cos(x) + sin(x) dx 1. 6. 0 3 −π Z 3 Z 3 3 3 π 2. 2 dx 7. 2x − dx Z 2 2 12. −2 2 x x cos(x) dx Z 4 Z 0 0 3. x dx 8. 9(3x + 1) dx 4 −1 Z 2 2 2 Z 0 Z 2 13. dx 2 −4 2 0 4 + x 4. x dx 9. dx 2 −1 1 (1 + 4x) √ Z 2 Z 1 Z 3 1 3 1 5. dx 10. √ dx 14. √ dx 2 2 1 x 3 2 3x + 2 0 3 − x"
+  },
+  {
+   "id": "5-12",
+   "chapter": 5,
+   "number": 12,
+   "section": "5.2",
+   "subsection": "5.2.3",
+   "page": 49,
+   "pages": [
+    49,
+    50
+   ],
+   "image": "ex/5-12.png",
+   "width": 1032,
+   "height": 264,
+   "text": "Calculer les intégrales suivantes. Z 1 Z 1 Z 10 Z 2 2 1 ln(x) 1. e dx 3. xe dx 5. dx 7. dx 1−2x x +2 0 0 2 x 1 x Z 1 Z ln(3) x Z 4 2 e 1 1 2. 2xe dx 4. dx 6. √ − dx x x 0 0 e + 2 1 2 x x"
+  },
+  {
+   "id": "5-13",
+   "chapter": 5,
+   "number": 13,
+   "section": "5.2",
+   "subsection": "5.2.4",
+   "page": 50,
+   "pages": [
+    50
+   ],
+   "image": "ex/5-13.png",
+   "width": 999,
+   "height": 188,
+   "text": "Soit f la fonction définie pour tout x ∈ R par f (x) = x . 3 1. Établir le tableau de signes de f . 2. Calculer une primitive de f . 3. Calculer l’aire de la surface comprise entre la courbe de f et les droites d’équation x = 1, x = 2 et y = 0. 4. Calculer l’aire de la surface comprise entre la courbe de f et les droites d’équation x = −2, x = 0 et y = 0. 5. Calculer l’aire de la surface comprise entre la courbe de f et les droites d’équation x = −2, x = 1 et y = 0."
+  },
+  {
+   "id": "5-14",
+   "chapter": 5,
+   "number": 14,
+   "section": "5.2",
+   "subsection": "5.2.4",
+   "page": 50,
+   "pages": [
+    50
+   ],
+   "image": "ex/5-14.png",
+   "width": 997,
+   "height": 128,
+   "text": "Soit g la fonction définie pour tout x ∈ R par g(x) = 9x − 9. 2 1. Établir le tableau de signes de g. 2. Calculer une primitive de g. 3. Calculer l’aire de la surface comprise entre la courbe de g et les droites d’équation x = −2, x = 1 et y = 0."
+  },
+  {
+   "id": "5-15",
+   "chapter": 5,
+   "number": 15,
+   "section": "5.2",
+   "subsection": "5.2.4",
+   "page": 50,
+   "pages": [
+    50
+   ],
+   "image": "ex/5-15.png",
+   "width": 983,
+   "height": 177,
+   "text": "2 Exercice 15. Soit f et g les fonctions définies pour tout x ∈ R par f (x) = 2 et g(x) = x x + 1. √ 2x +1 2 x +1 1. Établir le tableau de signes de f . 2. Démontrer que g (x) = f (x) pour tout réel x. ′ 3. En déduire l’expression de toutes les primitives de f . 4. Calculer l’aire de la surface comprise entre la courbe de f et les droites d’équation x = 2, x = 3 et y = 0."
+  },
+  {
+   "id": "5-16",
+   "chapter": 5,
+   "number": 16,
+   "section": "5.2",
+   "subsection": "5.2.4",
+   "page": 50,
+   "pages": [
+    50
+   ],
+   "image": "ex/5-16.png",
+   "width": 1032,
+   "height": 189,
+   "text": "Soit f la fonction définie pour tout x ∈]−∞, 1] par f (x) = et dont la courbe représentative 2 (x − 2) 2 x + 1 est donnée ci-dessous. Soit g la fonction définie pour tout x ∈] − ∞, 1] par g(x) = . x − 2 1. Établir un lien entre f et g et le démontrer. 2. En déduire l’expression de toutes les primitives de f sur ] − ∞, 1]. 3. Déterminer l’aire comprise entre la courbe de f et les droites d’équation x = −2, x = 1 et y = 0."
+  },
+  {
+   "id": "5-17",
+   "chapter": 5,
+   "number": 17,
+   "section": "5.3",
+   "subsection": null,
+   "page": 50,
+   "pages": [
+    50
+   ],
+   "image": "ex/5-17.png",
+   "width": 928,
+   "height": 167,
+   "text": "À l’aide du théorème d’intégration par parties ci-dessus, calculer les intégrales ci-dessous. Z π 1 1 Z Z 1. x sin(x) dx xe dx arcsin(x) dx 3. 5. x 0 0 0 Z π Z 5 Z e 2 ln(x) 2. x cos(x) dx 4. ln(x) dx 6. dx 2 0 1 1 x"
+  },
+  {
+   "id": "5-18",
+   "chapter": 5,
+   "number": 18,
+   "section": "5.3",
+   "subsection": null,
+   "page": 50,
+   "pages": [
+    50,
+    51
+   ],
+   "image": "ex/5-18.png",
+   "width": 1032,
+   "height": 258,
+   "text": "√ 2 1 x 1. Vérifier que 1 − x = √ − √ . 2 2 2 1 − x 1 − x 1 2. Déterminer une primitive de √ . 2 1 − x Z 2 Z x p p 3. À l’aide d’une intégration par partie, montrer que √ dx = −x 1 − x + 1 − x dx. 2 2 2 1 − x √ 4. Déduire des questions précédentes une primitive de 1 − x . 2"
+  },
+  {
+   "id": "5-19",
+   "chapter": 5,
+   "number": 19,
+   "section": "5.3",
+   "subsection": null,
+   "page": 51,
+   "pages": [
+    51
+   ],
+   "image": "ex/5-19.png",
+   "width": 613,
+   "height": 39,
+   "text": "Déterminer une primitive de la fonction f (x) = x e . 2 x"
+  },
+  {
+   "id": "5-20",
+   "chapter": 5,
+   "number": 20,
+   "section": "5.3",
+   "subsection": null,
+   "page": 51,
+   "pages": [
+    51
+   ],
+   "image": "ex/5-20.png",
+   "width": 722,
+   "height": 86,
+   "text": "R π t R π t Exercice 20. On considère les intégrales I = 0 e sin(t)dt et J = 0 e cos(t)dt. 1. Exprimer I en fonction de J et J en fonction de I. 2. En déduire les valeurs de ces deux intégrales."
+  },
+  {
+   "id": "5-21",
+   "chapter": 5,
+   "number": 21,
+   "section": "5.3",
+   "subsection": null,
+   "page": 51,
+   "pages": [
+    51,
+    52
+   ],
+   "image": "ex/5-21.png",
+   "width": 797,
+   "height": 368,
+   "text": "On considère les fonctions f et g définies sur R par : −t e 1 f (t) = et g(t) = t t 2 e + 1 (e + 1) 1. Démontrer que pour tout réel t on a : t t e e g(t) = 1 − − . t t 2 e + 1 (e + 1) 1 t 1 t 2.a) Déterminer les intégrales 0 e t +1 dt et 0 (e t +1) 2 dt. R e R e R 1 b) En déduire 0 g(t)dt. R 1 R 1 3.a) En utilisant une intégration par parties, exprimer 0 f (t)dt en fonction de 0 g(t)dt. R 1 b) En déduire la valeur exacte de 0 f (t)dt. c) Interpréter ce résultat de manière géométrique."
+  },
+  {
+   "id": "5-22",
+   "chapter": 5,
+   "number": 22,
+   "section": "5.4",
+   "subsection": "5.4.1",
+   "page": 52,
+   "pages": [
+    52
+   ],
+   "image": "ex/5-22.png",
+   "width": 553,
+   "height": 198,
+   "text": "Calculer 3x + 1 dx. A) 3x + c B) 32 x + c C) 23 x + x + c 2 2 2 D) 32 x + x + c E) 23 x + c 2 2 √"
+  },
+  {
+   "id": "5-23",
+   "chapter": 5,
+   "number": 23,
+   "section": "5.4",
+   "subsection": "5.4.1",
+   "page": 52,
+   "pages": [
+    52
+   ],
+   "image": "ex/5-23.png",
+   "width": 462,
+   "height": 127,
+   "text": "√ 4 dx =? x 1 12 √ 12 √ 12 √ A) 12 x + c B) x + c C) x x + c 13 12 √ 12 12 √ D) 12 x x + c E) 13 x x + c"
+  },
+  {
+   "id": "5-25",
+   "chapter": 5,
+   "number": 25,
+   "section": "5.4",
+   "subsection": "5.4.1",
+   "page": 52,
+   "pages": [
+    52
+   ],
+   "image": "ex/5-25.png",
+   "width": 380,
+   "height": 215,
+   "text": "x (6x − 4x + 3) dx = ? 2 3 A) x − x + x + c 5 4 3 B) x − x − x + c 6 4 3 C) 6x − 4x + 3x + c 5 3 2 D) x − x + x + c 6 4 3 E) 6x − x + x + c 5 3 2"
+  },
+  {
+   "id": "5-24",
+   "chapter": 5,
+   "number": 24,
+   "section": "5.4",
+   "subsection": "5.4.1",
+   "page": 52,
+   "pages": [
+    52
+   ],
+   "image": "ex/5-24.png",
+   "width": 553,
+   "height": 134,
+   "text": "√ dx = ? x √ √ √ A) 1 + 2 x + c B) x − 2 x + c C) x + 2 x + c √ √ x D) x + x + c E) x + 2 + c"
+  },
+  {
+   "id": "5-26",
+   "chapter": 5,
+   "number": 26,
+   "section": "5.4",
+   "subsection": "5.4.1",
+   "page": 52,
+   "pages": [
+    52
+   ],
+   "image": "ex/5-26.png",
+   "width": 553,
+   "height": 217,
+   "text": "dx = ? 2 x A) 3x + 6x − x + c 3 1 B) 3x − 6x + x + c 3 1 C) 3x − 6x − x 2 + c 3 1 D) 3x − 6x − x + c 3 1 E) x − 6x − x + c 3 1"
+  },
+  {
+   "id": "5-27",
+   "chapter": 5,
+   "number": 27,
+   "section": "5.4",
+   "subsection": "5.4.1",
+   "page": 52,
+   "pages": [
+    52
+   ],
+   "image": "ex/5-27.png",
+   "width": 432,
+   "height": 119,
+   "text": "3 Exercice 27. 8x dx =? A) 2x + c B) 8x + c C) x + c 4 4 4 D) x + c E) 2x + c 3 3"
+  },
+  {
+   "id": "5-28",
+   "chapter": 5,
+   "number": 28,
+   "section": "5.4",
+   "subsection": "5.4.1",
+   "page": 52,
+   "pages": [
+    52
+   ],
+   "image": "ex/5-28.png",
+   "width": 553,
+   "height": 299,
+   "text": "2 Exercice 28. 4 (x + 1)x dx =? A) 2x + x + c B) x + 2x + c C) x + x + c 4 2 4 2 4 2 D) x + 4x + c E) 2x + 2x + c 4 2 4 2 Z 3 4"
+  },
+  {
+   "id": "5-29",
+   "chapter": 5,
+   "number": 29,
+   "section": "5.4",
+   "subsection": "5.4.1",
+   "page": 52,
+   "pages": [
+    52
+   ],
+   "image": "ex/5-29.png",
+   "width": 328,
+   "height": 229,
+   "text": "2 Exercice 29. x(x − 1) dx =? 7 7 5 3 A) 32 x 2 − 5x 2 + x 2 + c 2 7 5 5 3 3 B) 72 x 2 − x 2 + x 2 + c 2 2 7 2 5 2 3 C) 27 x 2 − x 2 + x 2 + c 5 3 7 4 5 2 3 D) 27 x 2 − x 2 + x 2 + c 5 3 7 4 5 2 3 E) 27 x 2 + x 2 + x 2 + c 5 3"
+  },
+  {
+   "id": "5-31",
+   "chapter": 5,
+   "number": 31,
+   "section": "5.4",
+   "subsection": "5.4.1",
+   "page": 52,
+   "pages": [
+    52
+   ],
+   "image": "ex/5-31.png",
+   "width": 466,
+   "height": 120,
+   "text": "′ 2 Exercice 31. f (x)x dx + 2 f (x)x dx =? A) xf (x) + c B) x f (x) + c C) f (x) + c 2 D) xf (x) + c E) x f (x) + c ′ 2 ′"
+  },
+  {
+   "id": "5-30",
+   "chapter": 5,
+   "number": 30,
+   "section": "5.4",
+   "subsection": "5.4.1",
+   "page": 52,
+   "pages": [
+    52
+   ],
+   "image": "ex/5-30.png",
+   "width": 553,
+   "height": 196,
+   "text": "dx =? 2 x A) 2x + 3x + c B) x + x + c C) x − x + c 2 2 3 2 3 D) 2x + 3x + c E) x − x + c 2 3 3 2 Réponses : D-B-C-C-E-A-B-D-B-B"
+  },
+  {
+   "id": "5-33",
+   "chapter": 5,
+   "number": 33,
+   "section": "5.4",
+   "subsection": "5.4.1",
+   "page": 53,
+   "pages": [
+    53
+   ],
+   "image": "ex/5-33.png",
+   "width": 520,
+   "height": 143,
+   "text": "Soit f la fonction telle que f (x) = 4x + 5 ′ et dont la courbe représentative passe par (1; 4). Quelle est la valeur de f (−1) ? A) −6 B) −5 C) −4 D) −3 E) −2"
+  },
+  {
+   "id": "5-32",
+   "chapter": 5,
+   "number": 32,
+   "section": "5.4",
+   "subsection": "5.4.1",
+   "page": 53,
+   "pages": [
+    53
+   ],
+   "image": "ex/5-32.png",
+   "width": 553,
+   "height": 121,
+   "text": "dx + x − 1 dx =? 2 x − 3x + 9 A) x + x + c B) 2x + c C) x − 2x + c 2 2 D) x + 2x + c E) x + c 2 2"
+  },
+  {
+   "id": "5-34",
+   "chapter": 5,
+   "number": 34,
+   "section": "5.4",
+   "subsection": "5.4.1",
+   "page": 53,
+   "pages": [
+    53
+   ],
+   "image": "ex/5-34.png",
+   "width": 553,
+   "height": 136,
+   "text": "xf (x) dx = x − 2x + 4. Quelle est la 4 3 valeur de f (1) ? A) 2 B) 1 C) 0 D) −1 E) −2"
+  },
+  {
+   "id": "5-35",
+   "chapter": 5,
+   "number": 35,
+   "section": "5.4",
+   "subsection": "5.4.1",
+   "page": 53,
+   "pages": [
+    53
+   ],
+   "image": "ex/5-35.png",
+   "width": 520,
+   "height": 189,
+   "text": "dx = . Déterminer 2 3x + x 3x + 1 −1 f (x). 3x − 1 3x x A) B) C) x 3x − 1 1 − 3x x +1 x D) E) 3x − 1 3x − 1"
+  },
+  {
+   "id": "5-36",
+   "chapter": 5,
+   "number": 36,
+   "section": "5.4",
+   "subsection": "5.4.1",
+   "page": 53,
+   "pages": [
+    53
+   ],
+   "image": "ex/5-36.png",
+   "width": 553,
+   "height": 135,
+   "text": "f (x) = 4x − 8x dx. Quel est le produit 3 2 des abscisses des extrema de f ? A) 0 B) 1 C) 2 D) 3 E) 4"
+  },
+  {
+   "id": "5-37",
+   "chapter": 5,
+   "number": 37,
+   "section": "5.4",
+   "subsection": "5.4.1",
+   "page": 53,
+   "pages": [
+    53
+   ],
+   "image": "ex/5-37.png",
+   "width": 520,
+   "height": 191,
+   "text": "5 3 4 Exercice 37. (x−1)(x −3x +x+1) dx+ (x−1)(x + 4x + x ) dx = ? 3 2 7 x 7 7 A) + c B) x + x + c C) x − x + c 7 7 7 x x D) + x +1 E) − x + c 7 7"
+  },
+  {
+   "id": "5-38",
+   "chapter": 5,
+   "number": 38,
+   "section": "5.4",
+   "subsection": "5.4.1",
+   "page": 53,
+   "pages": [
+    53
+   ],
+   "image": "ex/5-38.png",
+   "width": 553,
+   "height": 124,
+   "text": "Sachant que f (x) = 12x , f (0) = −5 et ′′ 2 ′ f (1) = −2, quelle est la valeur de f (0) ? A) 5 B) 2 C) 1 D) −1 E) −2"
+  },
+  {
+   "id": "5-39",
+   "chapter": 5,
+   "number": 39,
+   "section": "5.4",
+   "subsection": "5.4.1",
+   "page": 53,
+   "pages": [
+    53
+   ],
+   "image": "ex/5-39.png",
+   "width": 522,
+   "height": 191,
+   "text": "Soit f une fonction bijective telle que d Z f (x + x) = 2x + 2x + 3 dx. Déterminer f (5). 2 2 −1 dx A) 0 B) 1 C) 2 D) 3 E) 4 Réponses : D-A-E-B-B-D-B-D-C"
+  },
+  {
+   "id": "5-40",
+   "chapter": 5,
+   "number": 40,
+   "section": "5.4",
+   "subsection": "5.4.1",
+   "page": 53,
+   "pages": [
+    53
+   ],
+   "image": "ex/5-40.png",
+   "width": 553,
+   "height": 162,
+   "text": "√ dx = ? p 2 x + 5 p √ p √ A) x x + 5 + c B) x + c C) x + 5 + c 2 2 2 p √ 1 D) ln( x + 5) + c E) √ + c 2 p 2 x + 5"
+  },
+  {
+   "id": "5-41",
+   "chapter": 5,
+   "number": 41,
+   "section": "5.4",
+   "subsection": "5.4.1",
+   "page": 54,
+   "pages": [
+    54
+   ],
+   "image": "ex/5-41.png",
+   "width": 553,
+   "height": 170,
+   "text": "x(x + 1) dx = ? 2 3 2 6 2 2 2 x + 1 x + x (x + 1) A) + c B) + c C) + c 4 4 8 2 4 2 2 (x + 1) (x + 1) D) + c E) + c 8 4"
+  },
+  {
+   "id": "5-42",
+   "chapter": 5,
+   "number": 42,
+   "section": "5.4",
+   "subsection": "5.4.1",
+   "page": 54,
+   "pages": [
+    54
+   ],
+   "image": "ex/5-42.png",
+   "width": 520,
+   "height": 120,
+   "text": "Sachant que f (x) = 3x et f (1) = 4, quelle ′ 2 est la valeur de f (−2) ? A) −5 B) −4 C) −3 D) −2 E) −1"
+  },
+  {
+   "id": "5-43",
+   "chapter": 5,
+   "number": 43,
+   "section": "5.4",
+   "subsection": "5.4.1",
+   "page": 54,
+   "pages": [
+    54
+   ],
+   "image": "ex/5-43.png",
+   "width": 553,
+   "height": 170,
+   "text": "dx = ? 3x + 1 2 2 3x 3x 3 A) + x + c B) − x + c C) x − x + c 2 2 2 3 3x D) x + x + c E) − 2x + c 2"
+  },
+  {
+   "id": "5-44",
+   "chapter": 5,
+   "number": 44,
+   "section": "5.4",
+   "subsection": "5.4.1",
+   "page": 54,
+   "pages": [
+    54
+   ],
+   "image": "ex/5-44.png",
+   "width": 522,
+   "height": 356,
+   "text": "dx = ? 2 (x − 3) 3 A) x − + c x − 3 3 B) x + + c x − 3 3 C) x − + c x +3 1 D) x − + c x − 3 1 E) x + + c x − 3 Réponses : D-A-B-A-D"
+  },
+  {
+   "id": "5-45",
+   "chapter": 5,
+   "number": 45,
+   "section": "5.4",
+   "subsection": "5.4.1",
+   "page": 54,
+   "pages": [
+    54
+   ],
+   "image": "ex/5-45.png",
+   "width": 553,
+   "height": 140,
+   "text": "Déterminer (x − 2x + 1) (2x − 2) dx. 2 4 2 2 3 x −2x+1 (x −2x+1) 2 5 A) 5 + c B) 3 + c C) (x −2x+1) +c 2 5 2 4 (x −2x+1) (x −2x+1) D) 5 + c E) 4 + c"
+  },
+  {
+   "id": "5-46",
+   "chapter": 5,
+   "number": 46,
+   "section": "5.4",
+   "subsection": "5.4.2",
+   "page": 54,
+   "pages": [
+    54
+   ],
+   "image": "ex/5-46.png",
+   "width": 553,
+   "height": 116,
+   "text": "Calculer (x + 1) dx. 2 −1 1 1 8 A) B) C) 1 D) E) 3 3 2 3"
+  },
+  {
+   "id": "5-47",
+   "chapter": 5,
+   "number": 47,
+   "section": "5.4",
+   "subsection": "5.4.2",
+   "page": 54,
+   "pages": [
+    54
+   ],
+   "image": "ex/5-47.png",
+   "width": 522,
+   "height": 227,
+   "text": "Sachant que f (x) dx = 10 et −3 Z 3 Z 1 f (x) dx = 5, quelle est la valeur de 2f (x) dx ? 1 −3 A) −10 B) −5 C) 5 D) 10 E) 30 4 0 4"
+  },
+  {
+   "id": "5-48",
+   "chapter": 5,
+   "number": 48,
+   "section": "5.4",
+   "subsection": "5.4.2",
+   "page": 54,
+   "pages": [
+    54
+   ],
+   "image": "ex/5-48.png",
+   "width": 553,
+   "height": 278,
+   "text": "Posons A = f (x) dx et B = f (x) dx. 1 5 Z 10 Sachant que f (x) dx = 24 et A − B = 2, quelle est la 1 Z 5 valeur de 3f (x) dx ? 1 A) 11 B) 26 C) 33 D) 36 E) 39 Réponses : D-D-E-A"
+  },
+  {
+   "id": "5-49",
+   "chapter": 5,
+   "number": 49,
+   "section": "5.4",
+   "subsection": "5.4.2",
+   "page": 54,
+   "pages": [
+    54
+   ],
+   "image": "ex/5-49.png",
+   "width": 504,
+   "height": 97,
+   "text": "x − 2 dx + x + 5 dx + 9 dx =? 0 4 0 A) 8 B) 7 C) 6 D) 5 E) 4"
+  },
+  {
+   "id": "5-51",
+   "chapter": 5,
+   "number": 51,
+   "section": "5.4",
+   "subsection": "5.4.2",
+   "page": 55,
+   "pages": [
+    55
+   ],
+   "image": "ex/5-51.png",
+   "width": 520,
+   "height": 153,
+   "text": "Sachant que dx = m, quelle 0 x sin(x) − x Z 0 1 + sin(x) est la valeur de dx ? 3 x A) −3m B) −m C) 0 D) m E) 3m"
+  },
+  {
+   "id": "5-50",
+   "chapter": 5,
+   "number": 50,
+   "section": "5.4",
+   "subsection": "5.4.2",
+   "page": 55,
+   "pages": [
+    55
+   ],
+   "image": "ex/5-50.png",
+   "width": 553,
+   "height": 95,
+   "text": "3 Exercice 50. (x + 1) dx =? −2 A) 16 B) 18 C) 20 D) 22 E) 24"
+  },
+  {
+   "id": "5-52",
+   "chapter": 5,
+   "number": 52,
+   "section": "5.4",
+   "subsection": "5.4.2",
+   "page": 55,
+   "pages": [
+    55
+   ],
+   "image": "ex/5-52.png",
+   "width": 553,
+   "height": 163,
+   "text": "Sachant que 2x − 1 dx = a, quelle est la −1 Z 5 valeur de 4 − 8x dx ? −1 a A) 4a B) 2a C) D) −2a E) −4a 4"
+  },
+  {
+   "id": "5-53",
+   "chapter": 5,
+   "number": 53,
+   "section": "5.4",
+   "subsection": "5.4.2",
+   "page": 55,
+   "pages": [
+    55
+   ],
+   "image": "ex/5-53.png",
+   "width": 522,
+   "height": 228,
+   "text": "Sachant que f (x) dx = 6 et 2 Z 5 Z 2 −f (x) dx = 3, quelle est la valeur de −f (x) dx ? 10 10 A) −9 B) −3 C) 0 D) 3 E) 9 Z 10 3"
+  },
+  {
+   "id": "5-54",
+   "chapter": 5,
+   "number": 54,
+   "section": "5.4",
+   "subsection": "5.4.2",
+   "page": 55,
+   "pages": [
+    55
+   ],
+   "image": "ex/5-54.png",
+   "width": 553,
+   "height": 162,
+   "text": "Sachant que cos (x) dx = p, quelle est 2 1 Z 1 3 sin (x) − sin(x) la valeur de dx ? a 2 p p A) −2p B) − C) −p D) E) 2p 2 2"
+  },
+  {
+   "id": "5-55",
+   "chapter": 5,
+   "number": 55,
+   "section": "5.4",
+   "subsection": "5.4.2",
+   "page": 55,
+   "pages": [
+    55
+   ],
+   "image": "ex/5-55.png",
+   "width": 502,
+   "height": 95,
+   "text": "dx = ? −10 3 A) −20 B) −10 C) 0 D) 10 E) 20"
+  },
+  {
+   "id": "5-56",
+   "chapter": 5,
+   "number": 56,
+   "section": "5.4",
+   "subsection": "5.4.2",
+   "page": 55,
+   "pages": [
+    55
+   ],
+   "image": "ex/5-56.png",
+   "width": 553,
+   "height": 473,
+   "text": "Soit f une fonction dont la courbe représen- tative est donnée ci-dessous. Z 0 Quelle est la valeur de f (x)f (x) dx ? 2 ′ −3 A) 3 B) 6 C) 9 D) 18 E) 27 Réponses : C-D-A-E-D-C-C-B"
+  },
+  {
+   "id": "5-57",
+   "chapter": 5,
+   "number": 57,
+   "section": "5.4",
+   "subsection": "5.4.2",
+   "page": 55,
+   "pages": [
+    55
+   ],
+   "image": "ex/5-57.png",
+   "width": 520,
+   "height": 413,
+   "text": "Soit f une fonction dont la courbe représen- tative est donnée ci-dessous. Sachant que A 1 = 6 et A 2 = 13, quelle est la valeur de Z 2 2f (2) + 6f (6) − f (x) dx ? −6 1 3 A) B) 1 C) 2 D) E) 4 2 2"
+  },
+  {
+   "id": "5-58",
+   "chapter": 5,
+   "number": 58,
+   "section": "5.4",
+   "subsection": "5.4.3",
+   "page": 56,
+   "pages": [
+    56
+   ],
+   "image": "ex/5-58.png",
+   "width": 553,
+   "height": 313,
+   "text": "A 1 = 12 et A 2 = 4. Z c Quelle est la valeur de f (x) dx ? a A) 11 B) 8 C) 4 D) −4 E) −8"
+  },
+  {
+   "id": "5-59",
+   "chapter": 5,
+   "number": 59,
+   "section": "5.4",
+   "subsection": "5.4.3",
+   "page": 56,
+   "pages": [
+    56
+   ],
+   "image": "ex/5-59.png",
+   "width": 474,
+   "height": 313,
+   "text": "A 1 = 6, A 2 = 9 et A 3 = 4. Z 6 Quelle est la valeur de f (x) dx ? −4 A) −1 B) 0 C) 2 D) 4 E) 6"
+  },
+  {
+   "id": "5-61",
+   "chapter": 5,
+   "number": 61,
+   "section": "5.4",
+   "subsection": "5.4.3",
+   "page": 56,
+   "pages": [
+    56
+   ],
+   "image": "ex/5-61.png",
+   "width": 520,
+   "height": 163,
+   "text": "Quelle est l’aire de la surface bornée comprise entre la courbe d’équation y = x − x et l’axe des 3 abscisses ? 1 1 A) B) C) 1 D) 2 E) 4 4 2"
+  },
+  {
+   "id": "5-60",
+   "chapter": 5,
+   "number": 60,
+   "section": "5.4",
+   "subsection": "5.4.3",
+   "page": 56,
+   "pages": [
+    56
+   ],
+   "image": "ex/5-60.png",
+   "width": 553,
+   "height": 333,
+   "text": "f (x) dx = 2 et A 2 = 4. −2 Quelle est la valeur de A 1 ? A) 2 B) 3 C) 4 D) 5 E) 6"
+  },
+  {
+   "id": "5-62",
+   "chapter": 5,
+   "number": 62,
+   "section": "5.4",
+   "subsection": "5.4.3",
+   "page": 56,
+   "pages": [
+    56
+   ],
+   "image": "ex/5-62.png",
+   "width": 553,
+   "height": 164,
+   "text": "Quelle est l’aire de la surface comprise entre la courbe de la fonction f (x) = x + 1, l’axe des abscisses 3 et la droite d’équation x = 2 ? 23 25 27 29 15 A) B) C) D) E) 4 4 4 4 2"
+  },
+  {
+   "id": "5-63",
+   "chapter": 5,
+   "number": 63,
+   "section": "5.4",
+   "subsection": "5.4.3",
+   "page": 56,
+   "pages": [
+    56
+   ],
+   "image": "ex/5-63.png",
+   "width": 520,
+   "height": 164,
+   "text": "Quelle est l’aire de la surface bornée comprise entre la courbe d’équation y = 4 − x et la droite 2 d’équation y = 4 − 2x ? 4 2 1 1 A) B) 1 C) D) E) 3 3 3 6"
+  },
+  {
+   "id": "5-64",
+   "chapter": 5,
+   "number": 64,
+   "section": "5.4",
+   "subsection": "5.4.3",
+   "page": 56,
+   "pages": [
+    56
+   ],
+   "image": "ex/5-64.png",
+   "width": 553,
+   "height": 273,
+   "text": "Quelle est l’aire de la surface bornée com- prise entre les courbes d’équations y = x et y = 4 − x ? 2 2 √ √ 10 √ A) 4 2 B) 6 2 C) 2 3 16 √ 20 √ D) 2 E) 2 3 3 Réponses : B-A-E-B-C-A-D-D"
+  },
+  {
+   "id": "5-65",
+   "chapter": 5,
+   "number": 65,
+   "section": "5.4",
+   "subsection": "5.4.3",
+   "page": 56,
+   "pages": [
+    56
+   ],
+   "image": "ex/5-65.png",
+   "width": 520,
+   "height": 164,
+   "text": "Quelle est l’aire de la surface bornée comprise entre la courbe d’équation y = 4x et la droite 3 d’équation y = 2x ? 3 1 1 A) 2 B) C) 1 D) E) 2 2 4"
+  },
+  {
+   "id": "5-66",
+   "chapter": 5,
+   "number": 66,
+   "section": "5.4",
+   "subsection": "5.4.3",
+   "page": 57,
+   "pages": [
+    57
+   ],
+   "image": "ex/5-66.png",
+   "width": 553,
+   "height": 164,
+   "text": "Quelle est l’aire de la surface bornée comprise entre la courbe d’équation y = x et la droite 3 d’équation y = 3x ? 9 7 5 7 9 A) B) C) D) E) 2 2 2 4 4"
+  },
+  {
+   "id": "5-67",
+   "chapter": 5,
+   "number": 67,
+   "section": "5.4",
+   "subsection": "5.4.3",
+   "page": 57,
+   "pages": [
+    57
+   ],
+   "image": "ex/5-67.png",
+   "width": 520,
+   "height": 164,
+   "text": "Quelle est l’aire de la surface bornée comprise entre les courbes d’équations y = x − 4x + 4 et 2 y = 2x − x ? 2 5 3 1 A) 3 B) C) 2 D) E) 2 2 3"
+  },
+  {
+   "id": "5-69",
+   "chapter": 5,
+   "number": 69,
+   "section": "5.4",
+   "subsection": "5.4.3",
+   "page": 57,
+   "pages": [
+    57
+   ],
+   "image": "ex/5-69.png",
+   "width": 522,
+   "height": 396,
+   "text": "Quelle est l’aire de la région fermée délimitée par la courbe y = x + 2 et la droite y = 3x ? ? 2 1 1 1 1 1 A) B) C) D) E) 24 12 9 8 6 Réponses : A-E-B-E-D"
+  },
+  {
+   "id": "5-68",
+   "chapter": 5,
+   "number": 68,
+   "section": "5.4",
+   "subsection": "5.4.3",
+   "page": 57,
+   "pages": [
+    57
+   ],
+   "image": "ex/5-68.png",
+   "width": 553,
+   "height": 345,
+   "text": "Quelle est l’aire de la surface rose ? 9 11 A) 4 B) C) D) 7 E) 8 2 2"
+  },
+  {
+   "id": "5-70",
+   "chapter": 5,
+   "number": 70,
+   "section": "5.4",
+   "subsection": "5.4.3",
+   "page": 57,
+   "pages": [
+    57
+   ],
+   "image": "ex/5-70.png",
+   "width": 553,
+   "height": 163,
+   "text": "Quelle est l’aire la région fermée entre la parabole y = 4x , la tangente de la parabole y = 4x au 2 2 point A(1, 4) et l’axe des x ? 4 1 1 A) 2 B) C) 1 D) E) 3 3 2"
+  },
+  {
+   "id": "5-71",
+   "chapter": 5,
+   "number": 71,
+   "section": "5.4",
+   "subsection": "5.4.4",
+   "page": 57,
+   "pages": [
+    57
+   ],
+   "image": "ex/5-71.png",
+   "width": 553,
+   "height": 164,
+   "text": "Un mobile de déplace linéairement à une vitesse V (t) = t − t m.s . Quelle est la distance 2 −1 parcourue par ce mobile entre les temps t 1 = 0 s et t 2 = 3 s ? 5 12 15 9 A) 1 B) C) D) E) 2 5 2 2"
+  },
+  {
+   "id": "5-72",
+   "chapter": 5,
+   "number": 72,
+   "section": "5.4",
+   "subsection": "5.4.4",
+   "page": 57,
+   "pages": [
+    57
+   ],
+   "image": "ex/5-72.png",
+   "width": 522,
+   "height": 230,
+   "text": "Un mobile de déplace linéairement à une vitesse V (t) = t + 2t m.s . Quelle est la distance 2 −1 parcourue par cet objet en 3 secondes à partir du moment où il commence à se déplacer ? A) 9 B) 12 C) 15 D) 18 E) 21 Réponses : E-D-B"
+  },
+  {
+   "id": "5-73",
+   "chapter": 5,
+   "number": 73,
+   "section": "5.4",
+   "subsection": "5.4.4",
+   "page": 57,
+   "pages": [
+    57
+   ],
+   "image": "ex/5-73.png",
+   "width": 553,
+   "height": 196,
+   "text": "Le taux de production des quatre pre- miers mois d’une usine automobile est déterminé par P (t) = 100 + 2t piece/mois. Quel est le nombre total de voitures produites au cours des 4 premiers mois à compter de l’ouverture de l’usine ? A) 400 B) 416 C) 432 D) 480 E) 520"
+  },
+  {
+   "id": "5-74",
+   "chapter": 5,
+   "number": 74,
+   "section": "5.5",
+   "subsection": null,
+   "page": 58,
+   "pages": [
+    58,
+    59
+   ],
+   "image": "ex/5-74.png",
+   "width": 1030,
+   "height": 1353,
+   "text": "2 Exercice 74. Soit (I n ) la suite définie par I n = sin (x) dx pour tout n ∈ N. n 0 1. Déterminer I 0 et I 1 . 2. Calcul de I 2 . π Z 2 (a) À l’aide d’une intégration par partie, montrer que I 2 = cos (x) dx. 2 0 (b) En déduire que I 2 = I 0 − I 2 . (Indice : on pourra utiliser une formule trigonométrique bien connue) (c) En déduire I 2 . 3. Calcul de I 3 . π Z 2 (a) À l’aide d’une intégration par partie, montrer que I 3 = 2 cos (x) sin(x) dx. 2 0 (b) En déduire que I 3 = 2I 1 − 2I 3 . (c) En déduire I 3 . 4. Formule de récurrence. π Z 2 (a) À l’aide d’une intégration par parties, montrer que I n = (n − 1) cos (x) sin (x) dx pour tout n ≥ 2. 2 n−2 0 n − 1 (b) En déduire que I n = I n−2 pour tout n ≥ 2. n 5. Formule explicite. (a) Indices pairs. m Y 2k − 1 2m − 1 2m − 3 3 1 i. Montrer par récurrence sur m que I 2m = · I 0 = · · · · · · I 0 . 2k 2m 2m − 2 4 2 k=1 m π Y 2k − 1 ii. En déduire que I 2m = . 2 2k k=1 (b) Indices impairs. m Y 2k 2m 2m − 2 4 2 i. Montrer par récurrence sur m que I 2m+1 = · I 1 = · · · · · · I 1 . 2k + 1 2m + 1 2m − 1 5 3 k=1 m Y 2k ii. En déduire que I 2m+1 = . 2k + 1 k=1 I 2m 6. Limite de . I 2m+1 (a) Justifier que sin (x) > sin (x) > sin (x) pour tout x ∈]0; 2 [. 2m−1 2m 2m+1 π (b) En déduire que I 2m−1 ≥ I 2m ≥ I 2m+1 . I 2m−1 2m + 1 (c) Montrer que = . I 2m+1 2m I 2m (d) En déduire que lim = 1 par comparaison. m7→ +∞ I 2m+1 7. Formule de Wallis. m π Y 2k (a) Montrer que = I 2m . 2 2k − 1 k=1 m Y 2k + 1 (b) Montrer que 1 = I 2m+1 . 2k k=1 m π 1 I"
+  },
+  {
+   "id": "6-1",
+   "chapter": 6,
+   "number": 1,
+   "section": "6.1",
+   "subsection": null,
+   "page": 59,
+   "pages": [
+    59
+   ],
+   "image": "ex/6-1.png",
+   "width": 828,
+   "height": 154,
+   "text": "Trouver la valeur exacte des expressions trigonométriques ci-dessous : 1. sin( 6 ) − cos( 4 ) 4. sin( 6 ) 7. cos( 4 ) π π 11π 7π 2. tan( 3 ) + cos( 6 ) 5. cot( ) 8. cot( ) π π 3π 7π 4 3 3. sin ( 6 ) + cos ( 6 ) 6. sin( 4 ) 9. cos( 3 ) 2 π 2 π 5π 10π"
+  },
+  {
+   "id": "6-2",
+   "chapter": 6,
+   "number": 2,
+   "section": "6.1",
+   "subsection": null,
+   "page": 59,
+   "pages": [
+    59
+   ],
+   "image": "ex/6-2.png",
+   "width": 708,
+   "height": 150,
+   "text": "Exprimer en fonction de cos(x) ou sin(x) : 1. sin( 2 + x) + cos(−x − π) + 5 sin(−x) 4. sin(x + 100π) π 2. cos( 2 + x) + 4 sin(−x − 2 ) − sin(π + x) 5. sin(x − 79π) π π 3. cos( 2 − x) 6. cos( 2 + x) 5π 2019π"
+  },
+  {
+   "id": "6-3",
+   "chapter": 6,
+   "number": 3,
+   "section": "6.2",
+   "subsection": null,
+   "page": 59,
+   "pages": [
+    59
+   ],
+   "image": "ex/6-3.png",
+   "width": 711,
+   "height": 127,
+   "text": "1. Calculer sin( 10 ) cos( 15 ) + cos( 10 ) sin( 15 ). π π π π 2. Calculer sin( 12 ) et cos( 12 ) π π 3. Montrer l’égalité cos(x) + cos(x + 3 ) + cos(x + 3 ) = 0 pour tout réel x. 2π 4π"
+  },
+  {
+   "id": "6-4",
+   "chapter": 6,
+   "number": 4,
+   "section": "6.2",
+   "subsection": null,
+   "page": 59,
+   "pages": [
+    59
+   ],
+   "image": "ex/6-4.png",
+   "width": 1030,
+   "height": 61,
+   "text": "Soient x et y deux nombres réels appartenant à l’intervalle ]0; 2 [ et tels que tan(x) = 2 et cot(y) = 13 . π Calculer x + y."
+  },
+  {
+   "id": "6-5",
+   "chapter": 6,
+   "number": 5,
+   "section": "6.3",
+   "subsection": null,
+   "page": 59,
+   "pages": [
+    59
+   ],
+   "image": "ex/6-5.png",
+   "width": 732,
+   "height": 144,
+   "text": "Trouver la valeur exacte de chacune de ces expressions : 5π 5π π π 1. cos ( ) − sin ( ) 2 2 sin( ) cos( ) 12 12 3 3 3. − π π π π 2. 9 9 8. cos( ). sin( ) sin( ) cos( ) 12 12"
+  },
+  {
+   "id": "6-6",
+   "chapter": 6,
+   "number": 6,
+   "section": "6.3",
+   "subsection": null,
+   "page": 59,
+   "pages": [
+    59,
+    60
+   ],
+   "image": "ex/6-6.png",
+   "width": 1030,
+   "height": 171,
+   "text": "1. À l’aide de la formule de duplication du cosinus, déterminer une primitive de sin (x) et une primitive de cos (x). 2 2 2. (a) Démontrer que sin(3x) = 3 sin(x) − 4 sin (x) pour tout x ∈ R. 3 (b) En déduire une primitive de sin (x). 3 3. (a) Démontrer que cos(3x) = 4 cos (x) − 3 cos(x) pour tout x ∈ R. 3 (b) En déduire une primitive de cos (x). 3"
+  },
+  {
+   "id": "6-7",
+   "chapter": 6,
+   "number": 7,
+   "section": "6.4",
+   "subsection": null,
+   "page": 60,
+   "pages": [
+    60
+   ],
+   "image": "ex/6-7.png",
+   "width": 907,
+   "height": 122,
+   "text": "Résoudre les équations suivantes. 1. sin(x) = − 12 sur R puis sur [−π; π] 3. tan(x) = −1 sur R puis sur [−2π; 2π] √ 2. cos(x) = − 2 sur R puis sur [0; 2π] 4. cos(x) = −2 sur R 3"
+  },
+  {
+   "id": "6-8",
+   "chapter": 6,
+   "number": 8,
+   "section": "6.4",
+   "subsection": null,
+   "page": 60,
+   "pages": [
+    60
+   ],
+   "image": "ex/6-8.png",
+   "width": 871,
+   "height": 40,
+   "text": "Déterminer le nombre de solutions dans [0; 2π] de l’équation : sin (x) − 9 sin(x) = 0 3 1"
+  },
+  {
+   "id": "6-9",
+   "chapter": 6,
+   "number": 9,
+   "section": "6.4",
+   "subsection": null,
+   "page": 60,
+   "pages": [
+    60,
+    61
+   ],
+   "image": "ex/6-9.png",
+   "width": 980,
+   "height": 184,
+   "text": "Déterminer l’ensemble des solutions réelles des équations suivantes : √ 1. sin(3x) = sin( 3 − x) 5. 4 cos (x) − cos(x) − 3 = 0 9. sin(x) + 3 cos(x) = 1 π 2 √ sin(3x − ) + = 0 6. 2 sin (x) − 3 sin(x) + 1 = 0 10. cos(2x) + cos(x) = −1 π 3 2 2. 6 2 3. sin(3x) = cos(2x) 7. 3 sin (x) + cos (x) − 2 = 0 11. 2 cos(2x) + sin(x) + 3 = 0 2 2 √ 4. sin(2x) = cos(3x + 4 ) 8. tan (x) − 4 tan (x) + 3 = 0 12. 3 sin(x) − 3 cos(x) = 0 π 4 2"
+  },
+  {
+   "id": "7-1",
+   "chapter": 7,
+   "number": 1,
+   "section": "7.1",
+   "subsection": "7.1.1",
+   "page": 61,
+   "pages": [
+    61
+   ],
+   "image": "ex/7-1.png",
+   "width": 841,
+   "height": 721,
+   "text": "Soit t la translation de vecteur (4, −2). 1. Déterminer les coordonnées des images par t des points suivants. (a) A(3, 4) (b) B(−1, 2) (c) C(−2, 8) 2. Placer A, B et C ainsi que t(A), t(B) et t(C) dans le repère ci-dessous."
+  },
+  {
+   "id": "7-2",
+   "chapter": 7,
+   "number": 2,
+   "section": "7.1",
+   "subsection": "7.1.1",
+   "page": 61,
+   "pages": [
+    61
+   ],
+   "image": "ex/7-2.png",
+   "width": 979,
+   "height": 87,
+   "text": "Soit t une translation de vecteur (a, b). Déterminer (a, b) dans chacun des cas suivants. 1. t(0, 0) = (3, −1) 2. t(3, 0) = (−5, 4) 3. t(0, −2) = (4, −3) 4. t(2, −5) = (6, 3)"
+  },
+  {
+   "id": "7-3",
+   "chapter": 7,
+   "number": 3,
+   "section": "7.1",
+   "subsection": "7.1.1",
+   "page": 61,
+   "pages": [
+    61,
+    62
+   ],
+   "image": "ex/7-3.png",
+   "width": 1031,
+   "height": 101,
+   "text": "(translation inverse) Soit t la translation envoyant le point A(2, −3) sur le point B(−2, 4). Déterminer l’image par t de chacun des points suivants. −1 1. B(−2, 4) 2. C(0, 0) 3. A(2, −3) 4. D(12, −47)"
+  },
+  {
+   "id": "7-4",
+   "chapter": 7,
+   "number": 4,
+   "section": "7.1",
+   "subsection": "7.1.2",
+   "page": 62,
+   "pages": [
+    62
+   ],
+   "image": "ex/7-4.png",
+   "width": 1031,
+   "height": 177,
+   "text": "Soit r la rotation de centre O et d’angle α. Déterminer les coordonnées des images de A(1, 1) et B(−2, 3) par r dans chacun des cas suivants. 3π π π 3π 1. α = 0 6. α = 8. α = 4. α = 10. α = − π 2 6 3 4 2. α = 2 π 2π α = π α = 2π 7. α = 9. α = 3. 5. 4 3"
+  },
+  {
+   "id": "7-5",
+   "chapter": 7,
+   "number": 5,
+   "section": "7.1",
+   "subsection": "7.1.2",
+   "page": 62,
+   "pages": [
+    62
+   ],
+   "image": "ex/7-5.png",
+   "width": 1031,
+   "height": 178,
+   "text": "(rotation inverse) Soit r la rotation d’angle α et de centre l’origine et soit A un point du plan. Déterminer les coordonnées de s (A) dans chacun des cas suivants. −1 π 5π √ 1. α = et A(−1, 1) α = − A(4 3, 6) 3. et 2 6 3π √ 7π 2. α = et A(0, 2) 4. α = et A(1, 0) 4 3"
+  },
+  {
+   "id": "7-6",
+   "chapter": 7,
+   "number": 6,
+   "section": "7.1",
+   "subsection": "7.1.3",
+   "page": 62,
+   "pages": [
+    62
+   ],
+   "image": "ex/7-6.png",
+   "width": 983,
+   "height": 217,
+   "text": "Soit C un point du plan et soit s C la symétrie de centre C. 1. Déterminer les coordonnées de s C (A) dans chacun des cas suivants. (a) C(0, 0) et A(1, 1) (b) C(1, 2) et A(2, 3) (c) C(−1, 3) et A(5, −2) 2. Déterminer les coordonnées de C dans chacun des cas suivants. (a) s C (A)(0, 0) et A(1, 1) (b) s C (A)(1, 2) et A(2, 3) (c) s C (A)(−1, 3) et A(5, −2)"
+  },
+  {
+   "id": "7-7",
+   "chapter": 7,
+   "number": 7,
+   "section": "7.1",
+   "subsection": "7.1.3",
+   "page": 62,
+   "pages": [
+    62
+   ],
+   "image": "ex/7-7.png",
+   "width": 1031,
+   "height": 160,
+   "text": "Soit C un point du plan, s C la symétrie de centre C, et d une droite du plan. Déterminer l’équation de la droite s C (d) dans chacun des cas suivants. 1. C(1, 2) et d : y = −x 2. C(3, 2) et d : 2x − 5y + 3 = 0 Symétrie axiale"
+  },
+  {
+   "id": "7-8",
+   "chapter": 7,
+   "number": 8,
+   "section": "7.1",
+   "subsection": "7.1.3",
+   "page": 62,
+   "pages": [
+    62
+   ],
+   "image": "ex/7-8.png",
+   "width": 852,
+   "height": 326,
+   "text": "Soit d une droite du plan, s d la symétrie d’axe d, et A un point du plan. 1. Déterminer les coordonnées de s d (A) dans chacun des cas suivants. (a) d : y = 0 et A(1, 1) (e) d : y = x et A(−3, 2) (b) d : x = 0 et A(1, 1) (f) d : y = x et A(−5, −3) (c) d : y = 0 et A(2, 3) (g) d : x − y + 1 = 0 et A(2, 1) (d) d : x = 0 et A(2, 3) (h) d : −2x + 3y = 1 et A(−2, 3) 2. Déterminer l’équation réduite de d dans chacun des cas suivants. (a) A(2, 1) et s d (A)(−2, 1) (c) A(−3, 2) et s d (A)(2, −3) (b) A(2, 1) et s d (A)(2, −1) (d) A(−2, 3) et s d (A)(0, −1)"
+  },
+  {
+   "id": "7-9",
+   "chapter": 7,
+   "number": 9,
+   "section": "7.2",
+   "subsection": "7.2.1",
+   "page": 62,
+   "pages": [
+    62,
+    63
+   ],
+   "image": "ex/7-9.png",
+   "width": 1032,
+   "height": 747,
+   "text": "Soit t la translation de vecteur (−4, 1) et soit r la rotation de centre l’origine et d’angle . 2 1. Déterminer les coordonnées des images par r ◦ t des points suivants. (a) A(3, −1) (b) B(2, 4) (c) C(1, 1) 2. Placer les points ci-dessus et leurs images par r ◦ t dans le repère ci-dessous."
+  },
+  {
+   "id": "7-10",
+   "chapter": 7,
+   "number": 10,
+   "section": "7.2",
+   "subsection": "7.2.1",
+   "page": 63,
+   "pages": [
+    63,
+    64
+   ],
+   "image": "ex/7-10.png",
+   "width": 1031,
+   "height": 731,
+   "text": "(Rotation de centre quelconque.) Soit t la translation de vecteur (2, 1) et soit r la rotation de π centre l’origine et d’angle . 2 1. Déterminer les coordonnées des images par t ◦ r ◦ t des points suivants. −1 (a) A(4, 1) (b) B(2, 4) (c) C(−1, 2) 2. Placer les points ci-dessus et leurs images par t ◦ r ◦ t dans le repère ci-dessous. −1 3. Quelle \"simple\" transformation semble avoir été effectuée pour passer d’un point à son image ?"
+  },
+  {
+   "id": "7-11",
+   "chapter": 7,
+   "number": 11,
+   "section": "7.2",
+   "subsection": "7.2.1",
+   "page": 64,
+   "pages": [
+    64
+   ],
+   "image": "ex/7-11.png",
+   "width": 1030,
+   "height": 183,
+   "text": "Soit r la rotation de centre C(2, 1) et d’angle α. Déterminer les coordonnées des images de A(1, 1) et B(−2, 3) par r dans chacun des cas suivants. 3π π π 3π 1. α = 0 6. α = 8. α = 4. α = 10. α = − π 2 6 3 4 2. α = 2 π 2π α = π α = 2π 7. α = 9. α = 3. 5. 4 3"
+  },
+  {
+   "id": "7-12",
+   "chapter": 7,
+   "number": 12,
+   "section": "7.2",
+   "subsection": "7.2.2",
+   "page": 64,
+   "pages": [
+    64
+   ],
+   "image": "ex/7-12.png",
+   "width": 1031,
+   "height": 118,
+   "text": "Soit t la translation de vecteur (−2, 1) et s la symétrie d’axe d : x − y + 1. Déterminer les coordonnées des images par s ◦ t et t ◦ s dans chacun des cas suivants. 1. A(−2, −1) 2. B(0, 0) 3. C(1, 3)"
+  },
+  {
+   "id": "7-13",
+   "chapter": 7,
+   "number": 13,
+   "section": "7.3",
+   "subsection": null,
+   "page": 64,
+   "pages": [
+    64,
+    65,
+    66
+   ],
+   "image": "ex/7-13.png",
+   "width": 1033,
+   "height": 2892,
+   "text": "(Nombres complexes et Géométrie dans le plan) Objectif. Le but de cet exercice est de comprendre la signification géométrique des quatres opérations (opposé, conjugué, addition et multiplication) sur les nombres complexes vues en classe de 10 . eme Rappel. Un nombre complexe z est un élément de la forme z = a + ib avec a, b ∈ R. Soit z = a + ib un nombre complexe. L’opposé −z et le conjugué z de ce nombre complexe sont définis par les formules suivantes. • Opposé : −z = −a + i(−b) • Conjugué : z = a + i(−b) ′ ′ ′ ′ ′ Soit z = a + ib et z = a + ib deux nombres complexes. L’addition z + z et la multiplication zz de ces deux nombres complexes sont définies par les formules suivantes. ′ ′ ′ • Addition : z + z = (a + a ) + i(b + b ) ′ ′ ′ ′ ′ • Multiplication : zz = (aa − bb ) + i(ab − a b) L’ensemble de tous les nombres complexes, noté C, s’identifie à l’ensemble des points du plan. En effet, au un nombre complexe z = a + ib on peut associer le point du plan A de coordonnées (a, b), et réciproquement à un point du plan A on peut associer le nombre complexe z = a + ib. Considérons les nombres complexes w = 2 + i, v = i et z 1 = 2, z 2 = −1 − i, z 3 = 2i. 1. (a) Placer z 1 , z 2 , z 3 et −z 1 , −z 2 , −z 3 dans le repère ci-dessous. (b) Quelle isométrie transforme z k en −z k 2. (a) Calculer z 1 , z 2 et z 3 . (b) Placer z 1 , z 2 , z 3 et z 1 , z 1 , z 1 dans le repère ci-dessous. (c) Quelle isométrie transforme z k en z k 3. (a) Calculer w + z 1 , w + z 2 et w + z 3 (b) Placer z "
+  },
+  {
+   "id": "7-14",
+   "chapter": 7,
+   "number": 14,
+   "section": "7.3",
+   "subsection": null,
+   "page": 66,
+   "pages": [
+    66,
+    67,
+    68,
+    69
+   ],
+   "image": "ex/7-14.png",
+   "width": 1033,
+   "height": 1708,
+   "text": "(La matrice d’une rotation) Objectif. Découvrir certaines notions d’algèbre linéaire (matrice, transposée d’une matrice et multiplication de matrices) que vous découvrirez en 1ère année d’Université. Dans cet exercice toutes les rotations seront de centre l’origine O. La matrice d’une rotation. Soit r la rotation du plan d’angle θ. La matrice de r, notée R θ , est le tableau de nombres réels de la forme suivante : \u0012 \u0013 a c R θ = b d π où (a; b) = r(1; 0) et (c; d) = r(0; 1). Par exemple la matrice de la rotation de centre l’origine O et d’angle est : 6 √  3 1  − R π =  2 √ 2  1 3 6   2 2 √ √ 3 1 1 3 car r(1; 0) = ( ; − ) et r(0; 1) = (− ; ). 2 2 2 2 π π π 1. Déterminer les matrices des rotations d’angles 0, , π, et . 2 4 3 2. Soit θ ∈ R. Déterminer la matrice de la rotation d’angle θ. \u0012 \u0013 \u0012 \u0013 a c x Multiplication d’une matrice de rotation avec un vecteur. Soit R = une matrice et soit u = b d y un vecteur du plan. La multiplication de R avec u est le vecteur suivant : \u0012 \u0013\u0012 \u0013 \u0012 \u0013 a c x ax + cy Ru = = b d y bx + dy Par exemple la multiplication de R π avec le vecteur u = (2; −4) est : 6 √ √  3 1   3 1  √ − \u0012 \u0013 · 2 + (− ) · (−4) \u0012 \u0013 2 3 + 2  2 √ 2  =  2 √ 2  = √  1 3  −4  1 3  1 − 2 3 · 2+ · (−4) 2 2 2 2 π π Soit et les rotations d’angles et , et soit et r π r π u = (1; 0) v = (0; 1). 2 4 2 4 1. À l’aide des formules vues en cours, déterminer et r π (u), r π (v), r π (u) r π (v). 2 2 4 4 2. Calculer et R π u, R π v, R π u R π v. 2 2 4 4 3. Que remarquez-vous ? \u0012 "
+  },
+  {
+   "id": "8-1",
+   "chapter": 8,
+   "number": 1,
+   "section": "8.1",
+   "subsection": null,
+   "page": 69,
+   "pages": [
+    69
+   ],
+   "image": "ex/8-1.png",
+   "width": 1030,
+   "height": 448,
+   "text": "Dans un repère orthonormé, considérons les points A(−3, 5), B(−1, −1), C(1, 1) et la droite d : 5x − 12y − 19 = 0. 1. Placer les points A,B,C et tracer d dans le re- père ci-contre. 2. Calculer la longueur |AB|. 3. Calculer le rayon du cercle de diamètre [AB]. 4. Calculer les coordonnées du milieu M de [AB]. 5. Calculer la distance d 1 du point C à la droite d. 6. Calculer la distance d 2 du point A à la droite (BC)."
+  },
+  {
+   "id": "8-2",
+   "chapter": 8,
+   "number": 2,
+   "section": "8.2",
+   "subsection": "8.2.1",
+   "page": 69,
+   "pages": [
+    69,
+    70
+   ],
+   "image": "ex/8-2.png",
+   "width": 1032,
+   "height": 489,
+   "text": "Déterminer graphiquement une équation de chacun des cercles ci-dessous."
+  },
+  {
+   "id": "8-3",
+   "chapter": 8,
+   "number": 3,
+   "section": "8.2",
+   "subsection": "8.2.2",
+   "page": 70,
+   "pages": [
+    70
+   ],
+   "image": "ex/8-3.png",
+   "width": 834,
+   "height": 235,
+   "text": "Déterminer par le calcul une équation du cercle C dans chacun des cas suivants. 1. C a pour centre T (5, 1) et pour rayon 3. 2. C a pour centre A(1, 3) et passe par B(6, 9). 3. C a pour diamètre [EF ] avec E(1, −4) et F (3, 2). 4. C est le cercle circonscrit au triangle ABC rectangle en A avec B(5, 4) et C(1, 0). 5. C est le cercle passant par les points A(8, 0), B(0, −6) et O(0, 0). 6. C est le cercle de centre M (2, 3) et tangent à la droite d’équation 3x − 4y − 14 = 0."
+  },
+  {
+   "id": "8-4",
+   "chapter": 8,
+   "number": 4,
+   "section": "8.2",
+   "subsection": "8.2.3",
+   "page": 70,
+   "pages": [
+    70
+   ],
+   "image": "ex/8-4.png",
+   "width": 1031,
+   "height": 142,
+   "text": "Les équations cartésiennes suivantes sont-elles celles de cercles ? Si oui, déterminer le centre et le rayon du cercle. 1. x + y − 12x − 4y + 8 = 0 3. x − y − 12x = 0 5. x + y − 3x − 2y + 8 = 0 2 2 2 2 2 2 2. 2x + 4x − 9 + 2y − 6y + 3 = 0 4. 3x + 3y − 9x + 1 = 0 2 2 2 2"
+  },
+  {
+   "id": "8-5",
+   "chapter": 8,
+   "number": 5,
+   "section": "8.3",
+   "subsection": null,
+   "page": 70,
+   "pages": [
+    70
+   ],
+   "image": "ex/8-5.png",
+   "width": 968,
+   "height": 104,
+   "text": "Déterminer, si cela est possible, le ou les points d’intersection des cercles d’équations suivantes. 1. x + y − 14x − 4y + 48 = 0 et x + y − 14x + 12y + 32 = 0 2 2 2 2 2. x + y − 18x − 8y + 88 = 0 et x + y − 6x + 4y − 32 = 0 2 2 2 2"
+  },
+  {
+   "id": "8-6",
+   "chapter": 8,
+   "number": 6,
+   "section": "8.4",
+   "subsection": null,
+   "page": 70,
+   "pages": [
+    70
+   ],
+   "image": "ex/8-6.png",
+   "width": 982,
+   "height": 106,
+   "text": "Soit C le cercle d’équation cartésienne x + y − 2x + 4y − 8 = 0. 2 2 1. Justifier que le cercle C coupe l’axe des abscisses en deux points A et B et déterminer leurs coordonnées. 2. Déterminer une équation du cercle de diamètre [AB]."
+  },
+  {
+   "id": "8-7",
+   "chapter": 8,
+   "number": 7,
+   "section": "8.4",
+   "subsection": null,
+   "page": 70,
+   "pages": [
+    70
+   ],
+   "image": "ex/8-7.png",
+   "width": 1031,
+   "height": 61,
+   "text": "Soit m un nombre réel. Considérons le cercle C d’équation x + y + mx + 2y − 8 = 0. Sachant que le 2 2 diamètre de C est égal à 10, déterminer les valeurs possibles pour m."
+  },
+  {
+   "id": "8-8",
+   "chapter": 8,
+   "number": 8,
+   "section": "8.4",
+   "subsection": null,
+   "page": 70,
+   "pages": [
+    70
+   ],
+   "image": "ex/8-8.png",
+   "width": 1031,
+   "height": 64,
+   "text": "Soit C le cercle d’équation x + (y + 1) = 1 et d la droite d’équation − = 1. Déterminer la plus 2 2 12 5 courte distance entre C et d."
+  },
+  {
+   "id": "8-9",
+   "chapter": 8,
+   "number": 9,
+   "section": "8.4",
+   "subsection": "8.4.1",
+   "page": 70,
+   "pages": [
+    70,
+    71
+   ],
+   "image": "ex/8-9.png",
+   "width": 1032,
+   "height": 409,
+   "text": "1. Soit C le cercle d’équation x + y − 4x − 2y + 1 = 0 et P le point de coordonnées (2, 3). 2 2 (a) Justifier que P ∈ C. (b) Déterminer une équation de la normale à C en P . (c) Déterminer une équation de la tangente à C en P . 2. Soit k un nombre réel. Soit C le cercle d’équation x + y − 4x + 2y + k = 0 et P le point de coordonnées (5, 3). 2 2 On suppose que P appartient à C. (a) Déterminer k. (b) Déterminer une équation de la tangente à C en P . 3. Soit C le cercle d’équation x + y + 2x − 4y = 0 et A le point de coordonnées (−3, 1). 2 2 (a) Justifier que A ∈ C. (b) Soit m un nombre réel et soit C le cercle d’équation x + y − mx y − 4 = 0. Sachant que la tangente au ′ 2 2 2 cercle C en A passe par le centre de C , déterminer m. ′"
+  },
+  {
+   "id": "8-10",
+   "chapter": 8,
+   "number": 10,
+   "section": "8.5",
+   "subsection": null,
+   "page": 71,
+   "pages": [
+    71
+   ],
+   "image": "ex/8-10.png",
+   "width": 1030,
+   "height": 62,
+   "text": "Soit C et C les cercles d’équations respectives (x + 2) + (y − 5) = 4 et (x − 4) + (y + 3) = 36. ′ 2 2 2 2 Déterminer les coordonnées du centre du plus petit cercle tangent à C et C . ′"
+  },
+  {
+   "id": "8-11",
+   "chapter": 8,
+   "number": 11,
+   "section": "8.5",
+   "subsection": null,
+   "page": 71,
+   "pages": [
+    71
+   ],
+   "image": "ex/8-11.png",
+   "width": 1033,
+   "height": 722,
+   "text": "Deux cercles sécants sont dits perpendiculaires si les tangentes en leurs points d’intersections sont perpendiculaires. Par exemple, sur la figure ci-dessous C 1 et C 2 sont perpendiculaires tandis que C 3 et C 4 ne le sont pas. Soit k un nombre réel et soit C et C les cercles d’équations respectives x +y +2x−4y−4 = 0 et x +y −6x+2y+k = 0. ′ 2 2 2 2 Sachant que C et C sont perpendiculaires, déterminer k. ′"
+  }
+ ]
+}

@@ -194,10 +194,25 @@ one PDF per chapter in `api/generator/manual/` (4 MB in all; made with
   no topic in the title) with a topic picker per quiz (all its questions, in
   every class) or per question. The choices are the manual's chapters, the
   topics already used, or a free text.
-* **Créer un rattrapage**: the chapter is taken from the questions' topics
-  (or chosen by the teacher) and its pages are sent with the template
-  request, so the new versions keep the manual's notation and kinds of
-  exercises. The answers are still computed and checked by SymPy.
+* **Sub-topics and exercises**: `scripts/index_manual.py` splits the manual
+  again, by heading ("1.4 Équations…", "1.4.2 Équations avec logarithmes")
+  and by exercise: `api/generator/manual/index.json` (8 chapters, 46
+  sub-topics, 358 exercises, with page and text) and one PNG per exercise
+  (`ex/1-12.png`, 3.5 MB in all), plus the theorem or method at the top of a
+  sub-topic (`intro/1.4.png`). It needs poppler-utils and Pillow, and only
+  runs when the manual changes; look at the images after a run (the layout
+  rules fit this manual: headings at the left margin, two columns in the
+  "Pour s'entraîner" pages).
+* **Manuel** page: the manual by chapter and sub-topic, with a search over
+  the text of every exercise.
+* **Créer un rattrapage**: when the statement is read, Claude also gives
+  each question its sub-topic of the manual (editable in the quiz editor).
+  The template request then carries only the exercises of those sub-topics
+  as images (at most 16, spread over the sub-topic, with the sub-topic's
+  theorem), instead of a whole chapter. The teacher can choose other
+  sub-topics, or tick exercises one by one; without a sub-topic, the whole
+  chapter PDF is sent as before. The answers are still computed and checked
+  by SymPy.
 * The demo data follows the manual: Quiz 1 to Quiz 8, one chapter each.
 
 ## Deploying on Vercel

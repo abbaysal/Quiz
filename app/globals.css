@@ -136,3 +136,10 @@ input[type="radio"] {
     break-inside: avoid;
   }
 }
+
+/* Pages of the class manual (black on white) read on the dark theme. */
+@media screen {
+  [data-theme="dark"] .manual-img {
+    filter: invert(0.9) hue-rotate(180deg);
+  }
+}
