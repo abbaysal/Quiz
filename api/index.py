@@ -32,7 +32,7 @@ from api.importer.mapping import mapping_to_remember  # noqa: E402
 from api.importer.parse import ImportError_  # noqa: E402
 from api.importer.validate import validate  # noqa: E402
 from api.stats import descriptive, distributions, frames, items, rasch, tests, trends  # noqa: E402
-from api.stats.frames import jsonable  # noqa: E402
+from api.stats.frames import clean_number, jsonable  # noqa: E402
 
 app = FastAPI(title="Quiz analytics API", docs_url="/api/docs", openapi_url="/api/openapi.json")
 
@@ -240,6 +240,52 @@ def import_commit(state: ImportState):
 # --------------------------------------------------------------------------
 # Statistics
 # --------------------------------------------------------------------------
+
+@app.get("/api/stats/home", dependencies=[Depends(require_auth)])
+def stats_home():
+    """The home dashboard: latest quiz, the term so far, students to watch,
+    weakest topics and planned quizzes (all classes). Names for the teacher's screen."""
+    responses, m = load()
+    planned = sorted({(q["title"], q["quiz_date"], q["kind"]) for q in m["planned"]}, key=lambda t: t[1])
+    base = {"ai_enabled": ai.ai_enabled(),
+            "planned": [{"title": t, "date": d, "kind": k,
+                         "classes": sorted(q["class_name"] for q in m["planned"] if q["title"] == t)}
+                        for t, d, k in planned]}
+    if responses.empty:
+        return jsonable({**base, "empty": True})
+    totals = frames.quiz_totals(responses)
+    orig = totals[totals["quiz_kind"] == "original"]
+    order = orig.groupby("quiz_title")["quiz_date"].min().sort_values()
+    titles = list(order.index)
+    term = []
+    for t in titles:
+        g = orig[orig["quiz_title"] == t]
+        term.append({"quiz_title": t, "date": str(pd.Timestamp(order[t]).date()),
+                     "mean": clean_number(g["score20"].mean()),
+                     "pct_below_10": clean_number(100 * (g["score20"] < 10).mean()),
+                     "by_class": {c: clean_number(x["score20"].mean()) for c, x in g.groupby("class_name")}})
+    latest = term[-1] if term else None
+    previous = term[-2] if len(term) > 1 else None
+    if latest:
+        g = orig[orig["quiz_title"] == latest["quiz_title"]]
+        latest = {**latest, "n": int(len(g)), "median": clean_number(g["score20"].median()),
+                  "delta": clean_number(latest["mean"] - previous["mean"]) if previous else None,
+                  "previous_title": previous["quiz_title"] if previous else None}
+    names = _names()
+    risk = [{**r, "name": names.get(r["student_code"])} for r in trends.at_risk(orig) if r["current"]]
+    weak = items.weakest_topics(responses[responses["quiz_kind"] == "original"], n_topics=3, n_questions=1)["topics"]
+    rattrapages = sorted({t for t in totals[totals["quiz_kind"] == "rattrapage"]["quiz_title"]})
+    return jsonable({
+        **base, "empty": False,
+        "counts": {"classes": len(m["classes"]), "students": int(responses["student_code"].nunique()),
+                   "quizzes": len(titles), "rattrapages": len(rattrapages)},
+        "classes": sorted(orig["class_name"].unique().tolist()),
+        "latest": latest, "term": term,
+        "at_risk": risk[:12], "n_at_risk": len(risk),
+        "weak_topics": [{"topic": w["topic"], "rate": w["rate"], "n_students_below_50": len(w["students_below_50"]),
+                         "chapter": getattr(manual.chapter_for_topic(w["topic"]), "number", None)} for w in weak],
+    })
+
 
 @app.get("/api/stats/overview", dependencies=[Depends(require_auth)])
 def stats_overview(class_id: int | None = None, quiz_title: str | None = None):
@@ -589,6 +635,43 @@ async def generator_extract(file: UploadFile | None = File(None), text: str = Fo
     return quiz
 
 
+class FromManualBody(BaseModel):
+    sections: list[str] = Field(default_factory=list, max_length=20)
+    exercises: list[str] = Field(default_factory=list, max_length=40)
+    n_questions: int = Field(4, ge=1, le=10)
+    wishes: str = Field("", max_length=400)
+
+
+@app.post("/api/generator/from-manual", dependencies=[Depends(require_auth)])
+def generator_from_manual(body: FromManualBody):
+    """A new quiz written from exercises of the manual (no student data).
+    It comes back like a statement read by the AI: the teacher reviews it,
+    then the templates are made from the same exercises."""
+    source = manual.resolve_source({"manual_sections": body.sections, "manual_exercises": body.exercises})
+    if not source["exercises"]:
+        raise HTTPException(400, "Choisissez au moins un sous-thème ou un exercice du manuel.")
+    quiz = markup.normalize_quiz(ai.draft_quiz_from_manual(
+        manual.exercise_blocks(source["exercises"]), body.n_questions, body.wishes, manual.subtopic_choices()))
+    chapters = sorted({e["chapter"] for e in source["exercises"]})
+    for q in quiz["questions"]:
+        sub = (q.get("subtopic") or "").split(" ")[0]
+        q["subtopic"] = sub if manual.heading(sub) else None
+        if not q.get("topic"):
+            c = manual.BY_NUMBER.get(int(sub.split(".")[0])) if q["subtopic"] else manual.BY_NUMBER.get(chapters[0])
+            q["topic"] = c.topic if c else None
+    quiz["manual_sections"] = body.sections or None
+    quiz["manual_exercises"] = body.exercises or None
+    quiz["stored_title"] = None
+    quiz["from_manual"] = True
+    ex_names = ", ".join(e["id"].split("-")[1] for e in source["exercises"])
+    quiz["notes"] = (quiz.get("notes") or "") + (f" Écrit à partir des exercices {ex_names} du chapitre "
+                                                  f"{'/'.join(map(str, chapters))}"
+                                                  + (f" ({source['truncated']} exercice(s) non joints)" if source["truncated"] else "")
+                                                  + ".")
+    quiz["notes"] = quiz["notes"].strip()
+    return quiz
+
+
 @app.get("/api/manual", dependencies=[Depends(require_auth)])
 def get_manual():
     """The class manual split into chapters, sub-topics and exercises."""
@@ -719,17 +802,19 @@ def generator_save(body: SaveBody):
             item_list = pipeline.scored_items(body.quiz)
         if body.classes and not item_list:
             raise HTTPException(400, "Barème manquant : indiquez les points de chaque question pour créer les quiz.")
+        # A new quiz written from the manual (not linked to a stored quiz) is an original quiz.
+        kind = "original" if body.quiz.get("from_manual") and not body.stored_title else "rattrapage"
         planned = []
         for title in body.version_titles:
             for class_name in body.classes:
                 original = next((q["id"] for q in m["quizzes"] if q["class_name"] == class_name
                                  and q["title"] == body.stored_title and q["kind"] == "original"), None)
-                planned.append({"class_name": class_name, "title": title, "date": when,
+                planned.append({"class_name": class_name, "title": title, "date": when, "kind": kind,
                                 "original_quiz_id": original, "questions": item_list})
         document = {"quiz": body.quiz, "versions": body.versions, "version_titles": body.version_titles,
                     "items": item_list}
         try:
-            return db.save_generated(conn, body.title, body.stored_title, document, planned)
+            return {**db.save_generated(conn, body.title, body.stored_title, document, planned), "kind": kind}
         except ValueError as exc:
             raise HTTPException(409, str(exc))
 

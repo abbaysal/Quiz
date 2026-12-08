@@ -213,6 +213,17 @@ one PDF per chapter in `api/generator/manual/` (4 MB in all; made with
   sub-topics, or tick exercises one by one; without a sub-topic, the whole
   chapter PDF is sent as before. The answers are still computed and checked
   by SymPy.
+* **Nouveau quiz depuis le manuel** ("Créer un quiz" page, or the link on
+  each sub-topic of the Manuel page): choose sub-topics (or exercises) and a
+  number of questions; Claude reads those exercises (images) and writes new
+  short questions in the same style, never copies (`POST
+  /api/generator/from-manual`). The quiz then follows the usual steps
+  (review, templates, SymPy answers, versions). Saved with classes, it is
+  planned as an *original* quiz (not a rattrapage).
+* **Accueil** (`/`): the latest quiz (mean and change since the previous
+  one, share below 10), the class means quiz by quiz, the students below 10
+  on their last two quizzes, the three weakest topics (each with a link to
+  write a quiz on its chapter) and the planned quizzes (`GET /api/stats/home`).
 * The demo data follows the manual: Quiz 1 to Quiz 8, one chapter each.
 
 ## Deploying on Vercel

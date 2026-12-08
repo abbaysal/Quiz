@@ -94,3 +94,27 @@ def test_api_routes():
     one = c.get(f"/api/stats/student?code={code}").json()
     assert one["name"] == book["students"][0]["name"] and one["quizzes"]
     assert c.get("/api/stats/student?code=NOPE").status_code == 404
+
+
+@pytest.mark.skipif(not TEST_DB, reason="TEST_DATABASE_URL not set")
+def test_home_dashboard():
+    os.environ["DATABASE_URL"] = TEST_DB
+    os.environ.pop("APP_PASSWORD", None)
+    from fastapi.testclient import TestClient
+
+    from api.index import app
+    c = TestClient(app)
+    assert c.post("/api/demo").status_code == 200
+    h = c.get("/api/stats/home").json()
+    assert h["empty"] is False and h["counts"]["classes"] == 3 and h["counts"]["quizzes"] == len(h["term"])
+    assert [t["quiz_title"] for t in h["term"]][:2] == ["Quiz 1", "Quiz 2"]
+    last = h["term"][-1]
+    assert h["latest"]["quiz_title"] == last["quiz_title"] and h["latest"]["previous_title"] == h["term"][-2]["quiz_title"]
+    assert abs(h["latest"]["delta"] - (last["mean"] - h["term"][-2]["mean"])) < 1e-6
+    assert set(last["by_class"]) == set(h["classes"])
+    assert len(h["weak_topics"]) == 3 and h["weak_topics"][0]["rate"] <= h["weak_topics"][1]["rate"]
+    assert all(r["current"] and r["name"] for r in h["at_risk"]) and h["n_at_risk"] >= len(h["at_risk"])
+    c.delete("/api/data")
+    h = c.get("/api/stats/home").json()
+    assert h["empty"] is True and "planned" in h
+    assert c.post("/api/demo").status_code == 200

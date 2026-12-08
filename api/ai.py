@@ -426,6 +426,37 @@ def extract_quiz(*, text: str | None = None, content: bytes | None = None, media
     return _call("quiz_extract", system, content_blocks, MAX_TOKENS_QUIZ, schema=QUIZ_SCHEMA, effort="medium")
 
 
+def draft_quiz_from_manual(manual_blocks: list[dict], n_questions: int, wishes: str = "",
+                           subtopics: list[str] | None = None) -> dict:
+    """Write a new short quiz in the style of the given manual exercises (images).
+    The quiz then goes through the usual steps (review, templates, SymPy)."""
+    system = (
+        "You write a short mathematics quiz for a French lycée class (Terminale), for its teacher. "
+        "The attached images are exercises of the class manual (each after a caption naming its "
+        "sub-topic and number), with the theorem of the sub-topic when there is one. Write exactly "
+        f"{n_questions} question(s) that practise the same skills, in the same notation and wording "
+        "style, with NEW numbers and functions of the same kind and difficulty: never copy a manual "
+        "exercise or one of its items. Each question is short, like a class quiz item (one computation "
+        "or one short chain of steps: solve, simplify, compute a limit, a derivative, a primitive, an "
+        "integral, an ensemble de définition, a term of a sequence...), with a single exact answer that "
+        "a computer algebra system can check; no proof, no graph reading, no multiple choice. Spread "
+        "the questions over the sub-topics shown, in their order. 'number' = '1', '2'...; 'title' = "
+        "''; 'points' = null unless the teacher asks for a barème; 'topic' = the chapter's topic from "
+        "the known topics; 'subtopic' = the number ('1.4.2') of the sub-topic it practises; 'intro' = "
+        "'' unless several parts share a definition; 'parts' as for a transcribed quiz. 'title' of the "
+        "quiz: 'Quiz' followed by the sub-topic names in short; 'subtitle' = ''; 'instructions' = a "
+        "common instruction if the questions share one (e.g. 'Résoudre dans R les équations "
+        "suivantes.'), else ''. Write everything in French. " + MARKUP_RULES +
+        " Write 'notes' in French: one line on what the quiz covers."
+    )
+    content = list(manual_blocks)
+    if subtopics:
+        content.append({"type": "text", "text": "Sous-thèmes du manuel :\n" + "\n".join(subtopics)})
+    content.append({"type": "text", "text": f"Nombre de questions : {n_questions}."
+                    + (f"\nSouhaits de l'enseignant : {wishes}" if wishes.strip() else "")})
+    return _call("quiz_from_manual", system, content, MAX_TOKENS_QUIZ, schema=QUIZ_SCHEMA, effort="medium")
+
+
 TASK_FIELDS = ["expr", "lhs", "rhs", "var", "at", "to", "side", "lower", "upper", "op", "form", "kind",
                "first", "first_index", "step", "index", "n", "p", "k", "event", "name",
                "x0", "y0", "dx", "dy", "cx", "cy", "angle", "radius"]

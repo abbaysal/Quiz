@@ -472,6 +472,22 @@ def test_api_full_workflow(client, fake_ai):
     assert any(q["title"] == "Rattrapage A – test" for q in m["quizzes"])  # with scores: kept
 
 
+def test_quiz_from_manual_is_saved_as_an_original_quiz(client, fake_ai):
+    r = client.post("/api/generator/extract", data={"text": "Exercice 1 ...", "stored_title": ""})
+    quiz = {**r.json(), "from_manual": True}
+    tpl = client.post("/api/generator/templates", json={"quiz": quiz}).json()
+    versions = client.post("/api/generator/variants", json={
+        "quiz": quiz, "templates": tpl["questions"], "n_versions": 1, "seed": 4}).json()["versions"]
+    for q in quiz["questions"]:
+        q["points"] = q.get("points") or 2
+    saved = client.post("/api/generator/save", json={
+        "title": "Quiz manuel", "quiz": quiz, "versions": versions, "version_titles": ["Quiz 9 – test"],
+        "stored_title": None, "classes": ["12A"], "date": "2026-12-15"}).json()
+    assert saved["kind"] == "original" and len(saved["quizzes"]) == 1
+    planned = [q for q in client.get("/api/meta").json()["planned"] if q["title"] == "Quiz 9 – test"]
+    assert len(planned) == 1 and planned[0]["kind"] == "original" and planned[0]["original_quiz_id"] is None
+
+
 def test_api_refuses_document_without_consent(client, fake_ai):
     r = client.post("/api/generator/extract", files={"file": ("enonce.pdf", b"%PDF-1.4", "application/pdf")})
     assert r.status_code == 400 and "énoncé vierge" in r.json()["detail"]

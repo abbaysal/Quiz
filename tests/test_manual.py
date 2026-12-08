@@ -194,3 +194,36 @@ def test_lettered_items_keep_the_subtopic():
     quiz = json.loads(json.dumps(LIMITS))
     quiz["questions"][0]["subtopic"] = "2.1.2"
     assert {q["subtopic"] for q in split_lettered_items(quiz)["questions"]} == {"2.1.2"}
+
+
+def test_quiz_written_from_the_manual(monkeypatch):
+    """A new quiz from manual exercises: only exercise images go to Claude,
+    the answer comes back as a quiz to review, with its sub-topics."""
+    from fastapi.testclient import TestClient
+    from api import ai
+    from api.index import app
+    monkeypatch.delenv("APP_PASSWORD", raising=False)
+    monkeypatch.delenv("VERCEL", raising=False)
+    sent = {}
+
+    def fake_call(endpoint, system, content, max_tokens, schema=None, effort="low", timeout=None):
+        sent.update(endpoint=endpoint, system=system, content=content)
+        return {"title": "Quiz équations", "subtitle": "", "instructions": "Résoudre \\(x\\).", "notes": "Équations.",
+                "questions": [{"number": "1", "title": "", "points": None, "topic": None, "subtopic": "1.4.2 Équations",
+                               "intro": "", "parts": [{"label": "", "text": "$\\log_3(x) = 4$", "points": None}]},
+                              {"number": "2", "title": "", "points": None, "topic": None, "subtopic": "9.9",
+                               "intro": "", "parts": [{"label": "", "text": "$2^x = 5$", "points": None}]}]}
+
+    monkeypatch.setattr(ai, "_call", fake_call)
+    c = TestClient(app)
+    r = c.post("/api/generator/from-manual", json={"sections": ["1.4.2"], "n_questions": 2, "wishes": "facile"})
+    assert r.status_code == 200, r.text
+    quiz = r.json()
+    assert sent["endpoint"] == "quiz_from_manual" and "Nombre de questions : 2" in sent["content"][-1]["text"]
+    assert {b["type"] for b in sent["content"]} == {"text", "image"}
+    assert [q["subtopic"] for q in quiz["questions"]] == ["1.4.2", None]
+    assert quiz["questions"][0]["topic"] == "exponentielles et logarithmes"
+    assert quiz["instructions"] == "Résoudre $x$." and quiz["manual_sections"] == ["1.4.2"]
+    assert "exercices 12, 13" in quiz["notes"]
+    assert c.post("/api/generator/from-manual", json={"sections": []}).status_code == 400
+    assert c.post("/api/generator/from-manual", json={"sections": ["1.4"], "n_questions": 50}).status_code == 422

@@ -11,6 +11,7 @@ import QuizEditor from "@/components/similar/QuizEditor";
 import SavedList from "@/components/similar/SavedList";
 import TemplatesPanel, { usable } from "@/components/similar/TemplatesPanel";
 import ManualSource from "@/components/similar/ManualSource";
+import ManualQuizForm, { type ManualQuizRequest } from "@/components/similar/ManualQuizForm";
 import type { Quiz, Saved, Sources, TemplateRow, Version, VersionQuestion } from "@/components/similar/types";
 
 const STORE = "similar-state-v1";
@@ -50,7 +51,8 @@ export default function SimilarPage() {
   const [message, setMessage] = useState<string | null>(null);
 
   // Source form
-  const [mode, setMode] = useState<"file" | "text">("file");
+  const [mode, setMode] = useState<"file" | "text" | "manual">("file");
+  const [manualStart, setManualStart] = useState<string | null>(null);
   const [file, setFile] = useState<File | null>(null);
   const [text, setText] = useState("");
   const [storedTitle, setStoredTitle] = useState("");
@@ -75,6 +77,12 @@ export default function SimilarPage() {
       /* ignore */
     }
     setLoaded(true);
+    // Opened from the Manuel page: /similar?from=manual&s=1.4.2
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("from") === "manual") {
+      setMode("manual");
+      setManualStart(params.get("s"));
+    }
   }, []);
   useEffect(() => {
     if (loaded) localStorage.setItem(STORE, JSON.stringify(state));
@@ -115,6 +123,12 @@ export default function SimilarPage() {
       form.append("stored_title", storedTitle);
       form.append("documents_ok", consent ? "true" : "false");
       const q = await postForm<Quiz>("generator/extract", form);
+      setState({ ...EMPTY, quiz: q, nVersions: state.nVersions });
+    });
+
+  const fromManual = (r: ManualQuizRequest) =>
+    run("manual", async () => {
+      const q = await postJSON<Quiz>("generator/from-manual", r);
       setState({ ...EMPTY, quiz: q, nVersions: state.nVersions });
     });
 
@@ -215,7 +229,7 @@ export default function SimilarPage() {
   const save = () =>
     run("save", async () => {
       if (!quiz) return;
-      const r = await postJSON<{ id: number; quizzes: unknown[] }>("generator/save", {
+      const r = await postJSON<{ id: number; quizzes: unknown[]; kind: string }>("generator/save", {
         title: saveTitle || quiz.title || "Quiz généré",
         quiz,
         versions,
@@ -225,7 +239,7 @@ export default function SimilarPage() {
         date: saveDate,
       });
       setMessage(
-        `Enregistré. ${r.quizzes.length} quiz de rattrapage prévu(s)` +
+        `Enregistré. ${r.quizzes.length} ${r.kind === "original" ? "quiz" : "quiz de rattrapage"} prévu(s)` +
           (r.quizzes.length ? " : importez leurs notes avec le même titre, elles s'y ajouteront." : "."),
       );
       saved.reload();
@@ -249,8 +263,8 @@ export default function SimilarPage() {
   return (
     <div>
       <PageHeader
-        printable={false} title="Créer un rattrapage"
-        subtitle="De nouvelles versions d'un quiz (questions similaires) : mêmes types de questions, même nombre d'étapes, difficulté comparable. L'IA lit l'énoncé et propose des modèles ; chaque réponse est calculée et vérifiée par le programme (SymPy), jamais par l'IA."
+        printable={false} title="Créer un quiz"
+        subtitle="De nouvelles versions d'un quiz pour un rattrapage (mêmes types de questions, même nombre d'étapes, difficulté comparable), ou un nouveau quiz écrit à partir des exercices du manuel. L'IA propose des modèles ; chaque réponse est calculée et vérifiée par le programme (SymPy), jamais par l'IA."
       >
         {(quiz || versions.length > 0) && (
           <Button variant="secondary" onClick={() => { setState(EMPTY); setTab(0); }}>Recommencer</Button>
@@ -261,16 +275,22 @@ export default function SimilarPage() {
       {error && <ErrorBox message={error} />}
       {message && <Notice>{message}</Notice>}
 
-      <Section title="1. Énoncé du quiz" note="Fichier PDF, photo, LaTeX ou texte. Seul l'énoncé est envoyé à l'IA (aucune donnée d'élève).">
-        <div className="flex gap-2 mb-3">
+      <Section title={mode === "manual" ? "1. Sous-thèmes du manuel" : "1. Énoncé du quiz"}
+        note={mode === "manual" ? "L'IA lit des exercices du manuel (images) et écrit un nouveau quiz dans leur style. Aucune donnée d'élève n'est envoyée." : "Fichier PDF, photo, LaTeX ou texte. Seul l'énoncé est envoyé à l'IA (aucune donnée d'élève)."}>
+        <div className="flex flex-wrap gap-2 mb-3">
           {/* "Fichier" opens the file picker at once (it used to only switch the mode). */}
           <Button variant={mode === "file" ? "primary" : "secondary"} onClick={() => { setMode("file"); fileInput.current?.click(); }}>Fichier</Button>
           <Button variant={mode === "text" ? "primary" : "secondary"} onClick={() => setMode("text")}>Coller le texte</Button>
+          <Button variant={mode === "manual" ? "primary" : "secondary"} onClick={() => setMode("manual")}
+            title="Un nouveau quiz écrit à partir des exercices du manuel">Nouveau quiz depuis le manuel</Button>
         </div>
         <input
           ref={fileInput} type="file" className="hidden" accept=".pdf,.png,.jpg,.jpeg,.webp,.tex,.txt,.md"
           onChange={(e) => { setFile(e.target.files?.[0] ?? null); e.target.value = ""; }}
         />
+        {mode === "manual" ? (
+          <ManualQuizForm key={manualStart ?? ""} initialSection={manualStart} busy={busy === "manual"} disabled={!!busy || !!aiOff} onSubmit={fromManual} />
+        ) : (<>
         {mode === "file" ? (
           <div className="space-y-2">
             <div
@@ -319,6 +339,7 @@ export default function SimilarPage() {
           versions à ce quiz (comparaison de Rasch, rattrapages) et reprend son barème et ses thèmes, mais il faut
           quand même fournir l&apos;énoncé.
         </p>
+        </>)}
       </Section>
 
       {quiz && (

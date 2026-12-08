@@ -11,7 +11,7 @@ export default async function LoginPage({
         <div className="w-10 h-10 rounded-lg bg-accent text-on-accent flex items-center justify-center font-semibold mb-4">∑</div>
         <h1 className="text-lg font-semibold">Analyse des quiz</h1>
         <p className="text-sm text-muted mt-1 mb-6">Accès réservé. Saisissez le mot de passe.</p>
-        <input type="hidden" name="next" value={next ?? "/overview"} />
+        <input type="hidden" name="next" value={next ?? "/"} />
         <label className="block text-sm text-muted mb-1" htmlFor="password">
           Mot de passe
         </label>

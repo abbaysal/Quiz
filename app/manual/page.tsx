@@ -69,6 +69,10 @@ function HeadingBlock({ m, h, level, children }: { m: Manual; h: Heading; level:
       <Tag className={`${level === 2 ? "text-[18px]" : "text-[15.5px]"} font-semibold mb-3 flex items-baseline gap-2`}>
         <span className="text-faint num">{h.id}</span> {h.title}
         <span className="text-[12.5px] font-normal text-muted">p. {h.page}</span>
+        <Link href={`/similar?from=manual&s=${h.id}`} className="ml-auto text-[12.5px] font-normal text-accent hover:underline whitespace-nowrap no-print"
+          title="Un nouveau quiz écrit par l'IA dans le style de ces exercices, réponses vérifiées par SymPy">
+          Créer un quiz sur ce sous-thème →
+        </Link>
       </Tag>
       {h.intro && (
         <div className="mb-3 rounded-lg border border-line bg-surface p-3">
@@ -189,12 +193,12 @@ export default function ManualPage() {
   return (
     <>
       <PageHeader title="Manuel" printable={false}
-        subtitle="Le manuel de la classe découpé en chapitres, sous-thèmes et exercices. Pour un rattrapage, l'IA ne reçoit que les exercices du sous-thème des questions (ou ceux que vous choisissez dans « Créer un rattrapage »)." />
+        subtitle="Le manuel de la classe découpé en chapitres, sous-thèmes et exercices. Pour un rattrapage, l'IA ne reçoit que les exercices du sous-thème des questions (ou ceux que vous choisissez dans « Créer un quiz »). Vous pouvez aussi écrire un nouveau quiz à partir d'un sous-thème." />
       <Suspense fallback={<p className="text-muted">Chargement…</p>}>
         <ManualBrowser />
       </Suspense>
       <p className="mt-10 text-[12.5px] text-faint">
-        Les images sont découpées automatiquement dans le PDF du manuel (<code>scripts/index_manual.py</code>). <Link href="/similar" className="text-accent hover:underline">Créer un rattrapage →</Link>
+        Les images sont découpées automatiquement dans le PDF du manuel (<code>scripts/index_manual.py</code>). <Link href="/similar" className="text-accent hover:underline">Créer un quiz →</Link>
       </p>
     </>
   );

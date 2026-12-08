@@ -20,6 +20,7 @@ export type Quiz = {
   manual_chapters?: number[]; // chapters of the class manual used as the source; [0] = none, absent = from the topics
   manual_sections?: string[]; // sub-topics chosen by the teacher ("1.4", "1.4.2"): their exercises are the source
   manual_exercises?: string[]; // exercises chosen one by one ("1-12")
+  from_manual?: boolean; // a new quiz written from the manual (saved as an original quiz)
 };
 
 export type RenderedPart = {

@@ -8,8 +8,8 @@ export async function POST(request: Request) {
   const password = process.env.APP_PASSWORD ?? "";
   const form = await request.formData();
   const given = String(form.get("password") ?? "");
-  const next = String(form.get("next") ?? "/overview");
-  const target = next.startsWith("/") && !next.startsWith("//") ? next : "/overview";
+  const next = String(form.get("next") ?? "/");
+  const target = next.startsWith("/") && !next.startsWith("//") ? next : "/";
 
   const ok =
     password.length > 0 &&

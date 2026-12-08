@@ -26,6 +26,7 @@ const ICONS: Record<string, React.ReactNode> = {
   menu: <path d="M4 7h16M4 12h16M4 17h16" />,
   students: <path d="M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 21v-1a6 6 0 0 1 6-6h2a6 6 0 0 1 6 6v1M16 3.5a4 4 0 0 1 0 7.5M22 21v-1a6 6 0 0 0-4-5.6" />,
   distribution: <path d="M3 20h18M5 20v-4M8 20v-8M11 20V7M14 20V5M17 20v-7M20 20v-3" />,
+  home: <path d="M4 11l8-7 8 7M6 9.5V20h4.5v-5.5h3V20H18V9.5" />,
   book: <path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5zM5 19.5A1.5 1.5 0 0 0 6.5 21H19M9 7h6M9 10.5h4" />,
   list: <path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01" />,
 };
@@ -43,6 +44,7 @@ const NAV: { group: string; items: NavItem[] }[] = [
   {
     group: "Données",
     items: [
+      { href: "/", label: "Accueil", icon: "home", hint: "Le dernier quiz, les élèves à surveiller, les thèmes à revoir" },
       { href: "/import", label: "Importer des notes", icon: "upload", hint: "Fichier Excel, CSV ou PDF des notes" },
       { href: "/quizzes", label: "Quiz et thèmes", icon: "list", hint: "Les quiz dans l'ordre et le thème (chapitre du manuel) de chacun" },
     ],
@@ -63,7 +65,7 @@ const NAV: { group: string; items: NavItem[] }[] = [
     group: "Rattrapage",
     items: [
       { href: "/rattrapage", label: "Thèmes à retravailler", icon: "retake", hint: "Les thèmes les moins réussis et les élèves concernés" },
-      { href: "/similar", label: "Créer un rattrapage", icon: "create", hint: "Nouvelles versions d'un quiz (questions similaires)" },
+      { href: "/similar", label: "Créer un quiz", icon: "create", hint: "Rattrapage d'un quiz (questions similaires) ou nouveau quiz depuis le manuel" },
       { href: "/manual", label: "Manuel", icon: "book", hint: "Le manuel découpé en sous-thèmes et exercices" },
     ],
   },
@@ -243,13 +245,15 @@ function TopBar({ onMenu }: { onMenu: () => void }) {
         <Filters {...PAGE_FILTERS[key]} />
       ) : (
         <span className="text-[13px] text-muted hidden md:inline">
-          {path.startsWith("/import")
+          {path === "/"
+            ? "L'essentiel du trimestre en un coup d'œil."
+            : path.startsWith("/import")
             ? "Ajoutez les notes d'un quiz : elles alimentent toutes les pages d'analyse."
             : path.startsWith("/quizzes")
               ? "Le thème de chaque quiz sert aux statistiques par thème et à la création des rattrapages."
               : path.startsWith("/manual")
                 ? "Le manuel de la classe, sous-thème par sous-thème : ce que l'IA lit pour écrire un rattrapage."
-                : "Préparez de nouvelles versions d'un quiz, avec réponses vérifiées, à partir du manuel."}
+                : "Un rattrapage ou un nouveau quiz depuis le manuel, avec réponses vérifiées."}
         </span>
       )}
       <div className="ml-auto shrink-0">

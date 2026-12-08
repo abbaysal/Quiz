@@ -378,8 +378,9 @@ def save_generated(conn, title: str, original_title: str | None, document: dict,
                    planned: list[dict]) -> dict:
     """Store a generated quiz and create the planned rattrapage quizzes.
 
-    `planned` = [{class_name, title, date, original_quiz_id, questions:
-    [{label, max_points, topic}]}]: one empty quiz per class and version."""
+    `planned` = [{class_name, title, date, original_quiz_id, kind, questions:
+    [{label, max_points, topic}]}]: one empty quiz per class and version
+    (kind "rattrapage" by default; "original" for a new quiz written from the manual)."""
     with conn.cursor() as cur:
         cur.execute("INSERT INTO generated_quizzes (title, original_title, document) "
                     "VALUES (%s, %s, %s) RETURNING id", (title, original_title, Jsonb(document)))
@@ -391,8 +392,9 @@ def save_generated(conn, title: str, original_title: str | None, document: dict,
             if cur.fetchone():
                 raise ValueError(f"La classe {p['class_name']} a déjà un quiz intitulé « {p['title']} ».")
             cur.execute("INSERT INTO quizzes (class_id, title, quiz_date, kind, original_quiz_id, generated_quiz_id) "
-                        "VALUES (%s, %s, %s, 'rattrapage', %s, %s) RETURNING id",
-                        (class_id, p["title"], p["date"], p.get("original_quiz_id"), gen_id))
+                        "VALUES (%s, %s, %s, %s, %s, %s) RETURNING id",
+                        (class_id, p["title"], p["date"], p.get("kind", "rattrapage"),
+                         p.get("original_quiz_id") if p.get("kind", "rattrapage") == "rattrapage" else None, gen_id))
             quiz_id = cur.fetchone()["id"]
             for pos, q in enumerate(p["questions"], start=1):
                 cur.execute("INSERT INTO questions (quiz_id, position, label, max_points, topic) "
